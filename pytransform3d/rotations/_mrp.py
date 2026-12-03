@@ -129,7 +129,7 @@ def assert_mrp_equal(mrp1, mrp2, *args, **kwargs):
     mrp1 : array-like, shape (3,)
         Modified Rodrigues parameters.
 
-    mrp1 : array-like, shape (3,)
+    mrp2 : array-like, shape (3,)
         Modified Rodrigues parameters.
 
     args : tuple
