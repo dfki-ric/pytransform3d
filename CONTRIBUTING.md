@@ -64,6 +64,63 @@ command will be:
 (If any of the above seems like magic to you, then look up the
 [Git documentation](http://git-scm.com/documentation) on the web.)
 
+## Before You Open a Pull Request
+
+* For anything except typos and small documentation fixes, open an issue
+  first. Describe how you ran into the problem: what you were doing with
+  pytransform3d, the input, the result you got, and the result you expected.
+* Make sure the change is meaningful. Fixing a single, extremely unlikely
+  corner case that is close to a wrong use of the library (for example,
+  inputs of magnitude 1e200, aliased output arrays, or exotic dtypes in one
+  function) is not a useful contribution on its own. Such a change only
+  becomes useful when the same class of cases is handled systematically
+  across the library, so that its behavior is consistent. If you want to do
+  that, open an issue first to agree on the approach.
+* Check the open pull requests first. If someone has already submitted the
+  same fix, do not open a duplicate.
+* Changes to default behavior, new parameters, and new features must be
+  discussed in an issue before you implement them.
+
+## Use of AI Tools
+
+You may use AI tools (code assistants, agents, chatbots) to contribute. Their
+output is held to the same standard as any other contribution, and you are
+responsible for it.
+
+* State in the pull request description which tools you used and for what,
+  for example "found with an LLM-based code audit" or "tests written with an
+  AI assistant".
+* You must be able to explain every line of the change, and why it is correct,
+  in your own words. Answer review questions yourself instead of relaying them
+  to a tool. If you cannot do this, do not submit the pull request.
+* Run the full test suite, black and ruff locally before you submit. Mathematical
+  claims need a reference or a derivation that you have checked yourself.
+* A one-line fix does not need a hundred lines of tests.
+* An agent must not open pull requests or write comments without a person
+  reviewing them first.
+
+Pull requests that do not follow these rules may be closed without a detailed
+review.
+
+## Code and Test Style
+
+* Format the code with black and lint it with ruff. Both are configured in
+  `pyproject.toml` (line length 80).
+* Public functions have NumPy-style docstrings and a matching signature in
+  the corresponding `.pyi` stub file.
+* Put tests in the existing test module for the code you change, for example
+  `pytransform3d/rotations/test/test_slerp.py` for
+  `pytransform3d/rotations/_slerp.py`. Do not create a new test file for a
+  single fix.
+* A bug fix comes with a regression test that fails without the fix.
+* Write a few focused tests for the behavior you changed. Prefer a short loop
+  over a handful of cases inside one test to large grids of
+  `pytest.mark.parametrize`, because every parametrization multiplies the test
+  output. Do not test unrelated properties, such as whether inputs are
+  modified, unless that is what you fixed.
+* Use the library's own assertion helpers where they exist, for example
+  `pytransform3d.rotations.assert_quaternion_equal`.
+
 ## Requirements for New Features
 
 Adding a new feature to pytransform3d requires a few other changes:
