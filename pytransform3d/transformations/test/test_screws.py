@@ -218,10 +218,9 @@ def test_norm_exponential_coordinates():
         assert_array_almost_equal(Stheta2, Stheta_norm)
 
 
-def test_norm_exponential_coordinates_multiples_of_pi():
-    rng = np.random.default_rng(42)
-
+def test_norm_exponential_coordinates_full_turns():
     # Full-turn rotations (2k*pi) reduce to pure translations along the axis
+    rng = np.random.default_rng(42)
     for k in (1, 2, 3):
         theta = 2.0 * k * np.pi
         for h in (0.0, 0.5, -0.5):
@@ -229,14 +228,17 @@ def test_norm_exponential_coordinates_multiples_of_pi():
             s = pr.norm_vector(rng.standard_normal(size=3))
             Stheta = pt.screw_axis_from_screw_parameters(q, s, h) * theta
             Stheta_norm = pt.norm_exponential_coordinates(Stheta)
-            expected = np.r_[0.0, 0.0, 0.0, (h * theta) * s]
+            expected = np.concatenate((np.zeros(3), (h * theta) * s))
             assert_array_almost_equal(Stheta_norm, expected)
             assert_array_almost_equal(
                 pt.transform_from_exponential_coordinates(Stheta_norm),
                 pt.transform_from_exponential_coordinates(Stheta),
             )
 
+
+def test_norm_exponential_coordinates_odd_multiples_of_pi():
     # Odd multiples of pi (e.g. 3*pi) should resolve sign ambiguity like pi
+    rng = np.random.default_rng(43)
     for _ in range(5):
         q = rng.standard_normal(size=3)
         s = pr.norm_vector(rng.standard_normal(size=3))
@@ -251,6 +253,8 @@ def test_norm_exponential_coordinates_multiples_of_pi():
         )
         pt.assert_exponential_coordinates_equal(Stheta_3pi_neg, Stheta_pi)
 
+
+def test_norm_exponential_coordinates_full_turn_list_input():
     # Exact zero-pitch full turn (avoids 0 / 0 NaN) and array-like list input
     assert_array_almost_equal(
         pt.norm_exponential_coordinates([0.0, 0.0, 2.0 * np.pi, 0.0, 0.0, 0.0]),

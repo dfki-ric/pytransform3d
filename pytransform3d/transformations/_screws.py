@@ -363,10 +363,12 @@ def norm_exponential_coordinates(Stheta):
     if abs(abs(theta_normed) - np.pi) < eps and h * theta_normed < 0.0:
         theta_normed = -theta_normed
 
-    return np.r_[
-        s_axis * theta_normed,
-        np.cross(q, s_axis) * theta_normed + (h * theta) * s_axis,
-    ]
+    return np.concatenate(
+        (
+            s_axis * theta_normed,
+            np.cross(q, s_axis) * theta_normed + (h * theta) * s_axis,
+        )
+    )
 
 
 def assert_exponential_coordinates_equal(Stheta1, Stheta2, *args, **kwargs):
