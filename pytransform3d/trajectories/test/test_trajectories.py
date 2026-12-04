@@ -213,6 +213,38 @@ def test_transforms_from_exponential_coordinates():
         assert_array_almost_equal(A2B, A2B2)
 
 
+def test_transforms_from_exponential_coordinates_small_angles():
+    for angle in [1e-12, 1e-8, 1e-6, 1e-4, 0.1, 1.0]:
+        Sthetas = np.array(
+            [
+                [0.0, 0.0, angle, 1.0, 2.0, 3.0],
+                [angle, 0.0, 0.0, -2.0, 1.0, 0.5],
+            ]
+        )
+        A2Bs = ptr.transforms_from_exponential_coordinates(Sthetas)
+        for Stheta, A2B in zip(Sthetas, A2Bs):
+            assert_allclose(
+                A2B, expm(se3_generator_matrix(Stheta)), rtol=0, atol=1e-14
+            )
+            assert_allclose(
+                A2B,
+                pt.transform_from_exponential_coordinates(Stheta),
+                rtol=0,
+                atol=1e-14,
+            )
+
+
+def test_transforms_from_exponential_coordinates_mixed_zero_and_small():
+    Sthetas = np.zeros((2, 3, 6))
+    Sthetas[..., 3:] = [1.0, 2.0, 3.0]
+    Sthetas[0, 1, 2] = 1e-8
+    A2Bs = ptr.transforms_from_exponential_coordinates(Sthetas)
+    assert_allclose(A2Bs[0, 0, :3, 3], [1, 2, 3])
+    assert_allclose(
+        A2Bs[0, 1, :3, 3], [1 - 1e-8, 2 + 0.5e-8, 3], rtol=0, atol=2e-14
+    )
+
+
 def test_exponential_coordinates_from_transforms_0dims():
     rng = np.random.default_rng(842)
     Sthetas = rng.standard_normal(size=6)
