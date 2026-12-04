@@ -195,9 +195,8 @@ def quaternion_slerp_batch(start, end, t, shortest_path=False):
     if shortest_path:
         end = pick_closest_quaternion(end, start)
     angle = angle_between_vectors(start, end)
-    if not shortest_path and (
-        abs(np.sin(angle)) < np.finfo(float).eps and np.cos(angle) < 0.0
-    ):
+    antipodal = np.pi - angle < np.finfo(float).eps
+    if antipodal:
         raise ValueError(
             "Cannot interpolate antipodal quaternions with "
             "shortest_path=False, because the rotation path is not unique. "
