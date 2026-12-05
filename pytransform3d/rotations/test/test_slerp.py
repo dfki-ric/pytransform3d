@@ -242,11 +242,27 @@ def test_slerp_weights_antipodal():
 
     sin(pi) is ~1.22e-16 in float64, below machine epsilon, so dividing by
     it without the guard produces weights of ~8e15 instead of values in [0,1].
+    Callers reject antipodal inputs before using these weights.
     """
-    for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+    for t in np.linspace(0.0, 1.0, 5):
         w1, w2 = pr.slerp_weights(np.pi, t)
         assert np.isfinite(w1), f"w1 not finite at t={t}"
         assert np.isfinite(w2), f"w2 not finite at t={t}"
         assert abs(w1 + w2 - 1.0) < 1e-14, f"weights do not sum to 1 at t={t}"
         assert 0.0 <= w1 <= 1.0, f"w1 out of [0,1] at t={t}"
         assert 0.0 <= w2 <= 1.0, f"w2 out of [0,1] at t={t}"
+
+
+def test_quaternion_slerp_antipodal():
+    q = np.array([0.5, 0.5, 0.5, 0.5])
+    with pytest.raises(ValueError, match="antipodal"):
+        pr.quaternion_slerp(q, -q, 0.5)
+    with pytest.raises(ValueError, match="antipodal"):
+        pr.rotor_slerp(q, -q, 0.5)
+    for t in np.linspace(0.0, 1.0, 5):
+        assert_array_almost_equal(
+            pr.quaternion_slerp(q, -q, t, shortest_path=True), q
+        )
+        assert_array_almost_equal(
+            pr.rotor_slerp(q, -q, t, shortest_path=True), q
+        )

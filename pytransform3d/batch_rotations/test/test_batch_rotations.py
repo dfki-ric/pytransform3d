@@ -1050,3 +1050,12 @@ def test_norm_axis_angles_180_degrees_deterministic_batch():
     a_zero_axis = np.array([0.0, 0.0, 0.0, np.pi])
     res_zero_axis = pbr.norm_axis_angles(a_zero_axis)
     assert_array_almost_equal(res_zero_axis, [1.0, 0.0, 0.0, 0.0])
+
+
+def test_quaternion_slerp_batch_antipodal():
+    q = np.array([0.5, 0.5, 0.5, 0.5])
+    t = np.linspace(0.0, 1.0, 5)
+    with pytest.raises(ValueError, match="antipodal"):
+        pbr.quaternion_slerp_batch(q, -q, t)
+    Q = pbr.quaternion_slerp_batch(q, -q, t, shortest_path=True)
+    assert_array_almost_equal(Q, np.tile(q, (len(t), 1)))

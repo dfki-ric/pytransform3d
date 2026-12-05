@@ -352,23 +352,26 @@ def norm_exponential_coordinates(Stheta):
         rotation by pi, there is an ambiguity that will be resolved so that
         the screw pitch is positive.
     """
+    Stheta = check_exponential_coordinates(Stheta)
     theta = np.linalg.norm(Stheta[:3])
     if theta == 0.0:
         return Stheta
 
     screw_axis = Stheta / theta
     q, s_axis, h = screw_parameters_from_screw_axis(screw_axis)
-    if abs(theta - np.pi) < eps and h < 0:
-        h *= -1.0
-        s_axis *= -1.0
     theta_normed = norm_angle(theta)
-    h_normalized = h * theta / theta_normed
-    screw_axis = screw_axis_from_screw_parameters(q, s_axis, h_normalized)
+    if abs(abs(theta_normed) - np.pi) < eps and h * theta_normed < 0.0:
+        theta_normed = -theta_normed
 
-    return screw_axis * theta_normed
+    return np.concatenate(
+        (
+            s_axis * theta_normed,
+            np.cross(q, s_axis) * theta_normed + (h * theta) * s_axis,
+        )
+    )
 
 
-def assert_exponential_coordinates_equal(Stheta1, Stheta2):
+def assert_exponential_coordinates_equal(Stheta1, Stheta2, *args, **kwargs):
     """Raise an assertion if exp. coordinates are not approximately equal.
 
     Parameters
@@ -395,7 +398,7 @@ def assert_exponential_coordinates_equal(Stheta1, Stheta2):
     """
     Stheta1 = norm_exponential_coordinates(Stheta1)
     Stheta2 = norm_exponential_coordinates(Stheta2)
-    assert_array_almost_equal(Stheta1, Stheta2)
+    assert_array_almost_equal(Stheta1, Stheta2, *args, **kwargs)
 
 
 def assert_screw_parameters_equal(

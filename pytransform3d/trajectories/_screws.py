@@ -107,8 +107,15 @@ def transforms_from_exponential_coordinates(Sthetas):
         #     - v_y*(o0*(cos(t) - 1) - o1*o2*(t - sin(t)))
         #     - v_z*(o0**2*(t - sin(t)) + o1**2*(t - sin(t)) - t)
 
-        tms = t - np.sin(t)
-        cm1 = np.cos(t) - 1.0
+        # Same coefficients and series cutoff as in left_jacobian_SO3, see
+        # there for their derivation: t - sin(t) = t * (1 - sin(t) / t) and
+        # cos(t) - 1 = -2 * sin(t / 2) ** 2.
+        small_angles = t < np.sqrt(6.0 * np.finfo(float).eps)
+        one_minus_sinc = np.where(
+            small_angles, t**2 / 6.0 - t**4 / 120.0, 1.0 - np.sin(t) / t
+        )
+        tms = t * one_minus_sinc
+        cm1 = -2.0 * np.sin(0.5 * t) ** 2
         o0 = screw_axes[..., 0]
         o1 = screw_axes[..., 1]
         o2 = screw_axes[..., 2]

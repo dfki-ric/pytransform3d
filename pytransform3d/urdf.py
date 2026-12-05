@@ -975,9 +975,12 @@ class Mesh(Geometry):
                 )
             else:
                 assert self.package_dir is not None
-                self.filename = xml.attrib["filename"].replace(
-                    "package://", self.package_dir
-                )
+                prefix = "package://"
+                self.filename = xml.attrib["filename"]
+                if self.filename.startswith(prefix):
+                    self.filename = os.path.join(
+                        self.package_dir, self.filename[len(prefix) :]
+                    )
             if "scale" in xml.attrib:
                 self.scale = np.fromstring(xml.attrib["scale"], sep=" ")
 

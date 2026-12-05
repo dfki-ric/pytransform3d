@@ -244,7 +244,7 @@ if qt_available:
         transform_manager : TransformManager
             All nodes that are reachable from the base frame will be editable
 
-        frame : string
+        base_frame : string
             Name of the base frame
 
         xlim : tuple, optional (-1, 1)
@@ -267,6 +267,9 @@ if qt_available:
 
         dpi : integer, optional (default: 100)
             Resolution of the figure.
+
+        window_size : tuple of integers, optional (default: (500, 600))
+            Width, height of the window in pixels.
 
         parent : QWidget, optional (default: None)
             Parent widget.

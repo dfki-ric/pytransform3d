@@ -1102,6 +1102,27 @@ def test_plot_mesh_smoke_with_package_dir():
     tm.plot_visuals("cone")
 
 
+def test_mesh_package_dir():
+    urdf = """
+    <robot name="robot">
+        <link name="cone">
+            <visual><geometry>
+                <mesh filename="package://robot/meshes/cone.stl"/>
+            </geometry></visual>
+            <collision><geometry>
+                <mesh filename="meshes/cone.stl"/>
+            </geometry></collision>
+        </link>
+    </robot>
+    """
+    expected = os.path.join("packages", "robot", "meshes", "cone.stl")
+    for package_dir in ["packages", "packages" + os.sep]:
+        tm = UrdfTransformManager()
+        tm.load_urdf(urdf, package_dir=package_dir)
+        assert os.path.normpath(tm.visuals[0].filename) == expected
+        assert tm.collision_objects[0].filename == "meshes/cone.stl"
+
+
 def test_load_inertial_info():
     urdf = """
     <?xml version="1.0"?>
