@@ -16,7 +16,7 @@ from .. import urdf
 from .._mesh_loader import load_mesh
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from ..transform_manager import TransformManager
     from ._figure import Figure
 

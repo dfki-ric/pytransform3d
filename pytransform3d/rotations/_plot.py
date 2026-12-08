@@ -15,7 +15,7 @@ from ._slerp import slerp_weights
 from ._utils import perpendicular_to_vectors, angle_between_vectors
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

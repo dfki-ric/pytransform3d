@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

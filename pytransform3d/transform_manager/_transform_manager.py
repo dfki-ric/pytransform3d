@@ -12,7 +12,7 @@ from ._transform_graph_base import TransformGraphBase
 from ..transformations import check_transform, plot_transform
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Hashable
     from mpl_toolkits.mplot3d import Axes3D
 

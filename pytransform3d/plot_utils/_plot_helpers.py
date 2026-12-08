@@ -12,7 +12,7 @@ from ._layout import make_3d_axis
 from ..rotations import unitx, unitz, perpendicular_to_vectors, norm_vector
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

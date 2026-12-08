@@ -17,7 +17,7 @@ from ._transform_operations import (
 )
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

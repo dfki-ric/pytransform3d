@@ -14,7 +14,7 @@ from scipy.sparse import csgraph
 from ..transformations import concat, invert_transform
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Hashable
 
 

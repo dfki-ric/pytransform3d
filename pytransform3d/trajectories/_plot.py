@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from ._pqs import transforms_from_pqs
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
     import numpy.typing as npt
 

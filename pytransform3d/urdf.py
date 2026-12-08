@@ -23,7 +23,7 @@ from .transform_manager import TransformManager
 from .transformations import transform_from, concat
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Hashable
     from lxml.etree import _Element as Element
     from mpl_toolkits.mplot3d import Axes3D

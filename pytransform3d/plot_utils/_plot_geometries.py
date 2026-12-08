@@ -15,7 +15,7 @@ from .._mesh_loader import load_mesh
 from ..transformations import transform
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

@@ -22,7 +22,7 @@ from ..trajectories import (
 from ..transformations import check_transform
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Hashable
 
 

@@ -11,7 +11,7 @@ from ._euler import general_intrinsic_euler_from_active_matrix
 from ._matrix import quaternion_from_matrix
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     import numpy as np
     import numpy.typing as npt
 

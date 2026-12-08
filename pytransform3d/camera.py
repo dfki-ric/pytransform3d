@@ -13,7 +13,7 @@ import numpy.typing as npt
 from .transformations import invert_transform, transform, check_transform
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from mpl_toolkits.mplot3d import Axes3D
 
 

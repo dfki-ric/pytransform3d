@@ -31,7 +31,7 @@ from .. import transformations as pt
 from ._artists import Artist
 
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Callable
     from ..transform_manager import TransformManager
 
