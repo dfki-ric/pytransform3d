@@ -52,6 +52,9 @@ def test_check_screw_axis():
     ):
         pt.check_screw_axis(np.r_[0, 0, 0, v])
 
+    with pytest.warns(DeprecationWarning, match="Zero screw axes"):
+        pt.check_screw_axis(np.zeros(6))
+
     S_pure_translation = np.r_[0, 0, 0, pr.norm_vector(v)]
     S = pt.check_screw_axis(S_pure_translation)
     assert_array_almost_equal(S, S_pure_translation)
@@ -155,6 +158,9 @@ def test_check_screw_matrix():
         ValueError, match="If the norm of the rotation axis is 0"
     ):
         pt.check_screw_matrix(screw_matrix)
+
+    with pytest.warns(DeprecationWarning, match="Zero screw axes"):
+        pt.check_screw_matrix(np.zeros((4, 4)))
 
     screw_matrix = pt.screw_matrix_from_screw_axis(
         np.array([1.0, 0.0, 0.0, 1.0, 0.0, 0.0])
@@ -400,11 +406,13 @@ def test_conversions_between_screw_axis_and_exponential_coordinates():
     assert_array_almost_equal(S, S2)
     assert pytest.approx(theta) == theta2
 
-    S = np.zeros(6)
-    theta = 0.0
+    # Identity: the axis is undefined, we use a translation along x
     S2, theta2 = pt.screw_axis_from_exponential_coordinates(np.zeros(6))
-    assert_array_almost_equal(S, S2)
-    assert pytest.approx(theta) == theta2
+    assert_array_almost_equal(S2, [0.0, 0.0, 0.0, 1.0, 0.0, 0.0])
+    assert theta2 == 0.0
+    assert_array_almost_equal(
+        pt.exponential_coordinates_from_screw_axis(S2, theta2), np.zeros(6)
+    )
 
     # Rotational noise of a pure translation must not be scaled up
     for v_norm in [1.0, 1e-3, 1e-6]:
@@ -465,12 +473,13 @@ def test_conversions_between_screw_matrix_and_transform_log():
     assert_array_almost_equal(S_mat, S_mat2)
     assert pytest.approx(theta) == theta2
 
-    S_mat = np.zeros((4, 4))
-    theta = 0.0
-    transform_log = pt.transform_log_from_screw_matrix(S_mat, theta)
-    S_mat2, theta2 = pt.screw_matrix_from_transform_log(transform_log)
+    # Identity: the axis is undefined, we use a translation along x
+    S_mat2, theta2 = pt.screw_matrix_from_transform_log(np.zeros((4, 4)))
     assert_array_almost_equal(S_mat, S_mat2)
-    assert pytest.approx(theta) == theta2
+    assert theta2 == 0.0
+    assert_array_almost_equal(
+        pt.transform_log_from_screw_matrix(S_mat2, theta2), np.zeros((4, 4))
+    )
 
     # Rotational noise of a pure translation must not be scaled up
     S_mat = np.zeros((4, 4))

@@ -1,5 +1,7 @@
 """Conversions between transform representations."""
 
+import warnings
+
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 
@@ -20,6 +22,24 @@ from ..rotations import (
 # would, e.g., accept an axis as pure translation in one function and
 # interpret it as a rotation in another.
 _NEAR_ZERO_TOL = 10.0 * np.finfo(float).eps
+
+
+def _check_translation_direction(v_norm, tolerance):
+    """Check norm of direction vector of a screw axis without rotation."""
+    if v_norm < _NEAR_ZERO_TOL:
+        warnings.warn(
+            "Zero screw axes are deprecated and will raise a ValueError in "
+            "the future. The screw axis of the identity transformation is "
+            "undefined, use any valid screw axis with theta = 0 instead, "
+            "e.g., a translation along the x-axis.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
+    elif abs(v_norm - 1.0) > tolerance:
+        raise ValueError(
+            "If the norm of the rotation axis is 0, then the direction "
+            "vector must have norm 1, but it is %g." % v_norm
+        )
 
 
 def check_screw_parameters(q, s_axis, h):
@@ -117,6 +137,12 @@ def check_screw_axis(screw_axis, tolerance=2e-6):
     ------
     ValueError
         If input is invalid
+
+    Warns
+    -----
+    DeprecationWarning
+        If the screw axis is zero. This will raise a ValueError in the
+        future.
     """
     screw_axis = np.asarray(screw_axis, dtype=np.float64)
     if screw_axis.ndim != 1 or screw_axis.shape[0] != 6:
@@ -132,12 +158,7 @@ def check_screw_axis(screw_axis, tolerance=2e-6):
             % omega_norm
         )
     if abs(omega_norm) < _NEAR_ZERO_TOL:
-        v_norm = np.linalg.norm(screw_axis[3:])
-        if abs(v_norm - 1.0) > tolerance:
-            raise ValueError(
-                "If the norm of the rotation axis is 0, then the direction "
-                "vector must have norm 1, but it is %g." % v_norm
-            )
+        _check_translation_direction(np.linalg.norm(screw_axis[3:]), tolerance)
 
     return screw_axis
 
@@ -233,6 +254,12 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
     ------
     ValueError
         If input is invalid
+
+    Warns
+    -----
+    DeprecationWarning
+        If the screw matrix is zero. This will raise a ValueError in the
+        future.
     """
     screw_matrix = np.asarray(screw_matrix, dtype=np.float64)
     if (
@@ -259,12 +286,9 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
             % omega_norm
         )
     if abs(omega_norm) < _NEAR_ZERO_TOL:
-        v_norm = np.linalg.norm(screw_matrix[:3, 3])
-        if abs(v_norm - 1.0) > tolerance and abs(v_norm) > np.finfo(float).eps:
-            raise ValueError(
-                "If the norm of the rotation axis is 0, then the direction "
-                "vector must have norm 1 or 0, but it is %g." % v_norm
-            )
+        _check_translation_direction(
+            np.linalg.norm(screw_matrix[:3, 3]), tolerance
+        )
 
     return screw_matrix
 
@@ -574,6 +598,12 @@ def screw_axis_from_exponential_coordinates(Stheta):
     theta : float
         Parameter of the transformation: theta is the angle of rotation
         and h * theta the translation.
+
+    Notes
+    -----
+    The screw axis of the identity transformation (theta = 0) is undefined.
+    In this case, we return a pure translation along the x-axis, as
+    screw_parameters_from_dual_quaternion does.
     """
     Stheta = check_exponential_coordinates(Stheta)
 
@@ -583,8 +613,8 @@ def screw_axis_from_exponential_coordinates(Stheta):
     if theta < _NEAR_ZERO_TOL:
         # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(v_theta)
-        if theta < np.finfo(float).eps:
-            return np.zeros(6), 0.0
+        if theta < np.finfo(float).eps:  # identity, see notes
+            return np.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0]), 0.0
         return np.concatenate((np.zeros(3), v_theta / theta)), theta
     return Stheta / theta, theta
 
@@ -737,6 +767,12 @@ def screw_matrix_from_transform_log(transform_log):
     theta : float
         Parameter of the transformation: theta is the angle of rotation
         and h * theta the translation.
+
+    Notes
+    -----
+    The screw axis of the identity transformation (theta = 0) is undefined.
+    In this case, we return a pure translation along the x-axis, as
+    screw_parameters_from_dual_quaternion does.
     """
     transform_log = check_transform_log(transform_log)
 
@@ -748,7 +784,8 @@ def screw_matrix_from_transform_log(transform_log):
         # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(transform_log[:3, 3])
         screw_matrix = np.zeros((4, 4))
-        if theta < np.finfo(float).eps:
+        if theta < np.finfo(float).eps:  # identity, see notes
+            screw_matrix[0, 3] = 1.0
             return screw_matrix, 0.0
         screw_matrix[:3, 3] = transform_log[:3, 3] / theta
         return screw_matrix, theta
