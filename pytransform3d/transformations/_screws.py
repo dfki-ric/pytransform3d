@@ -38,7 +38,7 @@ def _check_translation_direction(v_norm, tolerance):
     elif abs(v_norm - 1.0) > tolerance:
         raise ValueError(
             "If the norm of the rotation axis is 0, then the direction "
-            "vector must have norm 1, but it is %g." % v_norm
+            f"vector must have norm 1, but it is {v_norm:g}."
         )
 
 
@@ -82,7 +82,7 @@ def check_screw_parameters(q, s_axis, h):
     if s_axis.ndim != 1 or s_axis.shape[0] != 3:
         raise ValueError(
             "Expected 3D vector with shape (3,), got array-like "
-            "object with shape %s" % (s_axis.shape,)
+            f"object with shape {s_axis.shape}"
         )
     if np.linalg.norm(s_axis) == 0.0:
         raise ValueError("s_axis must not have norm 0")
@@ -91,7 +91,7 @@ def check_screw_parameters(q, s_axis, h):
     if q.ndim != 1 or q.shape[0] != 3:
         raise ValueError(
             "Expected 3D vector with shape (3,), got array-like "
-            "object with shape %s" % (q.shape,)
+            f"object with shape {q.shape}"
         )
     if np.isinf(h):  # pure translation
         q = np.zeros(3)
@@ -148,14 +148,14 @@ def check_screw_axis(screw_axis, tolerance=2e-6):
     if screw_axis.ndim != 1 or screw_axis.shape[0] != 6:
         raise ValueError(
             "Expected 3D vector with shape (6,), got array-like "
-            "object with shape %s" % (screw_axis.shape,)
+            f"object with shape {screw_axis.shape}"
         )
 
     omega_norm = np.linalg.norm(screw_axis[:3])
     if abs(omega_norm - 1.0) > tolerance and abs(omega_norm) > _NEAR_ZERO_TOL:
         raise ValueError(
-            "Norm of rotation axis must either be 0 or 1, but it is %g."
-            % omega_norm
+            "Norm of rotation axis must either be 0 or 1, but it is "
+            f"{omega_norm:g}."
         )
     if abs(omega_norm) < _NEAR_ZERO_TOL:
         _check_translation_direction(np.linalg.norm(screw_axis[3:]), tolerance)
@@ -201,7 +201,7 @@ def check_exponential_coordinates(Stheta):
     if Stheta.ndim != 1 or Stheta.shape[0] != 6:
         raise ValueError(
             "Expected array-like with shape (6,), got array-like "
-            "object with shape %s" % (Stheta.shape,)
+            f"object with shape {Stheta.shape}"
         )
     return Stheta
 
@@ -269,7 +269,7 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
     ):
         raise ValueError(
             "Expected array-like with shape (4, 4), got array-like "
-            "object with shape %s" % (screw_matrix.shape,)
+            f"object with shape {screw_matrix.shape}"
         )
     if any(screw_matrix[3] != 0.0):
         raise ValueError("Last row of screw matrix must only contains zeros.")
@@ -282,8 +282,8 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
 
     if abs(omega_norm - 1.0) > tolerance and abs(omega_norm) > _NEAR_ZERO_TOL:
         raise ValueError(
-            "Norm of rotation axis must either be 0 or 1, but it is %g."
-            % omega_norm
+            "Norm of rotation axis must either be 0 or 1, but it is "
+            f"{omega_norm:g}."
         )
     if abs(omega_norm) < _NEAR_ZERO_TOL:
         _check_translation_direction(
@@ -330,7 +330,7 @@ def check_transform_log(transform_log, tolerance=2e-6, strict_check=True):
     ):
         raise ValueError(
             "Expected array-like with shape (4, 4), got array-like "
-            "object with shape %s" % (transform_log.shape,)
+            f"object with shape {transform_log.shape}"
         )
     if any(transform_log[3] != 0.0):
         raise ValueError(

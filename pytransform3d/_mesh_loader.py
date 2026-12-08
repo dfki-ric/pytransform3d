@@ -42,8 +42,8 @@ def load_mesh(filename):
 
     if not mesh_loaded:  # pragma: no cover
         raise ImportError(
-            "Could not load mesh from '%s'. Please install one of the "
-            "optional dependencies 'trimesh' or 'open3d'." % filename
+            f"Could not load mesh from '{filename}'. Please install one of the "
+            "optional dependencies 'trimesh' or 'open3d'."
         )
 
     return mesh
@@ -98,7 +98,7 @@ class MeshBase(abc.ABC):
 
 class _Trimesh(MeshBase):
     def __init__(self, filename):
-        super(_Trimesh, self).__init__(filename)
+        super().__init__(filename)
         self.mesh = None
 
     def load(self):
@@ -169,7 +169,7 @@ class _Trimesh(MeshBase):
 
 class _Open3DMesh(MeshBase):  # pragma: no cover
     def __init__(self, filename):
-        super(_Open3DMesh, self).__init__(filename)
+        super().__init__(filename)
         self.mesh = None
 
     def load(self):

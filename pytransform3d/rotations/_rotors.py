@@ -29,7 +29,7 @@ def check_rotor(rotor):
     if rotor.ndim != 1 or rotor.shape[0] != 4:
         raise ValueError(
             "Expected rotor with shape (4,), got "
-            "array-like object with shape %s" % (rotor.shape,)
+            f"array-like object with shape {rotor.shape}"
         )
     return norm_vector(rotor)
 

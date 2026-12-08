@@ -37,7 +37,7 @@ def check_quaternion(q, unit=True):
     if q.ndim != 1 or q.shape[0] != 4:
         raise ValueError(
             "Expected quaternion with shape (4,), got "
-            "array-like object with shape %s" % (q.shape,)
+            f"array-like object with shape {q.shape}"
         )
     if unit:
         return norm_vector(q)
@@ -69,7 +69,7 @@ def check_quaternions(Q, unit=True):
     if Q_checked.ndim != 2 or Q_checked.shape[1] != 4:
         raise ValueError(
             "Expected quaternion array with shape (n_steps, 4), got "
-            "array-like object with shape %s" % (Q_checked.shape,)
+            f"array-like object with shape {Q_checked.shape}"
         )
     if unit:
         for i in range(len(Q)):

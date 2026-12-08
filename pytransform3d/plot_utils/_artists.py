@@ -29,7 +29,7 @@ class Frame(artist.Artist):
     """
 
     def __init__(self, A2B, label=None, s=1.0, **kwargs):
-        super(Frame, self).__init__()
+        super().__init__()
 
         if "c" in kwargs:
             kwargs.pop("c")
@@ -102,7 +102,7 @@ class Frame(artist.Artist):
             if self.draw_label_indicator:
                 self.label_indicator.draw(renderer, *args, **kwargs)
             self.label_text.draw(renderer, *args, **kwargs)
-        super(Frame, self).draw(renderer, *args, **kwargs)
+        super().draw(renderer, *args, **kwargs)
 
     def add_frame(self, axis):
         """Add the frame to a 3D axis."""
@@ -139,7 +139,7 @@ class LabeledFrame(Frame):
         self.x_label = Text3D(0, 0, 0, text="", zdir="x")
         self.y_label = Text3D(0, 0, 0, text="", zdir="x")
         self.z_label = Text3D(0, 0, 0, text="", zdir="x")
-        super(LabeledFrame, self).__init__(A2B, label=label, s=s, **kwargs)
+        super().__init__(A2B, label=label, s=s, **kwargs)
 
     def set_data(self, A2B, label=None):
         """Set the transformation data.
@@ -152,7 +152,7 @@ class LabeledFrame(Frame):
         label : str, optional (default: None)
             Name of the frame
         """
-        super(LabeledFrame, self).set_data(A2B, label)
+        super().set_data(A2B, label)
 
         R = A2B[:3, :3]
         p = A2B[:3, 3]
@@ -178,11 +178,11 @@ class LabeledFrame(Frame):
         self.x_label.draw(renderer, *args, **kwargs)
         self.y_label.draw(renderer, *args, **kwargs)
         self.z_label.draw(renderer, *args, **kwargs)
-        super(LabeledFrame, self).draw(renderer, *args, **kwargs)
+        super().draw(renderer, *args, **kwargs)
 
     def add_frame(self, axis):
         """Add the frame to a 3D axis."""
-        super(LabeledFrame, self).add_frame(axis)
+        super().add_frame(axis)
         axis._add_text(self.x_label)
         axis._add_text(self.y_label)
         axis._add_text(self.z_label)
@@ -214,7 +214,7 @@ class Trajectory(artist.Artist):
     def __init__(
         self, H, show_direction=True, n_frames=10, s=1.0, label=None, **kwargs
     ):
-        super(Trajectory, self).__init__()
+        super().__init__()
 
         self.show_direction = show_direction
 
@@ -269,7 +269,7 @@ class Trajectory(artist.Artist):
             key_frame.draw(renderer, *args, **kwargs)
         if self.show_direction:
             self.direction_arrow.draw(renderer)
-        super(Trajectory, self).draw(renderer, *args, **kwargs)
+        super().draw(renderer, *args, **kwargs)
 
     def add_trajectory(self, axis):
         """Add the trajectory to a 3D axis."""
@@ -287,7 +287,7 @@ class Arrow3D(FancyArrowPatch):
     """
 
     def __init__(self, xs, ys, zs, *args, **kwargs):
-        super(Arrow3D, self).__init__((0, 0), (0, 0), *args, **kwargs)
+        super().__init__((0, 0), (0, 0), *args, **kwargs)
         self._verts3d = xs, ys, zs
 
     def set_data(self, xs, ys, zs):
@@ -316,7 +316,7 @@ class Arrow3D(FancyArrowPatch):
             M = renderer.M
         xs, ys, zs = proj3d.proj_transform(xs3d, ys3d, zs3d, M)
         self.set_positions((xs[0], ys[0]), (xs[1], ys[1]))
-        super(Arrow3D, self).draw(renderer)
+        super().draw(renderer)
 
     def do_3d_projection(self, renderer=None):
         # This supports both matplotlib 3.4 and 3.5
@@ -363,7 +363,7 @@ class Camera(artist.Artist):
         sensor_size=(1920, 1080),
         **kwargs,
     ):
-        super(Camera, self).__init__()
+        super().__init__()
 
         if "c" in kwargs:
             color = kwargs.pop("c")
@@ -423,7 +423,7 @@ class Camera(artist.Artist):
         for b in self.lines_sensor:
             b.draw(renderer, *args, **kwargs)
         self.line_top.draw(renderer, *args, **kwargs)
-        super(Camera, self).draw(renderer, *args, **kwargs)
+        super().draw(renderer, *args, **kwargs)
 
     def add_camera(self, axis):
         """Add the camera to a 3D axis."""

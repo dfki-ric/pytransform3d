@@ -200,8 +200,8 @@ def dual_quaternions_sclerp(starts, ends, ts):
         ts.ndim > 0 and ts.shape != starts.shape[:-1]
     ):
         raise ValueError(
-            "ts array, shape=%s must have the same number of elements as "
-            "starts array, shape=%s" % (ts.shape, starts.shape)
+            f"ts array, shape={ts.shape} must have the same number of "
+            f"elements as starts array, shape={starts.shape}"
         )
 
     diffs = batch_concatenate_dual_quaternions(batch_dq_q_conj(starts), ends)

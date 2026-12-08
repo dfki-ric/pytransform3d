@@ -61,14 +61,14 @@ def check_matrix(R, tolerance=2e-6, strict_check=True):
     if R.ndim != 2 or R.shape[0] != 3 or R.shape[1] != 3:
         raise ValueError(
             "Expected rotation matrix with shape (3, 3), got "
-            "array-like object with shape %s" % (R.shape,)
+            f"array-like object with shape {R.shape}"
         )
     RRT = np.dot(R, R.T)
     if not np.allclose(RRT, np.eye(3), atol=tolerance, rtol=0.0):
         error_msg = (
             "Expected rotation matrix, but it failed the test "
             "for inversion by transposition. np.dot(R, R.T) "
-            "gives %r" % RRT
+            f"gives {RRT!r}"
         )
         if strict_check:
             raise ValueError(error_msg)
@@ -77,8 +77,8 @@ def check_matrix(R, tolerance=2e-6, strict_check=True):
     if R_det < 0.0:
         error_msg = (
             "Expected rotation matrix, but it failed the test "
-            "for the determinant, which should be 1 but is %g; "
-            "that is, it probably represents a rotoreflection" % R_det
+            f"for the determinant, which should be 1 but is {R_det:g}; "
+            "that is, it probably represents a rotoreflection"
         )
         if strict_check:
             raise ValueError(error_msg)
@@ -365,7 +365,7 @@ def matrix_from_rotation_6d(rotation_6d):
     if rotation_6d.shape != (6,):
         raise ValueError(
             "Expected 6D rotation representation with shape (6,), got "
-            "array-like object with shape %s" % (rotation_6d.shape,)
+            f"array-like object with shape {rotation_6d.shape}"
         )
     return matrix_from_two_vectors(rotation_6d[:3], rotation_6d[3:])
 

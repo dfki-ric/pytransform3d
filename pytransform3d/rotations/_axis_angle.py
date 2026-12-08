@@ -32,7 +32,7 @@ def check_axis_angle(a):
     if a.ndim != 1 or a.shape[0] != 4:
         raise ValueError(
             "Expected axis and angle in array with shape (4,), "
-            "got array-like object with shape %s" % (a.shape,)
+            f"got array-like object with shape {a.shape}"
         )
     return norm_axis_angle(a)
 
@@ -59,7 +59,7 @@ def check_compact_axis_angle(a):
     if a.ndim != 1 or a.shape[0] != 3:
         raise ValueError(
             "Expected axis and angle in array with shape (3,), "
-            "got array-like object with shape %s" % (a.shape,)
+            f"got array-like object with shape {a.shape}"
         )
     return norm_compact_axis_angle(a)
 

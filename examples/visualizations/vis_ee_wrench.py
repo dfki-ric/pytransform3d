@@ -164,7 +164,7 @@ while (
 
 tm = UrdfTransformManager()
 filename = os.path.join(data_dir, "robot_with_visuals.urdf")
-with open(filename, "r") as f:
+with open(filename) as f:
     robot_urdf = f.read()
     tm.load_urdf(robot_urdf, mesh_path=data_dir)
 tm.set_joint("joint2", 0.2 * np.pi)

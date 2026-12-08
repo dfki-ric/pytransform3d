@@ -161,7 +161,7 @@ class TransformGraphBase(abc.ABC):
     def _find_connected_transforms(self, frame):
         """Find all transformations connected to a frame."""
         connected_transforms = []
-        for from_frame, to_frame in self.transform_to_ij_index.keys():
+        for from_frame, to_frame in self.transform_to_ij_index:
             if from_frame == frame or to_frame == frame:
                 connected_transforms.append((from_frame, to_frame))
         return connected_transforms
@@ -264,9 +264,9 @@ class TransformGraphBase(abc.ABC):
         """
         if self.check:
             if from_frame not in self.nodes:
-                raise KeyError("Unknown frame '%s'" % from_frame)
+                raise KeyError(f"Unknown frame '{from_frame}'")
             if to_frame not in self.nodes:
-                raise KeyError("Unknown frame '%s'" % to_frame)
+                raise KeyError(f"Unknown frame '{to_frame}'")
 
         if self._transform_available((from_frame, to_frame)):
             return self._get_transform((from_frame, to_frame))
@@ -282,8 +282,8 @@ class TransformGraphBase(abc.ABC):
         j = self.nodes.index(to_frame)
         if not np.isfinite(self.dist[i, j]):
             raise KeyError(
-                "Cannot compute path from frame '%s' to "
-                "frame '%s'." % (from_frame, to_frame)
+                f"Cannot compute path from frame '{from_frame}' to "
+                f"frame '{to_frame}'."
             )
 
         path = self._shortest_path(i, j)

@@ -64,7 +64,7 @@ class TransformManager(TransformGraphBase):
     """
 
     def __init__(self, strict_check=True, check=True):
-        super(TransformManager, self).__init__(strict_check, check)
+        super().__init__(strict_check, check)
         self._transforms = {}
 
     @property
@@ -137,7 +137,7 @@ class TransformManager(TransformGraphBase):
             If the frame is unknown
         """
         if frame not in self.nodes:
-            raise KeyError("Unknown frame '%s'" % frame)
+            raise KeyError(f"Unknown frame '{frame}'")
 
         nodes = self._whitelisted_nodes(whitelist)
 
@@ -199,7 +199,7 @@ class TransformManager(TransformGraphBase):
             If the frame is unknown
         """
         if frame not in self.nodes:
-            raise KeyError("Unknown frame '%s'" % frame)
+            raise KeyError(f"Unknown frame '{frame}'")
 
         if ax is None:
             from ..plot_utils import make_3d_axis
@@ -253,8 +253,7 @@ class TransformManager(TransformGraphBase):
             nonwhitlisted_nodes = whitelist.difference(nodes)
             if nonwhitlisted_nodes:
                 raise KeyError(
-                    "Whitelist contains unknown nodes: '%s'"
-                    % nonwhitlisted_nodes
+                    f"Whitelist contains unknown nodes: '{nonwhitlisted_nodes}'"
                 )
         return nodes
 
@@ -298,10 +297,9 @@ class TransformManager(TransformGraphBase):
             graph.add_node(node)
         for frames, A2B in self._transforms.items():
             frame_a, frame_b = frames
-            connection_name = "%s to %s\n%s" % (
-                _dot_display_name(str(frame_a)),
-                _dot_display_name(str(frame_b)),
-                str(np.round(A2B, 3)),
+            connection_name = (
+                f"{_dot_display_name(str(frame_a))} to "
+                f"{_dot_display_name(str(frame_b))}\n{np.round(A2B, 3)}"
             )
             node = pydot.Node(
                 connection_name,

@@ -30,7 +30,7 @@ def check_mrp(mrp):
     if mrp.ndim != 1 or mrp.shape[0] != 3:
         raise ValueError(
             "Expected modified Rodrigues parameters with shape (3,), got "
-            "array-like object with shape %s" % (mrp.shape,)
+            f"array-like object with shape {mrp.shape}"
         )
     return mrp
 
@@ -239,7 +239,7 @@ def mrp_prod_vector(mrp, v):
     if v.shape != (3,):
         raise ValueError(
             "Expected vector with shape (3,), got array-like object "
-            "with shape %s" % (v.shape,)
+            f"with shape {v.shape}"
         )
     norm_sq = np.dot(mrp, mrp)
     denominator = 1.0 + norm_sq

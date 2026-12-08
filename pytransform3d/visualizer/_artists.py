@@ -1194,7 +1194,7 @@ class Graph(Artist):
         self.s = s
 
         if self.frame not in self.tm.nodes:
-            raise KeyError("Unknown frame '%s'" % self.frame)
+            raise KeyError(f"Unknown frame '{self.frame}'")
 
         self.nodes = list(sorted(self.tm._whitelisted_nodes(whitelist)))
 
@@ -1210,7 +1210,7 @@ class Graph(Artist):
 
         self.connections = {}
         if self.show_connections:
-            for frame_names in self.tm.transforms.keys():
+            for frame_names in self.tm.transforms:
                 from_frame, to_frame = frame_names
                 if from_frame in self.tm.nodes and to_frame in self.tm.nodes:
                     try:

@@ -57,7 +57,7 @@ class UrdfTransformManager(TransformManager):
     """
 
     def __init__(self, strict_check=True, check=True):
-        super(UrdfTransformManager, self).__init__(strict_check, check)
+        super().__init__(strict_check, check)
         self._joints = {}
         self.collision_objects = []
         self.visuals = []
@@ -128,7 +128,7 @@ class UrdfTransformManager(TransformManager):
             If joint_name is unknown
         """
         if joint_name not in self._joints:
-            raise KeyError("Joint '%s' is not known" % joint_name)
+            raise KeyError(f"Joint '{joint_name}' is not known")
         from_frame, to_frame, child2parent, axis, limits, joint_type = (
             self._joints[joint_name]
         )
@@ -180,7 +180,7 @@ class UrdfTransformManager(TransformManager):
             If joint_name is unknown
         """
         if joint_name not in self._joints:
-            raise KeyError("Joint '%s' is not known" % joint_name)
+            raise KeyError(f"Joint '{joint_name}' is not known")
         return self._joints[joint_name][4]
 
     def load_urdf(self, urdf_xml, mesh_path=None, package_dir=None):
@@ -525,7 +525,7 @@ def _parse_link(link, materials, mesh_path, package_dir, strict_check):
         result.inertia[:, :] = _parse_inertia(inertial)
         result.transforms.append(
             (
-                "inertial_frame:%s" % result.name,
+                f"inertial_frame:{result.name}",
                 result.name,
                 result.inertial_frame,
             )
@@ -542,7 +542,7 @@ def _parse_link_children(
     shape_objects = []
     transforms = []
     for i, child in enumerate(children):
-        name = "%s:%s/%s" % (
+        name = "{}:{}/{}".format(
             child_type,
             link.attrib["name"],
             child.attrib.get("name", i),
@@ -569,7 +569,7 @@ def _parse_geometry(child, name, color, mesh_path, package_dir):
     """Parse geometric primitives (box, cylinder, sphere) or meshes."""
     geometry = child.find("geometry")
     if geometry is None:
-        raise UrdfException("Missing geometry tag in link '%s'" % name)
+        raise UrdfException(f"Missing geometry tag in link '{name}'")
     result = []
     for shape_type in ["box", "cylinder", "sphere", "mesh"]:
         shapes = geometry.findall(shape_type)
@@ -634,46 +634,43 @@ def _parse_joint(joint, link_names, strict_check):
     j.joint_name = joint.attrib["name"]
 
     if "type" not in joint.attrib:
-        raise UrdfException(
-            "Joint type is missing in joint '%s'." % j.joint_name
-        )
+        raise UrdfException(f"Joint type is missing in joint '{j.joint_name}'.")
 
     parent = joint.find("parent")
     if parent is None:
-        raise UrdfException("No parent specified in joint '%s'" % j.joint_name)
+        raise UrdfException(f"No parent specified in joint '{j.joint_name}'")
     if "link" not in parent.attrib:
         raise UrdfException(
-            "No parent link name given in joint '%s'." % j.joint_name
+            f"No parent link name given in joint '{j.joint_name}'."
         )
     j.parent = parent.attrib["link"]
     if j.parent not in link_names:
         raise UrdfException(
-            "Parent link '%s' of joint '%s' is not "
-            "defined." % (j.parent, j.joint_name)
+            f"Parent link '{j.parent}' of joint '{j.joint_name}' is not "
+            "defined."
         )
 
     child = joint.find("child")
     if child is None:
-        raise UrdfException("No child specified in joint '%s'" % j.joint_name)
+        raise UrdfException(f"No child specified in joint '{j.joint_name}'")
     if "link" not in child.attrib:
         raise UrdfException(
-            "No child link name given in joint '%s'." % j.joint_name
+            f"No child link name given in joint '{j.joint_name}'."
         )
     j.child = child.attrib["link"]
     if j.child not in link_names:
         raise UrdfException(
-            "Child link '%s' of joint '%s' is not "
-            "defined." % (j.child, j.joint_name)
+            f"Child link '{j.child}' of joint '{j.joint_name}' is not "
+            "defined."
         )
 
     j.joint_type = joint.attrib["type"]
 
     if j.joint_type in ["planar", "floating"]:
-        raise UrdfException("Unsupported joint type '%s'" % j.joint_type)
+        raise UrdfException(f"Unsupported joint type '{j.joint_type}'")
     if j.joint_type not in ["revolute", "continuous", "prismatic", "fixed"]:
         raise UrdfException(
-            "Joint type '%s' is not allowed in a URDF "
-            "document." % j.joint_type
+            f"Joint type '{j.joint_type}' is not allowed in a URDF " "document."
         )
 
     j.child2parent = _parse_origin(joint, strict_check)
@@ -764,7 +761,7 @@ def _add_joints(tm, joints):
             )
 
 
-class Link(object):
+class Link:
     """Link from URDF file.
 
     This class is only required temporarily while we parse the URDF.
@@ -804,7 +801,7 @@ class Link(object):
         self.inertia = np.zeros((3, 3))
 
 
-class Joint(object):
+class Joint:
     """Joint from URDF file.
 
     This class is only required temporarily while we parse the URDF.
@@ -843,7 +840,7 @@ class Joint(object):
         self.limits = float("-inf"), float("inf")
 
 
-class Geometry(object):
+class Geometry:
     """Geometrical object."""
 
     def __init__(self, frame, mesh_path, package_dir, color):
@@ -865,7 +862,7 @@ class Box(Geometry):
     """Geometrical object: box."""
 
     def __init__(self, frame, mesh_path, package_dir, color):
-        super(Box, self).__init__(frame, mesh_path, package_dir, color)
+        super().__init__(frame, mesh_path, package_dir, color)
         self.size = np.zeros(3)
 
     def parse(self, xml):
@@ -890,7 +887,7 @@ class Sphere(Geometry):
     """Geometrical object: sphere."""
 
     def __init__(self, frame, mesh_path, package_dir, color):
-        super(Sphere, self).__init__(frame, mesh_path, package_dir, color)
+        super().__init__(frame, mesh_path, package_dir, color)
         self.radius = 0.0
 
     def parse(self, xml):
@@ -921,7 +918,7 @@ class Cylinder(Geometry):
     """Geometrical object: cylinder."""
 
     def __init__(self, frame, mesh_path, package_dir, color):
-        super(Cylinder, self).__init__(frame, mesh_path, package_dir, color)
+        super().__init__(frame, mesh_path, package_dir, color)
         self.radius = 0.0
         self.length = 0.0
 
@@ -958,7 +955,7 @@ class Mesh(Geometry):
     """Geometrical object: mesh."""
 
     def __init__(self, frame, mesh_path, package_dir, color):
-        super(Mesh, self).__init__(frame, mesh_path, package_dir, color)
+        super().__init__(frame, mesh_path, package_dir, color)
         self.filename = None
         self.scale = np.ones(3)
 

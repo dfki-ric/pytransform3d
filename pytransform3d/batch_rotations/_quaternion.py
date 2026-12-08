@@ -107,23 +107,23 @@ def batch_concatenate_quaternions(Q1, Q2, out=None):
     if Q1.ndim != Q2.ndim:
         raise ValueError(
             "Number of dimensions must be the same. "
-            "Got %d for Q1 and %d for Q2." % (Q1.ndim, Q2.ndim)
+            f"Got {Q1.ndim} for Q1 and {Q2.ndim} for Q2."
         )
     for d in range(Q1.ndim - 1):
         if Q1.shape[d] != Q2.shape[d]:
             raise ValueError(
-                "Size of dimension %d does not match: %d != %d"
-                % (d + 1, Q1.shape[d], Q2.shape[d])
+                f"Size of dimension {d + 1} does not match: "
+                f"{Q1.shape[d]} != {Q2.shape[d]}"
             )
     if Q1.shape[-1] != 4:
         raise ValueError(
             "Last dimension of first argument does not match. A quaternion "
-            "must have 4 entries, got %d" % Q1.shape[-1]
+            f"must have 4 entries, got {Q1.shape[-1]}"
         )
     if Q2.shape[-1] != 4:
         raise ValueError(
             "Last dimension of second argument does not match. A quaternion "
-            "must have 4 entries, got %d" % Q2.shape[-1]
+            f"must have 4 entries, got {Q2.shape[-1]}"
         )
 
     if out is None:

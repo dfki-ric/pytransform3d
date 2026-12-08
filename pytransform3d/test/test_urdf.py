@@ -366,7 +366,7 @@ def test_joint_angles():
     tm = UrdfTransformManager()
     tm.load_urdf(COMPI_URDF)
     for i in range(1, 7):
-        tm.set_joint("joint%d" % i, 0.1 * i)
+        tm.set_joint(f"joint{i}", 0.1 * i)
     link7_to_linkmount = tm.get_transform("link6", "linkmount")
     assert_array_almost_equal(
         link7_to_linkmount,
@@ -920,7 +920,7 @@ def test_plot_mesh_smoke_with_scale():
 
     BASE_DIR = "test/test_data/"
     tm = UrdfTransformManager()
-    with open(BASE_DIR + "simple_mechanism.urdf", "r") as f:
+    with open(BASE_DIR + "simple_mechanism.urdf") as f:
         tm.load_urdf(f.read(), mesh_path=BASE_DIR)
     tm.set_joint("joint", -1.1)
     ax = tm.plot_frames_in(
@@ -939,7 +939,7 @@ def test_plot_without_mesh():
 
     BASE_DIR = "test/test_data/"
     tm = UrdfTransformManager()
-    with open(BASE_DIR + "simple_mechanism.urdf", "r") as f:
+    with open(BASE_DIR + "simple_mechanism.urdf") as f:
         tm.load_urdf(f.read(), mesh_path=None)
     tm.set_joint("joint", -1.1)
     ax = tm.plot_frames_in(
@@ -1248,14 +1248,14 @@ def test_serialization():
     tm = UrdfTransformManager()
     tm.load_urdf(COMPI_URDF)
     for i in range(1, 7):
-        tm.set_joint("joint%d" % i, 0.1)
+        tm.set_joint(f"joint{i}", 0.1)
 
     filename = "compi.json"
     try:
         tm_dict = tm.to_dict()
         with open(filename, "w") as f:
             json.dump(tm_dict, f)
-        with open(filename, "r") as f:
+        with open(filename) as f:
             tm_dict2 = json.load(f)
         tm2 = UrdfTransformManager.from_dict(tm_dict2)
 

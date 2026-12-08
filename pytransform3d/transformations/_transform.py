@@ -54,13 +54,13 @@ def check_transform(A2B, tolerance=2e-6, strict_check=True):
         )
     if not isinstance(strict_check, (bool, np.bool_)):
         raise TypeError(
-            "strict_check must be a bool, got %s." % type(strict_check).__name__
+            f"strict_check must be a bool, got {type(strict_check).__name__}."
         )
     A2B = np.asarray(A2B, dtype=np.float64)
     if A2B.ndim != 2 or A2B.shape[0] != 4 or A2B.shape[1] != 4:
         raise ValueError(
             "Expected homogeneous transformation matrix with "
-            "shape (4, 4), got array-like object with shape %s" % (A2B.shape,)
+            f"shape (4, 4), got array-like object with shape {A2B.shape}"
         )
     check_matrix(A2B[:3, :3], tolerance, strict_check)
     if not np.allclose(
@@ -68,7 +68,7 @@ def check_transform(A2B, tolerance=2e-6, strict_check=True):
     ):
         error_msg = (
             "Expected homogeneous transformation matrix with "
-            "[0, 0, 0, 1] at the bottom, got %r" % A2B
+            f"[0, 0, 0, 1] at the bottom, got {A2B!r}"
         )
         if strict_check:
             raise ValueError(error_msg)

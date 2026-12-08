@@ -29,7 +29,7 @@ def check_pq(pq):
     if pq.ndim != 1 or pq.shape[0] != 7:
         raise ValueError(
             "Expected position and orientation quaternion in a "
-            "1D array, got array-like object with shape %s" % (pq.shape,)
+            f"1D array, got array-like object with shape {pq.shape}"
         )
     return pq
 

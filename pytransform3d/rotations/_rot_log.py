@@ -40,12 +40,12 @@ def check_skew_symmetric_matrix(V, tolerance=2e-6, strict_check=True):
     if V.ndim != 2 or V.shape[0] != 3 or V.shape[1] != 3:
         raise ValueError(
             "Expected skew-symmetric matrix with shape (3, 3), "
-            "got array-like object with shape %s" % (V.shape,)
+            f"got array-like object with shape {V.shape}"
         )
     if not np.allclose(V.T, -V, atol=tolerance, rtol=0.0):
         error_msg = (
             "Expected skew-symmetric matrix, but it failed the test "
-            "V.T = %r\n-V = %r" % (V.T, -V)
+            f"V.T = {V.T!r}\n-V = {-V!r}"
         )
         if strict_check:
             raise ValueError(error_msg)

@@ -62,7 +62,7 @@ def check_dual_quaternion(dq, unit=True):
     if dq.ndim != 1 or dq.shape[0] != 8:
         raise ValueError(
             "Expected dual quaternion with shape (8,), got "
-            "array-like object with shape %s" % (dq.shape,)
+            f"array-like object with shape {dq.shape}"
         )
     if unit:
         # Norm of a dual quaternion only depends on the real part because

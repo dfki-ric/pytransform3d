@@ -40,9 +40,9 @@ def make_3d_axis(ax_s, pos=111, unit=None, n_ticks=5):
         ylabel = "Y"
         zlabel = "Z"
     else:
-        xlabel = "X [%s]" % unit
-        ylabel = "Y [%s]" % unit
-        zlabel = "Z [%s]" % unit
+        xlabel = f"X [{unit}]"
+        ylabel = f"Y [{unit}]"
+        zlabel = f"Z [{unit}]"
 
     plt.setp(
         ax,

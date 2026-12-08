@@ -84,7 +84,7 @@ class ProbabilisticRobotKinematics(UrdfTransformManager):
         mesh_path=None,
         package_dir=None,
     ):
-        super(ProbabilisticRobotKinematics, self).__init__(check=False)
+        super().__init__(check=False)
         self.load_urdf(robot_urdf, mesh_path=mesh_path, package_dir=package_dir)
         self.ee2base_home, self.screw_axes_home = self._get_screw_axes(
             ee_frame, base_frame, joint_names
@@ -131,7 +131,7 @@ class ProbabilisticRobotKinematics(UrdfTransformManager):
                 h = np.inf
             else:
                 raise NotImplementedError(
-                    "Joint type %s not supported." % joint_type
+                    f"Joint type {joint_type} not supported."
                 )
 
             screw_axis = pt.screw_axis_from_screw_parameters(q, s_axis, h)
@@ -288,12 +288,12 @@ while (
     search_path = os.path.join(search_path, "..")
     data_dir = os.path.join(search_path, BASE_DIR)
 filename = os.path.join(data_dir, "robot_with_visuals.urdf")
-with open(filename, "r") as f:
+with open(filename) as f:
     robot_urdf = f.read()
 
 # %%
 # define the kinematic chain that we are interested in,
-joint_names = ["joint%d" % i for i in range(1, 7)]
+joint_names = [f"joint{i}" for i in range(1, 7)]
 tm = ProbabilisticRobotKinematics(
     robot_urdf, "tcp", "linkmount", joint_names, mesh_path=data_dir
 )

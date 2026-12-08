@@ -101,12 +101,6 @@ ignore=[
     "I001",  # isort found an import in the wrong position
     "SIM108",  # Use ternary operator
     "UP038",  # `X | Y` in isinstance is slower than a tuple
-    # old Python style, should be deprecated soon
-    "UP004",  # Class inherits from `object`
-    "UP008",  # Use `super()` instead of `super(__class__, self)`
-    "UP015",  # Unnecessary mode argument
-    "UP031",  # Use format specifiers instead of percent format
-    "SIM118",  # Use `key in dict` instead of `key in dict.keys()`
 ]
 
 [tool.ruff.lint.flake8-bugbear]

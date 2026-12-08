@@ -115,7 +115,7 @@ if qt_available:
         frameChanged = QtCore.pyqtSignal()
 
         def __init__(self, base_frame, xlim, ylim, zlim, parent=None):
-            super(PositionEulerEditor, self).__init__(parent)
+            super().__init__(parent)
 
             self.dim_labels = ["x", "y", "z", "X", "Y'", "Z''"]
             self.limits = [
@@ -164,7 +164,7 @@ if qt_available:
                 slider_group.addWidget(slider, 2, i)
                 slider_group.addWidget(self.spinboxes[i], 3, i)
             slider_groupbox = QGroupBox(
-                "Transformation in frame '%s'" % base_frame
+                f"Transformation in frame '{base_frame}'"
             )
             slider_groupbox.setLayout(slider_group)
             layout = QHBoxLayout()
@@ -295,7 +295,7 @@ if qt_available:
         ):
             self.app = QApplication(sys.argv)
 
-            super(TransformEditor, self).__init__(parent)
+            super().__init__(parent)
             self.transform_manager = self._init_transform_manager(
                 transform_manager, base_frame
             )
@@ -320,7 +320,7 @@ if qt_available:
             """Transform all nodes into the reference frame."""
             tm = TransformManager()
             if frame not in transform_manager.nodes:
-                raise KeyError("Unknown frame '%s'" % frame)
+                raise KeyError(f"Unknown frame '{frame}'")
 
             for node in transform_manager.nodes:
                 try:
@@ -420,5 +420,5 @@ if qt_available:
 
         def show(self):
             """Start GUI."""
-            super(TransformEditor, self).show()
+            super().show()
             self.app.exec_()

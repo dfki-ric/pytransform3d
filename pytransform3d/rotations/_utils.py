@@ -24,7 +24,7 @@ def check_axis_index(name, i):
         If basis is invalid
     """
     if i not in [0, 1, 2]:
-        raise ValueError("Axis index %s (%d) must be in [0, 1, 2]" % (name, i))
+        raise ValueError(f"Axis index {name} ({i}) must be in [0, 1, 2]")
 
 
 def norm_vector(v):

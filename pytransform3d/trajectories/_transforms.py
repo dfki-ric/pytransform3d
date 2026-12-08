@@ -180,8 +180,8 @@ def concat_dynamic(A2B, B2C):
         return concat_many_to_many(A2B, B2C)
     else:
         raise ValueError(
-            "Expected ndim 2 or 3; got B2C.ndim=%d, A2B.ndim=%d"
-            % (B2C.ndim, A2B.ndim)
+            f"Expected ndim 2 or 3; got B2C.ndim={B2C.ndim}, "
+            f"A2B.ndim={A2B.ndim}"
         )
 
 

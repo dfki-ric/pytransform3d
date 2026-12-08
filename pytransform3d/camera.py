@@ -126,7 +126,7 @@ def cam2sensor(P_cam, focal_length, kappa=0.0):
     n_points, n_dims = P_cam.shape
     if n_dims not in (3, 4):
         raise ValueError(
-            "Expected 3- or 4-dimensional points, got %d " "dimensions" % n_dims
+            f"Expected 3- or 4-dimensional points, got {n_dims} dimensions"
         )
     if focal_length <= 0.0:
         raise ValueError("Focal length must be greater than 0.")

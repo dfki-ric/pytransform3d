@@ -353,7 +353,7 @@ def plot_cylinder(
     if inner_radius <= 0.0:
         raise ValueError(
             "Thickness of cylindrical shell results in "
-            "invalid inner radius: %g" % inner_radius
+            f"invalid inner radius: {inner_radius:g}"
         )
 
     if wireframe:

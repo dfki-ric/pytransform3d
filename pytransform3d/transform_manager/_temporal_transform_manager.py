@@ -157,8 +157,8 @@ class NumpyTimeseriesTransform(TimeVaryingTransform):
             indices = np.where(out_of_range)[0]
             times = query_time_arr[indices]
             raise ValueError(
-                "Query time at indices %s, time(s): %s is/are out of range of "
-                "time series." % (indices, times)
+                f"Query time at indices {indices}, time(s): {times} is/are "
+                "out of range of time series."
             )
 
         # At the final timestamp, both samples refer to the final pose.
@@ -218,7 +218,7 @@ class TemporalTransformManager(TransformGraphBase):
     """
 
     def __init__(self, strict_check=True, check=True):
-        super(TemporalTransformManager, self).__init__(strict_check, check)
+        super().__init__(strict_check, check)
         self._transforms = {}
         self._current_time = np.array([0.0])
 
@@ -306,9 +306,9 @@ class TemporalTransformManager(TransformGraphBase):
         """
         if self.check:
             if from_frame not in self.nodes:
-                raise KeyError("Unknown frame '%s'" % from_frame)
+                raise KeyError(f"Unknown frame '{from_frame}'")
             if to_frame not in self.nodes:
-                raise KeyError("Unknown frame '%s'" % to_frame)
+                raise KeyError(f"Unknown frame '{to_frame}'")
 
         if self._transform_available((from_frame, to_frame)):
             return self._get_transform((from_frame, to_frame))
@@ -322,8 +322,8 @@ class TemporalTransformManager(TransformGraphBase):
         j = self.nodes.index(to_frame)
         if not np.isfinite(self.dist[i, j]):
             raise KeyError(
-                "Cannot compute path from frame '%s' to frame '%s'."
-                % (from_frame, to_frame)
+                f"Cannot compute path from frame '{from_frame}' to frame "
+                f"'{to_frame}'."
             )
 
         path = self._shortest_path(i, j)
