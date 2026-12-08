@@ -7,7 +7,7 @@ from numpy.testing import assert_array_almost_equal
 
 from ._transform import translate_transform
 from ..rotations import (
-    eps,
+    numerical_tolerance,
     norm_vector,
     norm_angle,
     cross_product_matrix,
@@ -374,7 +374,10 @@ def norm_exponential_coordinates(Stheta):
     screw_axis = Stheta / theta
     q, s_axis, h = screw_parameters_from_screw_axis(screw_axis)
     theta_normed = norm_angle(theta)
-    if abs(abs(theta_normed) - np.pi) < eps and h * theta_normed < 0.0:
+    if (
+        abs(abs(theta_normed) - np.pi) < numerical_tolerance
+        and h * theta_normed < 0.0
+    ):
         theta_normed = -theta_normed
 
     return np.concatenate(
@@ -475,12 +478,12 @@ def assert_screw_parameters_equal(
     # matter since they should be identical or mirrored)
     q1_to_q2 = q2 - q1
     factors = q1_to_q2 / s_axis2
-    assert abs(factors[0] - factors[1]) < eps
-    assert abs(factors[1] - factors[2]) < eps
+    assert abs(factors[0] - factors[1]) < numerical_tolerance
+    assert abs(factors[1] - factors[2]) < numerical_tolerance
     try:
         assert_array_almost_equal(s_axis1, s_axis2, *args, **kwargs)
-        assert abs(h1 - h2) < eps
-        assert abs(theta1 - theta2) < eps
+        assert abs(h1 - h2) < numerical_tolerance
+        assert abs(theta1 - theta2) < numerical_tolerance
     except AssertionError:  # possibly mirrored screw axis
         s_axis1_new = -s_axis1
         # make sure that we keep the direction of rotation
@@ -495,8 +498,8 @@ def assert_screw_parameters_equal(
         theta1 = theta1_new
 
         assert_array_almost_equal(s_axis1_new, s_axis2, *args, **kwargs)
-        assert abs(h1 - h2) < eps
-        assert abs(theta1 - theta2) < eps
+        assert abs(h1 - h2) < numerical_tolerance
+        assert abs(theta1 - theta2) < numerical_tolerance
 
 
 def screw_parameters_from_screw_axis(screw_axis):

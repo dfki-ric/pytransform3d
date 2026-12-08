@@ -6,7 +6,7 @@ import numpy as np
 from numpy.testing import assert_array_almost_equal
 
 from ._angle import norm_angle
-from ._constants import eps
+from ._constants import numerical_tolerance
 from ._utils import norm_vector, perpendicular_to_vector
 
 
@@ -245,7 +245,7 @@ def axis_angle_from_two_directions(a, b):
     axis = np.cross(a, b)
     sin_angle = np.linalg.norm(axis)
     cos_angle = a.dot(b)
-    if abs(-1.0 - cos_angle) < eps:
+    if abs(-1.0 - cos_angle) < numerical_tolerance:
         # For 180 degree rotations we have an infinite number of solutions,
         # but we have to pick one axis.
         axis = perpendicular_to_vector(a)

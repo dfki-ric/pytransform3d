@@ -6,7 +6,7 @@ import numpy as np
 from numpy.testing import assert_array_almost_equal
 
 from ._angle import norm_angle, active_matrix_from_angle
-from ._constants import half_pi, unitx, unity, unitz, eps
+from ._constants import half_pi, unitx, unity, unitz, numerical_tolerance
 from ._matrix import check_matrix
 from ._quaternion import check_quaternion
 from ._utils import check_axis_index
@@ -241,8 +241,8 @@ def general_intrinsic_euler_from_active_matrix(
     #   gimbal lock
     beta = lmbda + np.arctan2(np.hypot(O[0, 2], O[1, 2]), O[2, 2])
 
-    safe1 = abs(beta - lmbda) >= eps
-    safe2 = abs(beta - lmbda - np.pi) >= eps
+    safe1 = abs(beta - lmbda) >= numerical_tolerance
+    safe2 = abs(beta - lmbda - np.pi) >= numerical_tolerance
     if safe1 and safe2:  # Default case, no gimbal lock
         # Step 5
         # - Equation 10b
@@ -416,9 +416,9 @@ def euler_from_quaternion(q, i, j, k, extrinsic):
     angle_j = 2.0 * math.atan2(math.hypot(c, d), math.hypot(a, b))
 
     # Check for singularities
-    if abs(angle_j) <= eps:
+    if abs(angle_j) <= numerical_tolerance:
         singularity = 1
-    elif abs(angle_j - math.pi) <= eps:
+    elif abs(angle_j - math.pi) <= numerical_tolerance:
         singularity = 2
     else:
         singularity = 0

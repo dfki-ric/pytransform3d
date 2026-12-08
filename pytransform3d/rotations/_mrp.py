@@ -5,7 +5,7 @@ from numpy.testing import assert_array_almost_equal
 
 from ._angle import norm_angle
 from ._axis_angle import mrp_from_axis_angle
-from ._constants import two_pi, eps
+from ._constants import two_pi, numerical_tolerance
 
 
 def check_mrp(mrp):
@@ -291,7 +291,7 @@ def axis_angle_from_mrp(mrp):
 
     mrp_norm = np.linalg.norm(mrp)
     angle = np.arctan(mrp_norm) * 4.0
-    if abs(angle) < eps:
+    if abs(angle) < numerical_tolerance:
         return np.array([1.0, 0.0, 0.0, 0.0])
 
     axis = mrp / mrp_norm

@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from ._constants import unitz, eps
+from ._constants import unitz, numerical_tolerance
 
 
 def check_axis_index(name, i):
@@ -84,7 +84,7 @@ def perpendicular_to_vector(a):
         A 3d vector that is orthogonal to a. It does not necessarily have
         unit length.
     """
-    if abs(a[2]) < eps:
+    if abs(a[2]) < numerical_tolerance:
         return np.copy(unitz)
     # Now that we solved the problem for [x, y, 0], we can solve it for all
     # other vectors by restricting solutions to [1, 0, z] and find z.

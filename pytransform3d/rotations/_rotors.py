@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from ._constants import unitx, unity, unitz, eps
+from ._constants import unitx, unity, unitz, numerical_tolerance
 from ._quaternion import concatenate_quaternions, q_prod_vector
 from ._utils import norm_vector, perpendicular_to_vector
 
@@ -226,7 +226,7 @@ def rotor_from_two_directions(v_from, v_to):
     v_from = norm_vector(v_from)
     v_to = norm_vector(v_to)
     cos_angle_p1 = 1.0 + np.dot(v_from, v_to)
-    if cos_angle_p1 < eps:
+    if cos_angle_p1 < numerical_tolerance:
         # There is an infinite number of solutions for the plane of rotation.
         # This solution works with our convention, since the rotation axis is
         # the same as the plane bivector.

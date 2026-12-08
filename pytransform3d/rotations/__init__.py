@@ -4,7 +4,7 @@ See :doc:`user_guide/rotations` for more information.
 """
 
 from ._constants import (
-    eps,
+    numerical_tolerance,
     unitx,
     unity,
     unitz,
@@ -200,7 +200,7 @@ from ._euler_deprecated import (
 )
 
 __all__ = [
-    "eps",
+    "numerical_tolerance",
     "unitx",
     "unity",
     "unitz",
@@ -369,3 +369,17 @@ __all__ = [
     "swing_twist_decomposition",
     "swing_twist_composition",
 ]
+
+
+def __getattr__(name):
+    if name == "eps":
+        import warnings
+
+        warnings.warn(
+            "pytransform3d.rotations.eps is deprecated, use "
+            "pytransform3d.rotations.numerical_tolerance instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return numerical_tolerance
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -15,7 +15,9 @@ q_j = np.array([0.0, 0.0, 1.0, 0.0])
 q_k = np.array([0.0, 0.0, 0.0, 1.0])
 p0 = np.array([0.0, 0.0, 0.0])
 
-eps = 1e-7
+# Absolute tolerance for comparisons with special values (e.g., an angle
+# of 0 or pi) in which numerically robust code paths are needed.
+numerical_tolerance = 1e-7
 
 two_pi = 2.0 * np.pi
 half_pi = 0.5 * np.pi
