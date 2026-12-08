@@ -27,6 +27,8 @@ extensions = [
 ]
 
 autodoc_default_options = {"member-order": "bysource"}
+# types are documented in the docstrings
+autodoc_typehints = "none"
 autosummary_generate = True  # generate files at doc/source/_apidoc
 class_members_toctree = False
 numpydoc_show_class_members = False
