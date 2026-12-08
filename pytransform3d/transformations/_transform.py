@@ -393,7 +393,7 @@ def exponential_coordinates_from_transform(A2B, strict_check=True, check=True):
     theta = np.linalg.norm(omega_theta)
 
     if theta == 0:
-        return np.r_[0.0, 0.0, 0.0, p]
+        return np.concatenate((np.zeros(3), p))
 
     v_theta = np.dot(left_jacobian_SO3_inv(omega_theta), p)
 
@@ -416,7 +416,9 @@ def dual_quaternion_from_transform(A2B):
     """
     A2B = check_transform(A2B)
     real = quaternion_from_matrix(A2B[:3, :3])
-    dual = 0.5 * concatenate_quaternions(np.r_[0, A2B[:3, 3]], real)
+    dual = 0.5 * concatenate_quaternions(
+        np.concatenate(([0.0], A2B[:3, 3])), real
+    )
     return np.hstack((real, dual))
 
 

@@ -569,8 +569,8 @@ def screw_axis_from_screw_parameters(q, s_axis, h):
     q, s_axis, h = check_screw_parameters(q, s_axis, h)
 
     if np.isinf(h):  # pure translation
-        return np.r_[0.0, 0.0, 0.0, s_axis]
-    return np.r_[s_axis, np.cross(q, s_axis) + h * s_axis]
+        return np.concatenate((np.zeros(3), s_axis))
+    return np.concatenate((s_axis, np.cross(q, s_axis) + h * s_axis))
 
 
 def screw_axis_from_exponential_coordinates(Stheta):
@@ -1020,4 +1020,4 @@ def dual_quaternion_from_screw_parameters(q, s_axis, h, theta):
     dual_w = -half_distance * sin_half_angle
     dual_vec = sin_half_angle * moment + half_distance * cos_half_angle * s_axis
 
-    return np.r_[real_w, real_vec, dual_w, dual_vec]
+    return np.concatenate(([real_w], real_vec, [dual_w], dual_vec))

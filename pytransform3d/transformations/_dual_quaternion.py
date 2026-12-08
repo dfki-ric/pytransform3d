@@ -70,7 +70,7 @@ def check_dual_quaternion(dq, unit=True):
         # and dual part being orthogonal, i.e., their product is 0.
         real_norm = np.linalg.norm(dq[:4])
         if real_norm == 0.0:
-            return np.r_[1, 0, 0, 0, dq[4:]]
+            return np.concatenate(([1.0, 0.0, 0.0, 0.0], dq[4:]))
         return dq / real_norm
     return dq
 
@@ -322,7 +322,7 @@ def dq_conj(dq, unit=True):
         Quaternion conjugate of dual quaternion.
     """
     dq = check_dual_quaternion(dq, unit=unit)
-    return np.r_[dq[0], -dq[1:5], dq[5:]]
+    return np.concatenate((dq[:1], -dq[1:5], dq[5:]))
 
 
 def dq_q_conj(dq, unit=True):
@@ -359,7 +359,7 @@ def dq_q_conj(dq, unit=True):
         Conjugate of a dual quaternion.
     """
     dq = check_dual_quaternion(dq, unit=unit)
-    return np.r_[dq[0], -dq[1:4], dq[4], -dq[5:]]
+    return np.concatenate((dq[:1], -dq[1:4], dq[4:5], -dq[5:]))
 
 
 def concatenate_dual_quaternions(dq1, dq2, unit=True):
@@ -457,7 +457,7 @@ def dq_prod_vector(dq, v):
         3d vector
     """
     dq = check_dual_quaternion(dq)
-    v_dq = np.r_[1, 0, 0, 0, 0, v]
+    v_dq = np.concatenate(([1.0, 0.0, 0.0, 0.0, 0.0], v))
     v_dq_transformed = concatenate_dual_quaternions(
         concatenate_dual_quaternions(dq, v_dq), dq_conj(dq)
     )
