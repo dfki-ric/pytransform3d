@@ -371,7 +371,7 @@ __all__ = [
 ]
 
 
-def __getattr__(name: str) -> float:
+def __getattr__(name: str) -> float:  # pragma: no cover
     if name == "eps":
         import warnings
 
