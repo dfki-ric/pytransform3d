@@ -1,5 +1,7 @@
 """Modify transformations visually."""
 
+from __future__ import annotations
+
 qt_available = False
 qt_version = None
 try:
@@ -114,7 +116,14 @@ if qt_available:
 
         frameChanged = QtCore.pyqtSignal()
 
-        def __init__(self, base_frame, xlim, ylim, zlim, parent=None):
+        def __init__(
+            self,
+            base_frame: str,
+            xlim: tuple[float, float],
+            ylim: tuple[float, float],
+            zlim: tuple[float, float],
+            parent: QWidget | None = None,
+        ):
             super().__init__(parent)
 
             self.dim_labels = ["x", "y", "z", "X", "Y'", "Z''"]
@@ -172,7 +181,7 @@ if qt_available:
             layout.addStretch(1)
             return layout
 
-        def set_frame(self, A2B):
+        def set_frame(self, A2B: np.ndarray) -> None:
             """Set pose of frame.
 
             Parameters
@@ -282,16 +291,16 @@ if qt_available:
 
         def __init__(
             self,
-            transform_manager,
-            base_frame,
-            xlim=(-1.0, 1.0),
-            ylim=(-1.0, 1.0),
-            zlim=(-1.0, 1.0),
-            s=1.0,
-            figsize=(10, 10),
-            dpi=100,
-            window_size=(500, 600),
-            parent=None,
+            transform_manager: TransformManager,
+            base_frame: str,
+            xlim: tuple[float, float] = (-1.0, 1.0),
+            ylim: tuple[float, float] = (-1.0, 1.0),
+            zlim: tuple[float, float] = (-1.0, 1.0),
+            s: float = 1.0,
+            figsize: tuple[int, int] = (10, 10),
+            dpi: int = 100,
+            window_size: tuple[int, int] = (500, 600),
+            parent: QWidget | None = None,
         ):
             self.app = QApplication(sys.argv)
 
@@ -418,7 +427,7 @@ if qt_available:
 
             self.canvas.draw()
 
-        def show(self):
+        def show(self) -> None:
             """Start GUI."""
             super().show()
             self.app.exec_()

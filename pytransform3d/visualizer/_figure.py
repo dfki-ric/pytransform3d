@@ -872,7 +872,7 @@ class Figure:
         """
         self.visualizer.capture_screen_image(filename, True)
 
-    def show(self):
+    def show(self) -> None:
         """Display the figure window."""
         self.visualizer.run()
         self.visualizer.destroy_window()

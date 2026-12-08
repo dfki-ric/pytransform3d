@@ -1307,7 +1307,7 @@ class Graph(Artist):
 
         self.set_data()
 
-    def set_data(self):
+    def set_data(self) -> None:
         """Indicate that data has been updated."""
         if self.show_frames:
             for node in self.nodes:

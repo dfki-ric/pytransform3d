@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 import numpy.typing as npt
 from matplotlib import artist
 from matplotlib.patches import FancyArrowPatch
 from mpl_toolkits.mplot3d import Axes3D, proj3d
 from mpl_toolkits.mplot3d.art3d import Line3D, Text3D
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.backend_bases import RendererBase
@@ -352,7 +353,7 @@ class Arrow3D(FancyArrowPatch):
         self.set_positions((xs[0], ys[0]), (xs[1], ys[1]))
         super().draw(renderer)
 
-    def do_3d_projection(self, renderer=None):
+    def do_3d_projection(self, renderer: RendererBase | None = None) -> float:
         # This supports both matplotlib 3.4 and 3.5
         return 0
 

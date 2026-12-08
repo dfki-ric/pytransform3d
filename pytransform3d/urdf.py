@@ -833,7 +833,7 @@ class Link:
     mass: float
     inertia: np.ndarray
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.name = None
         self.visuals = []
         self.collision_objects = []
@@ -880,7 +880,7 @@ class Joint:
     joint_type: str
     limits: tuple[float, float]
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.child = None
         self.parent = None
         self.child2parent = np.eye(4)
@@ -930,18 +930,30 @@ class Box(Geometry):
 
     size: np.ndarray
 
-    def __init__(self, frame, mesh_path, package_dir, color):
+    def __init__(
+        self,
+        frame: str,
+        mesh_path: str | None,
+        package_dir: str | None,
+        color: str,
+    ):
         super().__init__(frame, mesh_path, package_dir, color)
         self.size = np.zeros(3)
 
-    def parse(self, xml):
+    def parse(self, xml: Element):
         """Parse box size."""
         if "size" in xml.attrib:
             self.size[:] = np.fromstring(xml.attrib["size"], sep=" ")
 
     def plot(
-        self, tm, frame, ax=None, alpha=0.3, wireframe=True, convex_hull=True
-    ):  # pragma: no cover
+        self,
+        tm: UrdfTransformManager,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        alpha: float = 0.3,
+        wireframe: bool = True,
+        convex_hull: bool = True,
+    ) -> Axes3D:  # pragma: no cover
         """Plot box."""
         A2B = tm.get_transform(self.frame, frame)
         color = self.color if self.color is not None else "k"
@@ -957,19 +969,31 @@ class Sphere(Geometry):
 
     radius: float
 
-    def __init__(self, frame, mesh_path, package_dir, color):
+    def __init__(
+        self,
+        frame: str,
+        mesh_path: str | None,
+        package_dir: str | None,
+        color: str,
+    ):
         super().__init__(frame, mesh_path, package_dir, color)
         self.radius = 0.0
 
-    def parse(self, xml):
+    def parse(self, xml: Element):
         """Parse sphere radius."""
         if "radius" not in xml.attrib:
             raise UrdfException("Sphere has no radius.")
         self.radius = float(xml.attrib["radius"])
 
     def plot(
-        self, tm, frame, ax=None, alpha=0.3, wireframe=True, convex_hull=True
-    ):  # pragma: no cover
+        self,
+        tm: UrdfTransformManager,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        alpha: float = 0.3,
+        wireframe: bool = True,
+        convex_hull: bool = True,
+    ) -> Axes3D:  # pragma: no cover
         """Plot sphere."""
         center = tm.get_transform(self.frame, frame)[:3, 3]
         color = self.color if self.color is not None else "k"
@@ -991,12 +1015,18 @@ class Cylinder(Geometry):
     radius: float
     length: float
 
-    def __init__(self, frame, mesh_path, package_dir, color):
+    def __init__(
+        self,
+        frame: str,
+        mesh_path: str | None,
+        package_dir: str | None,
+        color: str,
+    ):
         super().__init__(frame, mesh_path, package_dir, color)
         self.radius = 0.0
         self.length = 0.0
 
-    def parse(self, xml):
+    def parse(self, xml: Element):
         """Parse cylinder radius and length."""
         if "radius" not in xml.attrib:
             raise UrdfException("Cylinder has no radius.")
@@ -1006,8 +1036,14 @@ class Cylinder(Geometry):
         self.length = float(xml.attrib["length"])
 
     def plot(
-        self, tm, frame, ax=None, alpha=0.3, wireframe=True, convex_hull=True
-    ):  # pragma: no cover
+        self,
+        tm: UrdfTransformManager,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        alpha: float = 0.3,
+        wireframe: bool = True,
+        convex_hull: bool = True,
+    ) -> Axes3D:  # pragma: no cover
         """Plot cylinder."""
         A2B = tm.get_transform(self.frame, frame)
         color = self.color if self.color is not None else "k"
@@ -1031,12 +1067,18 @@ class Mesh(Geometry):
     filename: str | None
     scale: np.ndarray
 
-    def __init__(self, frame, mesh_path, package_dir, color):
+    def __init__(
+        self,
+        frame: str,
+        mesh_path: str | None,
+        package_dir: str | None,
+        color: str,
+    ):
         super().__init__(frame, mesh_path, package_dir, color)
         self.filename = None
         self.scale = np.ones(3)
 
-    def parse(self, xml):
+    def parse(self, xml: Element):
         """Parse mesh filename and scale."""
         if self.mesh_path is None and self.package_dir is None:
             self.filename = None
@@ -1059,8 +1101,14 @@ class Mesh(Geometry):
                 self.scale = np.fromstring(xml.attrib["scale"], sep=" ")
 
     def plot(
-        self, tm, frame, ax=None, alpha=0.3, wireframe=True, convex_hull=True
-    ):  # pragma: no cover
+        self,
+        tm: UrdfTransformManager,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        alpha: float = 0.3,
+        wireframe: bool = True,
+        convex_hull: bool = True,
+    ) -> Axes3D:  # pragma: no cover
         """Plot mesh."""
         from .plot_utils import plot_mesh
 

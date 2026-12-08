@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import abc
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
-from typing import Any
 
 
 def load_mesh(filename: str) -> MeshBase:
@@ -78,7 +78,7 @@ class MeshBase(abc.ABC):
         """
 
     @abc.abstractmethod
-    def convex_hull(self):
+    def convex_hull(self) -> None:
         """Compute convex hull of mesh."""
 
     @abc.abstractmethod
