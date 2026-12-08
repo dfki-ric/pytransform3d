@@ -96,6 +96,21 @@ def test_quaternion_gradient_integration():
         assert_array_almost_equal(Q, Q2)
 
 
+def test_quaternion_integrate_default_start():
+    """Test integration from the default initial orientation (identity)."""
+    n_steps = 5
+    dt = 0.1
+    angular_velocities = np.tile([0.0, 0.0, 0.5], (n_steps, 1))
+    Q = pr.quaternion_integrate(angular_velocities, dt=dt)
+    expected = np.array(
+        [
+            pr.quaternion_from_axis_angle([0.0, 0.0, 1.0, 0.5 * dt * t])
+            for t in range(n_steps)
+        ]
+    )
+    assert_array_almost_equal(Q, expected)
+
+
 def test_concatenate_quaternions():
     """Test concatenation of two quaternions."""
     rng = np.random.default_rng(0)
