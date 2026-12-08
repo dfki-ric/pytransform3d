@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:08.659** total execution time for 23 files **from _auto_examples/visualizations**:
+**00:01.799** total execution time for 23 files **from _auto_examples/visualizations**:
 
 .. container::
 
@@ -32,72 +32,72 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_robot.py` (``vis_moving_robot.py``)
-     - 00:00.524
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_urdf.py` (``vis_urdf.py``)
-     - 00:00.507
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_cylinder_with_wrench.py` (``vis_moving_cylinder_with_wrench.py``)
-     - 00:00.462
-     - 0.0
    * - :ref:`sphx_glr__auto_examples_visualizations_vis_sphere.py` (``vis_sphere.py``)
-     - 00:00.457
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_add_remove_artist.py` (``vis_add_remove_artist.py``)
-     - 00:00.457
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_probabilistic_robot_kinematics.py` (``vis_probabilistic_robot_kinematics.py``)
-     - 00:00.456
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_urdf_with_meshes.py` (``vis_urdf_with_meshes.py``)
-     - 00:00.455
+     - 00:00.176
      - 0.0
    * - :ref:`sphx_glr__auto_examples_visualizations_vis_scatter.py` (``vis_scatter.py``)
-     - 00:00.435
+     - 00:00.137
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_cylinder.py` (``vis_cylinder.py``)
-     - 00:00.409
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_plane.py` (``vis_plane.py``)
-     - 00:00.374
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_mesh.py` (``vis_mesh.py``)
-     - 00:00.347
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_robot.py` (``vis_moving_robot.py``)
+     - 00:00.113
      - 0.0
    * - :ref:`sphx_glr__auto_examples_visualizations_vis_ee_wrench.py` (``vis_ee_wrench.py``)
-     - 00:00.347
+     - 00:00.096
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_cone.py` (``vis_cone.py``)
-     - 00:00.338
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_urdf.py` (``vis_urdf.py``)
+     - 00:00.095
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_trajectory.py` (``vis_moving_trajectory.py``)
-     - 00:00.332
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_probabilistic_robot_kinematics.py` (``vis_probabilistic_robot_kinematics.py``)
+     - 00:00.093
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_line.py` (``vis_moving_line.py``)
-     - 00:00.332
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_mesh.py` (``vis_mesh.py``)
+     - 00:00.075
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_add_remove_artist.py` (``vis_add_remove_artist.py``)
+     - 00:00.068
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_urdf_with_meshes.py` (``vis_urdf_with_meshes.py``)
+     - 00:00.067
      - 0.0
    * - :ref:`sphx_glr__auto_examples_visualizations_vis_vector.py` (``vis_vector.py``)
-     - 00:00.323
+     - 00:00.067
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_box.py` (``vis_box.py``)
-     - 00:00.321
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_trajectory.py` (``vis_moving_trajectory.py``)
+     - 00:00.066
      - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_camera_3d.py` (``vis_camera_3d.py``)
-     - 00:00.320
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_urdf_with_meshes.py` (``vis_moving_urdf_with_meshes.py``)
-     - 00:00.313
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_basis.py` (``vis_basis.py``)
-     - 00:00.307
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_capsule.py` (``vis_capsule.py``)
-     - 00:00.303
-     - 0.0
-   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_basis.py` (``vis_moving_basis.py``)
-     - 00:00.285
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_cone.py` (``vis_cone.py``)
+     - 00:00.066
      - 0.0
    * - :ref:`sphx_glr__auto_examples_visualizations_vis_ellipsoid.py` (``vis_ellipsoid.py``)
-     - 00:00.256
+     - 00:00.065
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_capsule.py` (``vis_capsule.py``)
+     - 00:00.065
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_urdf_with_meshes.py` (``vis_moving_urdf_with_meshes.py``)
+     - 00:00.065
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_line.py` (``vis_moving_line.py``)
+     - 00:00.065
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_box.py` (``vis_box.py``)
+     - 00:00.065
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_cylinder.py` (``vis_cylinder.py``)
+     - 00:00.063
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_plane.py` (``vis_plane.py``)
+     - 00:00.063
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_cylinder_with_wrench.py` (``vis_moving_cylinder_with_wrench.py``)
+     - 00:00.063
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_basis.py` (``vis_basis.py``)
+     - 00:00.062
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_camera_3d.py` (``vis_camera_3d.py``)
+     - 00:00.061
+     - 0.0
+   * - :ref:`sphx_glr__auto_examples_visualizations_vis_moving_basis.py` (``vis_moving_basis.py``)
+     - 00:00.042
      - 0.0

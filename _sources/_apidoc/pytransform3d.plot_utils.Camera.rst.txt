@@ -107,6 +107,18 @@
        
        
        
+       
+          ~Camera.sensor_corners
+       
+       
+          ~Camera.top_corners
+       
+       
+          ~Camera.lines_sensor
+       
+       
+          ~Camera.line_top
+       
    
    
 

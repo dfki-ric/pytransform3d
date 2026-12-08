@@ -49,17 +49,14 @@ Installation from Source
 
 You can also install from the current git version. pytransform3d is available
 at `GitHub <https://github.com/dfki-ric/pytransform3d>`_. Clone the repository
-and go to the main folder. Install dependencies with:
+and go to the main folder. Install the package with all optional
+dependencies with:
 
 .. code-block:: bash
 
-    pip install -r requirements.txt
+    python -m pip install '.[all]'
 
-Install the package with:
-
-.. code-block:: bash
-
-    python setup.py install
+For development, add the option ``-e`` to make an editable installation.
 
 pip also supports installation from a git repository:
 

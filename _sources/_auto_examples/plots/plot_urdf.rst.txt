@@ -134,9 +134,9 @@ their string names extracted from the URDF.
 
 .. code-block:: Python
 
-    joint_names = ["joint%d" % i for i in range(1, 7)]
+    joint_names = [f"joint{i}" for i in range(1, 7)]
     joint_angles = [0, 0.5, 0.5, 0, 0.5, 0]
-    for name, angle in zip(joint_names, joint_angles):
+    for name, angle in zip(joint_names, joint_angles, strict=True):
         tm.set_joint(name, angle)
 
 
@@ -159,7 +159,7 @@ between these.
 
     ax = tm.plot_frames_in(
         "compi",
-        whitelist=["link%d" % d for d in range(1, 7)],
+        whitelist=[f"link{d}" for d in range(1, 7)],
         s=0.05,
         show_name=True,
     )
@@ -183,7 +183,7 @@ between these.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.095 seconds)
+   **Total running time of the script:** (0 minutes 0.082 seconds)
 
 
 .. _sphx_glr_download__auto_examples_plots_plot_urdf.py:

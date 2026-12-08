@@ -24,6 +24,16 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Sphere.radius
+      ~Sphere.frame
+      ~Sphere.mesh_path
+      ~Sphere.package_dir
+      ~Sphere.color
+   
    
 
 .. minigallery:: pytransform3d.urdf.Sphere

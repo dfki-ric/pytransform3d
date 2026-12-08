@@ -22,6 +22,18 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Joint.child
+      ~Joint.parent
+      ~Joint.child2parent
+      ~Joint.joint_name
+      ~Joint.joint_axis
+      ~Joint.joint_type
+      ~Joint.limits
+   
    
 
 .. minigallery:: pytransform3d.urdf.Joint

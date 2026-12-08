@@ -107,6 +107,9 @@
        
        
        
+       
+          ~Trajectory.trajectory
+       
    
    
 

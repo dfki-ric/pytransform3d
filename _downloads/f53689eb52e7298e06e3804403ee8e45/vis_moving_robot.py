@@ -34,10 +34,10 @@ while (
 
 tm = UrdfTransformManager()
 filename = os.path.join(data_dir, "robot_with_visuals.urdf")
-with open(filename, "r") as f:
+with open(filename) as f:
     robot_urdf = f.read()
     tm.load_urdf(robot_urdf, mesh_path=data_dir)
-joint_names = ["joint%d" % i for i in range(1, 7)]
+joint_names = [f"joint{i}" for i in range(1, 7)]
 for joint_name in joint_names:
     tm.set_joint(joint_name, 0.5)
 

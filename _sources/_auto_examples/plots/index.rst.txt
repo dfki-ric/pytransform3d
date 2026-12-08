@@ -354,23 +354,6 @@ Matplotlib Figures
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Benchmarks plotting of multiple spheres at once and compares it to plotting each sphere individually.">
-
-.. only:: html
-
-  .. image:: /_auto_examples/plots/images/thumb/sphx_glr_plot_spheres_thumb.png
-    :alt:
-
-  :ref:`sphx_glr__auto_examples_plots_plot_spheres.py`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Plot Multiple Spheres</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="This example shows how to load a URDF description of collision objects and display them.">
 
 .. only:: html
@@ -383,6 +366,23 @@ Matplotlib Figures
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">URDF with Collision Objects</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Benchmarks plotting of multiple spheres at once and compares it to plotting each sphere individually.">
+
+.. only:: html
+
+  .. image:: /_auto_examples/plots/images/thumb/sphx_glr_plot_spheres_thumb.png
+    :alt:
+
+  :ref:`sphx_glr__auto_examples_plots_plot_spheres.py`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Plot Multiple Spheres</div>
     </div>
 
 
@@ -790,8 +790,8 @@ Matplotlib Figures
    /_auto_examples/plots/plot_urdf_with_meshes
    /_auto_examples/plots/plot_cylinder
    /_auto_examples/plots/plot_compare_rotations
-   /_auto_examples/plots/plot_spheres
    /_auto_examples/plots/plot_collision_objects
+   /_auto_examples/plots/plot_spheres
    /_auto_examples/plots/plot_box
    /_auto_examples/plots/plot_transform_manager
    /_auto_examples/plots/plot_screw

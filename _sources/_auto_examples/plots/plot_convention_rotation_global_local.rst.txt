@@ -74,9 +74,9 @@ Passive Extrinsic Rotations
 
     axes[0].set_title("Passive Extrinsic Rotations", y=0.95)
     plot_basis(ax=axes[0], R=np.eye(3))
-    axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+    axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[1], R=Rx45)
-    axes[2].set_title("$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
+    axes[2].set_title(r"$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[2], R=Rz45.dot(Rx45))
 
     plt.tight_layout()
@@ -117,9 +117,9 @@ Passive Intrinsic Rotations
 
     axes[0].set_title("Passive Intrinsic Rotations", y=0.95)
     plot_basis(ax=axes[0], R=np.eye(3))
-    axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+    axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[1], R=Rx45)
-    axes[2].set_title("$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
+    axes[2].set_title(r"$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[2], R=Rx45.dot(Rz45))
 
     plt.tight_layout()
@@ -163,9 +163,9 @@ Active Extrinsic Rotations
 
     axes[0].set_title("Active Extrinsic Rotations", y=0.95)
     plot_basis(ax=axes[0], R=np.eye(3))
-    axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+    axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[1], R=Rx45)
-    axes[2].set_title("$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
+    axes[2].set_title(r"$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[2], R=Rz45.dot(Rx45))
 
     plt.tight_layout()
@@ -206,9 +206,9 @@ Active Intrinsic Rotations
 
     axes[0].set_title("Active Intrinsic Rotations", y=0.95)
     plot_basis(ax=axes[0], R=np.eye(3))
-    axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+    axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[1], R=Rx45)
-    axes[2].set_title("$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
+    axes[2].set_title(r"$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
     plot_basis(ax=axes[2], R=Rx45.dot(Rz45))
 
     plt.tight_layout()
@@ -229,7 +229,7 @@ Active Intrinsic Rotations
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.911 seconds)
+   **Total running time of the script:** (0 minutes 0.754 seconds)
 
 
 .. _sphx_glr_download__auto_examples_plots_plot_convention_rotation_global_local.py:

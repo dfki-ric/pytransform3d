@@ -34,6 +34,14 @@
    .. autosummary::
    
       ~TransformGraphBase.transforms
+      ~TransformGraphBase.strict_check
+      ~TransformGraphBase.check
+      ~TransformGraphBase.nodes
+      ~TransformGraphBase.i
+      ~TransformGraphBase.j
+      ~TransformGraphBase.connections
+      ~TransformGraphBase.dist
+      ~TransformGraphBase.predecessors
    
    
 

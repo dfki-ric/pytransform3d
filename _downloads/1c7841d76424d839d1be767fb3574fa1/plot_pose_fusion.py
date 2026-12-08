@@ -60,9 +60,7 @@ def to_ellipse(cov, factor=1.0):
     return angle, width, height
 
 
-def plot_error_ellipse(
-    ax, mean, cov, color=None, alpha=0.25, factors=np.linspace(0.25, 2.0, 8)
-):
+def plot_error_ellipse(ax, mean, cov, color=None, alpha=0.25, factors=None):
     """Plot error ellipse of MVN.
 
     Parameters
@@ -85,6 +83,8 @@ def plot_error_ellipse(
     factors : array, optional (default: np.linspace(0.25, 2.0, 8))
         Multiples of the standard deviations that should be plotted.
     """
+    if factors is None:
+        factors = np.linspace(0.25, 2.0, 8)
     from matplotlib.patches import Ellipse
 
     for factor in factors:
@@ -165,7 +165,9 @@ for i in range(6):
         indices = np.array([i, j])
         ax = axes[i][j]
 
-        for x, cov, color in zip([x1, x2, x3], [cov1, cov2, cov3], "rgb"):
+        for x, cov, color in zip(
+            [x1, x2, x3], [cov1, cov2, cov3], "rgb", strict=True
+        ):
             plot_error_ellipse(
                 ax,
                 x[indices],

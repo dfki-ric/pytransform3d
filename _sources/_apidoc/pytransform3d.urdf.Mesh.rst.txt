@@ -24,6 +24,17 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Mesh.filename
+      ~Mesh.scale
+      ~Mesh.frame
+      ~Mesh.mesh_path
+      ~Mesh.package_dir
+      ~Mesh.color
+   
    
 
 .. minigallery:: pytransform3d.urdf.Mesh

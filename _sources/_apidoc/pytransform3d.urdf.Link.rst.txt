@@ -22,6 +22,18 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Link.name
+      ~Link.visuals
+      ~Link.collision_objects
+      ~Link.transforms
+      ~Link.inertial_frame
+      ~Link.mass
+      ~Link.inertia
+   
    
 
 .. minigallery:: pytransform3d.urdf.Link

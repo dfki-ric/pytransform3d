@@ -24,7 +24,7 @@ while (
     data_dir = os.path.join(search_path, BASE_DIR)
 
 tm = UrdfTransformManager()
-with open(data_dir + "simple_mechanism.urdf", "r") as f:
+with open(data_dir + "simple_mechanism.urdf") as f:
     tm.load_urdf(f.read(), mesh_path=data_dir)
 tm.set_joint("joint", -1.1)
 

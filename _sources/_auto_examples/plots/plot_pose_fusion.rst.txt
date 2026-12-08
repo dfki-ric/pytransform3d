@@ -96,9 +96,7 @@ Here you find some helper functions for plotting.
         return angle, width, height
 
 
-    def plot_error_ellipse(
-        ax, mean, cov, color=None, alpha=0.25, factors=np.linspace(0.25, 2.0, 8)
-    ):
+    def plot_error_ellipse(ax, mean, cov, color=None, alpha=0.25, factors=None):
         """Plot error ellipse of MVN.
 
         Parameters
@@ -121,6 +119,8 @@ Here you find some helper functions for plotting.
         factors : array, optional (default: np.linspace(0.25, 2.0, 8))
             Multiples of the standard deviations that should be plotted.
         """
+        if factors is None:
+            factors = np.linspace(0.25, 2.0, 8)
         from matplotlib.patches import Ellipse
 
         for factor in factors:
@@ -223,7 +223,7 @@ equiprobable ellipse. The fused pose estimate is also shown with its
 associated covariance as an equiprobable ellipse. For comparison, the ground
 truth pose is shown as a point.
 
-.. GENERATED FROM PYTHON SOURCE LINES 155-193
+.. GENERATED FROM PYTHON SOURCE LINES 155-195
 
 .. code-block:: Python
 
@@ -240,7 +240,9 @@ truth pose is shown as a point.
             indices = np.array([i, j])
             ax = axes[i][j]
 
-            for x, cov, color in zip([x1, x2, x3], [cov1, cov2, cov3], "rgb"):
+            for x, cov, color in zip(
+                [x1, x2, x3], [cov1, cov2, cov3], "rgb", strict=True
+            ):
                 plot_error_ellipse(
                     ax,
                     x[indices],
@@ -280,7 +282,7 @@ truth pose is shown as a point.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.950 seconds)
+   **Total running time of the script:** (0 minutes 0.792 seconds)
 
 
 .. _sphx_glr_download__auto_examples_plots_plot_pose_fusion.py:

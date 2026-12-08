@@ -28,8 +28,8 @@ from pytransform3d.urdf import UrdfTransformManager
 
 def plot_screw(
     figure,
-    q=np.zeros(3),
-    s_axis=np.array([1.0, 0.0, 0.0]),
+    q=None,
+    s_axis=None,
     h=1.0,
     theta=1.0,
     A2B=None,
@@ -61,6 +61,10 @@ def plot_screw(
     s : float, optional (default: 1)
         Scaling of the axis and angle that will be drawn
     """
+    if q is None:
+        q = np.zeros(3)
+    if s_axis is None:
+        s_axis = np.array([1.0, 0.0, 0.0])
     from pytransform3d.rotations import (
         vector_projection,
         angle_between_vectors,
@@ -100,6 +104,7 @@ def plot_screw(
             zip(
                 np.linspace(0, 2 * theta / np.pi, len(arc)),
                 np.linspace(0.0, 1.0, len(arc)),
+                strict=True,
             )
         ):
             t1, t2 = t
@@ -142,7 +147,7 @@ def plot_screw(
         # Transformation
         figure.plot(arc, c=[0, 0, 0])
 
-        for i, c in zip([0, -1], [[1, 0, 0], [0, 1, 0]]):
+        for i, c in zip([0, -1], [[1, 0, 0], [0, 1, 0]], strict=True):
             arc_bound = np.vstack((origin_projected_on_screw_axis, arc[i]))
             figure.plot(arc_bound, c=c)
 
@@ -159,7 +164,7 @@ while (
 
 tm = UrdfTransformManager()
 filename = os.path.join(data_dir, "robot_with_visuals.urdf")
-with open(filename, "r") as f:
+with open(filename) as f:
     robot_urdf = f.read()
     tm.load_urdf(robot_urdf, mesh_path=data_dir)
 tm.set_joint("joint2", 0.2 * np.pi)

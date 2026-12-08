@@ -24,6 +24,16 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Box.size
+      ~Box.frame
+      ~Box.mesh_path
+      ~Box.package_dir
+      ~Box.color
+   
    
 
 .. minigallery:: pytransform3d.urdf.Box

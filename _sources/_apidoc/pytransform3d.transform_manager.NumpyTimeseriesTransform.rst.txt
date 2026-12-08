@@ -24,6 +24,13 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~NumpyTimeseriesTransform.time
+      ~NumpyTimeseriesTransform.time_clipping
+   
    
 
 .. minigallery:: pytransform3d.transform_manager.NumpyTimeseriesTransform

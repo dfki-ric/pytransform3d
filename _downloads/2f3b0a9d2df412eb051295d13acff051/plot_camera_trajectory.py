@@ -50,7 +50,7 @@ image_size = np.array([1920, 1440])
 
 key_frames_indices = np.linspace(0, len(P) - 1, 10, dtype=int)
 colors = cycle("rgb")
-for i, c in zip(key_frames_indices, colors):
+for i, c in zip(key_frames_indices, colors, strict=False):
     pc.plot_camera(
         ax,
         intrinsic_matrix,

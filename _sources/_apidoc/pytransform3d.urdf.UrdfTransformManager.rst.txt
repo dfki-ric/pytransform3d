@@ -46,6 +46,16 @@
    .. autosummary::
    
       ~UrdfTransformManager.transforms
+      ~UrdfTransformManager.collision_objects
+      ~UrdfTransformManager.visuals
+      ~UrdfTransformManager.strict_check
+      ~UrdfTransformManager.check
+      ~UrdfTransformManager.nodes
+      ~UrdfTransformManager.i
+      ~UrdfTransformManager.j
+      ~UrdfTransformManager.connections
+      ~UrdfTransformManager.dist
+      ~UrdfTransformManager.predecessors
    
    
 

@@ -85,9 +85,9 @@ tm.load_urdf(COMPI_URDF)
 # ----------
 # In this example, we define joint angles manually. Joints are identified by
 # their string names extracted from the URDF.
-joint_names = ["joint%d" % i for i in range(1, 7)]
+joint_names = [f"joint{i}" for i in range(1, 7)]
 joint_angles = [0, 0.5, 0.5, 0, 0.5, 0]
-for name, angle in zip(joint_names, joint_angles):
+for name, angle in zip(joint_names, joint_angles, strict=True):
     tm.set_joint(name, angle)
 
 # %%
@@ -97,7 +97,7 @@ for name, angle in zip(joint_names, joint_angles):
 # between these.
 ax = tm.plot_frames_in(
     "compi",
-    whitelist=["link%d" % d for d in range(1, 7)],
+    whitelist=[f"link{d}" for d in range(1, 7)],
     s=0.05,
     show_name=True,
 )

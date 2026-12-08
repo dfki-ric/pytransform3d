@@ -40,6 +40,14 @@
    .. autosummary::
    
       ~TransformManager.transforms
+      ~TransformManager.strict_check
+      ~TransformManager.check
+      ~TransformManager.nodes
+      ~TransformManager.i
+      ~TransformManager.j
+      ~TransformManager.connections
+      ~TransformManager.dist
+      ~TransformManager.predecessors
    
    
 

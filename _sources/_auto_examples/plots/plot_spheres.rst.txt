@@ -40,7 +40,7 @@ each sphere individually.
  .. code-block:: none
 
     n_spheres       single                  multi                   speedup
-    50              0.09238958358764648     0.06887269020080566     1.3414545492309768
+    50              0.08213520050048828     0.0621640682220459      1.3212648858035936
 
 
 
@@ -72,7 +72,7 @@ each sphere individually.
     time_multi = end - start
 
     start = time.time()
-    for p, radius, color, alpha in zip(P, radii, colors, alphas):
+    for p, radius, color, alpha in zip(P, radii, colors, alphas, strict=True):
         plot_sphere(p=p, radius=radius, color=color, alpha=alpha, wireframe=False)
     end = time.time()
     time_single = end - start
@@ -87,7 +87,7 @@ each sphere individually.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.707 seconds)
+   **Total running time of the script:** (0 minutes 2.087 seconds)
 
 
 .. _sphx_glr_download__auto_examples_plots_plot_spheres.py:

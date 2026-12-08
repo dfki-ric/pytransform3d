@@ -24,6 +24,17 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Cylinder.radius
+      ~Cylinder.length
+      ~Cylinder.frame
+      ~Cylinder.mesh_path
+      ~Cylinder.package_dir
+      ~Cylinder.color
+   
    
 
 .. minigallery:: pytransform3d.urdf.Cylinder

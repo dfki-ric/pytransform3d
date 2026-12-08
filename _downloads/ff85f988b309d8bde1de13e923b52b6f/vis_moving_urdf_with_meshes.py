@@ -35,7 +35,7 @@ while (
 
 
 tm = UrdfTransformManager()
-with open(data_dir + "simple_mechanism.urdf", "r") as f:
+with open(data_dir + "simple_mechanism.urdf") as f:
     tm.load_urdf(f.read(), mesh_path=data_dir)
 
 fig = pv.figure("URDF with meshes")

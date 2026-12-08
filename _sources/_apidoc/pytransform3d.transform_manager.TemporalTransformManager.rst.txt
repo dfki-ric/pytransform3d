@@ -36,6 +36,14 @@
    
       ~TemporalTransformManager.current_time
       ~TemporalTransformManager.transforms
+      ~TemporalTransformManager.strict_check
+      ~TemporalTransformManager.check
+      ~TemporalTransformManager.nodes
+      ~TemporalTransformManager.i
+      ~TemporalTransformManager.j
+      ~TemporalTransformManager.connections
+      ~TemporalTransformManager.dist
+      ~TemporalTransformManager.predecessors
    
    
 

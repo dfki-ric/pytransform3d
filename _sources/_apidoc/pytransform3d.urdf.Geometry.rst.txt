@@ -24,6 +24,15 @@
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Geometry.frame
+      ~Geometry.mesh_path
+      ~Geometry.package_dir
+      ~Geometry.color
+   
    
 
 .. minigallery:: pytransform3d.urdf.Geometry
