@@ -1,6 +1,9 @@
 """Position+quaternion operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..batch_rotations import (
     matrices_from_quaternions,
@@ -8,7 +11,9 @@ from ..batch_rotations import (
 )
 
 
-def transforms_from_pqs(P, normalize_quaternions=True):
+def transforms_from_pqs(
+    P: npt.ArrayLike, normalize_quaternions: bool = True
+) -> np.ndarray:
     """Get sequence of homogeneous matrices from positions and quaternions.
 
     Parameters
@@ -39,7 +44,7 @@ def transforms_from_pqs(P, normalize_quaternions=True):
     return A2Bs
 
 
-def dual_quaternions_from_pqs(pqs):
+def dual_quaternions_from_pqs(pqs: npt.ArrayLike) -> np.ndarray:
     """Get dual quaternions from positions and quaternions.
 
     Parameters
