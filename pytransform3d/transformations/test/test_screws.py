@@ -60,6 +60,17 @@ def test_check_screw_axis():
     S = pt.check_screw_axis(S_both)
     assert_array_almost_equal(S, S_both)
 
+    # Norms are checked with a tolerance, e.g., after frame changes
+    for _ in range(100):
+        S = pt.adjoint_from_transform(pt.random_transform(rng)).dot(S_both)
+        pt.check_screw_axis(S)
+    pt.check_screw_axis(np.r_[(1.0 + 1e-6) * omega, v])
+    pt.check_screw_axis(np.r_[0, 0, 0, (1.0 + 1e-6) * pr.norm_vector(v)])
+    with pytest.raises(
+        ValueError, match="Norm of rotation axis must either be 0 or 1"
+    ):
+        pt.check_screw_axis(np.r_[(1.0 + 1e-6) * omega, v], tolerance=1e-7)
+
 
 def test_check_screw_axis_rejects_dead_zone():
     """Screw axis with omega_norm in (eps, 10*eps) and non-unit v rejection.
