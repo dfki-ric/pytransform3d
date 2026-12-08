@@ -15,8 +15,13 @@ if __name__ == "__main__":
           long_description=long_description,
           long_description_content_type="text/markdown",
           classifiers=[
-              "Programming Language :: Python :: 2",
               "Programming Language :: Python :: 3",
+              "Programming Language :: Python :: 3 :: Only",
+              "Programming Language :: Python :: 3.10",
+              "Programming Language :: Python :: 3.11",
+              "Programming Language :: Python :: 3.12",
+              "Programming Language :: Python :: 3.13",
+              "Programming Language :: Python :: 3.14",
               "License :: OSI Approved :: BSD License",
               "Operating System :: OS Independent",
               "Topic :: Scientific/Engineering :: Mathematics",
@@ -24,6 +29,7 @@ if __name__ == "__main__":
           ],
           license='BSD-3-Clause',
           packages=find_packages(),
+          python_requires=">=3.10",
           install_requires=["numpy", "scipy", "matplotlib", "lxml"],
           extras_require={
               "all": ["pydot", "trimesh", "pycollada", "open3d"],

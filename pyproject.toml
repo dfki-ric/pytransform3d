@@ -1,6 +1,6 @@
 [tool.black]
 line-length = 80
-target-version = ["py38", "py39", "py310", "py311", "py312", "py313"]
+target-version = ["py310", "py311", "py312", "py313"]
 include = '''
 /(
       pytransform3d
@@ -20,7 +20,7 @@ exclude = '''
 
 [tool.ruff]
 line-length = 80
-target-version = "py38"
+target-version = "py310"
 include = [
     "pytransform3d/**/*.py",
     "examples//**/*.py",
