@@ -38,9 +38,9 @@ Rz45 = passive_matrix_from_angle(2, np.deg2rad(45))
 
 axes[0].set_title("Passive Extrinsic Rotations", y=0.95)
 plot_basis(ax=axes[0], R=np.eye(3))
-axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[1], R=Rx45)
-axes[2].set_title("$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
+axes[2].set_title(r"$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[2], R=Rz45.dot(Rx45))
 
 plt.tight_layout()
@@ -63,9 +63,9 @@ for ax in axes:
 
 axes[0].set_title("Passive Intrinsic Rotations", y=0.95)
 plot_basis(ax=axes[0], R=np.eye(3))
-axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[1], R=Rx45)
-axes[2].set_title("$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
+axes[2].set_title(r"$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[2], R=Rx45.dot(Rz45))
 
 plt.tight_layout()
@@ -91,9 +91,9 @@ Rz45 = active_matrix_from_angle(2, np.deg2rad(45))
 
 axes[0].set_title("Active Extrinsic Rotations", y=0.95)
 plot_basis(ax=axes[0], R=np.eye(3))
-axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[1], R=Rx45)
-axes[2].set_title("$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
+axes[2].set_title(r"$R_z(45^{\circ}) R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[2], R=Rz45.dot(Rx45))
 
 plt.tight_layout()
@@ -116,9 +116,9 @@ for ax in axes:
 
 axes[0].set_title("Active Intrinsic Rotations", y=0.95)
 plot_basis(ax=axes[0], R=np.eye(3))
-axes[1].set_title("$R_x(45^{\circ})$", y=0.95)
+axes[1].set_title(r"$R_x(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[1], R=Rx45)
-axes[2].set_title("$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
+axes[2].set_title(r"$R_x(45^{\circ}) R_{z'}(45^{\circ})$", y=0.95)
 plot_basis(ax=axes[2], R=Rx45.dot(Rz45))
 
 plt.tight_layout()

@@ -320,7 +320,7 @@ def test_temporal_transform_manager_out_of_bounds():
     B2world.time_clipping = False
 
     with pytest.raises(
-        ValueError, match="Query time at indices \[0\], time\(s\): \[0.\]"
+        ValueError, match=r"Query time at indices \[0\], time\(s\): \[0.\]"
     ):
         tm.get_transform_at_time("A", "B", [0.0, 0.1])
 
