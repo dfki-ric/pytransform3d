@@ -735,6 +735,10 @@ def screw_matrix_from_transform_log(transform_log):
     screw_matrix : array, shape (4, 4)
         A screw matrix consists of a cross-product matrix that represents an
         axis of rotation, a translation, and a row of zeros.
+
+    theta : float
+        Parameter of the transformation: theta is the angle of rotation
+        and h * theta the translation.
     """
     transform_log = check_transform_log(transform_log)
 
