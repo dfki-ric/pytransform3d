@@ -1,6 +1,9 @@
 """Spherical linear interpolation (SLERP)."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._axis_angle import check_axis_angle, matrix_from_compact_axis_angle
 from ._matrix import compact_axis_angle_from_matrix
@@ -9,7 +12,9 @@ from ._rotors import check_rotor
 from ._utils import angle_between_vectors
 
 
-def matrix_slerp(start, end, t):
+def matrix_slerp(
+    start: npt.ArrayLike, end: npt.ArrayLike, t: float
+) -> np.ndarray:
     r"""Spherical linear interpolation (SLERP) for rotation matrices.
 
     We compute the difference between two orientations
@@ -54,7 +59,7 @@ def matrix_slerp(start, end, t):
     return np.dot(start, matrix_power(end2start, t))
 
 
-def matrix_power(R, t):
+def matrix_power(R: npt.ArrayLike, t: float) -> np.ndarray:
     r"""Compute power of a rotation matrix with respect to scalar.
 
     .. math::
@@ -78,7 +83,9 @@ def matrix_power(R, t):
     return matrix_from_compact_axis_angle(a * t)
 
 
-def axis_angle_slerp(start, end, t):
+def axis_angle_slerp(
+    start: npt.ArrayLike, end: npt.ArrayLike, t: float
+) -> np.ndarray:
     """Spherical linear interpolation.
 
     Parameters
@@ -120,7 +127,12 @@ def axis_angle_slerp(start, end, t):
     return w1 * start + w2 * end
 
 
-def quaternion_slerp(start, end, t, shortest_path=False):
+def quaternion_slerp(
+    start: npt.ArrayLike,
+    end: npt.ArrayLike,
+    t: float,
+    shortest_path: bool = False,
+) -> np.ndarray:
     """Spherical linear interpolation.
 
     Parameters
@@ -180,7 +192,12 @@ def quaternion_slerp(start, end, t, shortest_path=False):
     return w1 * start + w2 * end
 
 
-def rotor_slerp(start, end, t, shortest_path=False):
+def rotor_slerp(
+    start: npt.ArrayLike,
+    end: npt.ArrayLike,
+    t: float,
+    shortest_path: bool = False,
+) -> np.ndarray:
     """Spherical linear interpolation.
 
     Parameters
@@ -222,7 +239,7 @@ def rotor_slerp(start, end, t, shortest_path=False):
     return quaternion_slerp(start, end, t, shortest_path)
 
 
-def slerp_weights(angle, t):
+def slerp_weights(angle: float, t: float | npt.ArrayLike) -> float | np.ndarray:
     """Compute weights of start and end for spherical linear interpolation.
 
     Parameters

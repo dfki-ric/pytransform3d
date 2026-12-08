@@ -1,13 +1,16 @@
 """Jacobians of SO(3)."""
 
+from __future__ import annotations
+
 import math
 
 import numpy as np
+import numpy.typing as npt
 
 from ._rot_log import cross_product_matrix
 
 
-def left_jacobian_SO3(omega):
+def left_jacobian_SO3(omega: npt.ArrayLike) -> np.ndarray:
     r"""Left Jacobian of SO(3) at theta (angle of rotation).
 
     .. math::
@@ -67,7 +70,7 @@ def left_jacobian_SO3(omega):
     )
 
 
-def left_jacobian_SO3_series(omega, n_terms):
+def left_jacobian_SO3_series(omega: npt.ArrayLike, n_terms: int) -> np.ndarray:
     """Left Jacobian of SO(3) at theta from Taylor series.
 
     Parameters
@@ -97,7 +100,7 @@ def left_jacobian_SO3_series(omega, n_terms):
     return J
 
 
-def left_jacobian_SO3_inv(omega):
+def left_jacobian_SO3_inv(omega: npt.ArrayLike) -> np.ndarray:
     r"""Inverse left Jacobian of SO(3) at theta (angle of rotation).
 
     .. math::
@@ -146,7 +149,9 @@ def left_jacobian_SO3_inv(omega):
     )
 
 
-def left_jacobian_SO3_inv_series(omega, n_terms):
+def left_jacobian_SO3_inv_series(
+    omega: npt.ArrayLike, n_terms: int
+) -> np.ndarray:
     """Inverse left Jacobian of SO(3) at theta from Taylor series.
 
     Parameters

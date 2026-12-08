@@ -1,12 +1,15 @@
 """Batch operations for axis-angle representation."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..rotations import norm_angle
 from ._utils import norm_vectors
 
 
-def norm_axis_angles(a):
+def norm_axis_angles(a: npt.ArrayLike) -> np.ndarray:
     """Normalize axis-angle representation.
 
     Parameters
@@ -59,7 +62,12 @@ def norm_axis_angles(a):
     return res
 
 
-def matrices_from_compact_axis_angles(A=None, axes=None, angles=None, out=None):
+def matrices_from_compact_axis_angles(
+    A: npt.ArrayLike | None = None,
+    axes: np.ndarray | None = None,
+    angles: np.ndarray | None = None,
+    out: np.ndarray | None = None,
+) -> np.ndarray:
     """Compute rotation matrices from compact axis-angle representations.
 
     This is called exponential map or Rodrigues' formula.

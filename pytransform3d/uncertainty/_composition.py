@@ -1,6 +1,9 @@
 """Composition of uncertain transformations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..transformations import (
     adjoint_from_transform,
@@ -9,7 +12,12 @@ from ..transformations import (
 )
 
 
-def concat_globally_uncertain_transforms(mean_A2B, cov_A2B, mean_B2C, cov_B2C):
+def concat_globally_uncertain_transforms(
+    mean_A2B: npt.ArrayLike,
+    cov_A2B: npt.ArrayLike,
+    mean_B2C: npt.ArrayLike,
+    cov_B2C: npt.ArrayLike,
+) -> np.ndarray:
     r"""Concatenate two independent globally uncertain transformations.
 
     We assume that the two distributions are independent.
@@ -161,7 +169,12 @@ def _covop2(A, B):
     return np.dot(_covop1(A), _covop1(B)) + _covop1(np.dot(B, A))
 
 
-def concat_locally_uncertain_transforms(mean_A2B, mean_B2C, cov_A, cov_B):
+def concat_locally_uncertain_transforms(
+    mean_A2B: npt.ArrayLike,
+    mean_B2C: npt.ArrayLike,
+    cov_A: npt.ArrayLike,
+    cov_B: npt.ArrayLike,
+) -> np.ndarray:
     r"""Concatenate two independent locally uncertain transformations.
 
     We assume that the two distributions are independent.

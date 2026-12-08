@@ -47,7 +47,7 @@ include = ["pytransform3d", "pytransform3d.*"]
 namespaces = false  # test directories are not packages
 
 [tool.setuptools.package-data]
-"*" = ["py.typed", "*.pyi"]
+"*" = ["py.typed"]
 
 [tool.pytest.ini_options]
 addopts = "--cov-config=.coveragerc --cov=pytransform3d --cov-report html -W ignore::DeprecationWarning"
@@ -60,7 +60,7 @@ include = '''
 /(
       pytransform3d
     | examples
-)\/.*\.pyi?$
+)\/.*\.py$
 '''
 exclude = '''
 /(

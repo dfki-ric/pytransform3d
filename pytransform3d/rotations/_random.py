@@ -1,13 +1,18 @@
 """Random rotations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._axis_angle import matrix_from_compact_axis_angle
 from ._matrix import check_matrix, norm_matrix
 from ._utils import norm_vector
 
 
-def random_vector(rng=None, n=3):
+def random_vector(
+    rng: int | np.random.Generator | None = None, n: int = 3
+) -> np.ndarray:
     r"""Generate an nd vector with normally distributed components.
 
     Each component will be sampled from :math:`\mathcal{N}(\mu=0, \sigma=1)`.
@@ -30,7 +35,9 @@ def random_vector(rng=None, n=3):
     return rng.standard_normal(size=n)
 
 
-def random_axis_angle(rng=None):
+def random_axis_angle(
+    rng: int | np.random.Generator | None = None,
+) -> np.ndarray:
     r"""Generate random axis-angle.
 
     The angle will be sampled uniformly from the interval :math:`[0, \pi)`
@@ -56,7 +63,9 @@ def random_axis_angle(rng=None):
     return a
 
 
-def random_compact_axis_angle(rng=None):
+def random_compact_axis_angle(
+    rng: int | np.random.Generator | None = None,
+) -> np.ndarray:
     r"""Generate random compact axis-angle.
 
     The angle will be sampled uniformly from the interval :math:`[0, \pi)`
@@ -80,7 +89,9 @@ def random_compact_axis_angle(rng=None):
     return a[:3] * a[3]
 
 
-def random_quaternion(rng=None):
+def random_quaternion(
+    rng: int | np.random.Generator | None = None,
+) -> np.ndarray:
     r"""Generate uniform random quaternion.
 
     This is similar to scipy's implementation of uniform random sampling of
@@ -112,7 +123,11 @@ def random_quaternion(rng=None):
     return norm_vector(rng.standard_normal(size=4))
 
 
-def random_matrix(rng=None, mean=None, cov=None):
+def random_matrix(
+    rng: int | np.random.Generator | None = None,
+    mean: npt.ArrayLike | None = None,
+    cov: npt.ArrayLike | None = None,
+) -> np.ndarray:
     r"""Generate random rotation matrix.
 
     Generate :math:`\Delta \boldsymbol{R}_{B_{i+1}{B_i}}

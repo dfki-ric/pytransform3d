@@ -1,13 +1,20 @@
 """Euler angles."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._angle import active_matrices_from_angles
 
 
 def active_matrices_from_intrinsic_euler_angles(
-    basis1, basis2, basis3, e, out=None
-):
+    basis1: int,
+    basis2: int,
+    basis3: int,
+    e: npt.ArrayLike,
+    out: npt.ArrayLike | None = None,
+) -> np.ndarray:
     """Compute active rotation matrices from intrinsic Euler angles.
 
     Parameters
@@ -52,8 +59,12 @@ def active_matrices_from_intrinsic_euler_angles(
 
 
 def active_matrices_from_extrinsic_euler_angles(
-    basis1, basis2, basis3, e, out=None
-):
+    basis1: int,
+    basis2: int,
+    basis3: int,
+    e: npt.ArrayLike,
+    out: npt.ArrayLike | None = None,
+) -> np.ndarray:
     """Compute active rotation matrices from extrinsic Euler angles.
 
     Parameters

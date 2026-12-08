@@ -1,10 +1,18 @@
 """Layout utilities for matplotlib."""
 
+from __future__ import annotations
+
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mpl_toolkits.mplot3d import Axes3D
 
 
-def make_3d_axis(ax_s, pos=111, unit=None, n_ticks=5):
+def make_3d_axis(
+    ax_s: float, pos: int = 111, unit: str | None = None, n_ticks: int = 5
+) -> Axes3D:
     """Generate new 3D axis.
 
     Parameters
@@ -68,7 +76,13 @@ def make_3d_axis(ax_s, pos=111, unit=None, n_ticks=5):
     return ax
 
 
-def remove_frame(ax, left=0.0, bottom=0.0, right=1.0, top=1.0):
+def remove_frame(
+    ax: Axes3D,
+    left: float = 0.0,
+    bottom: float = 0.0,
+    right: float = 1.0,
+    top: float = 1.0,
+):
     """Remove axis and scale bbox.
 
     Parameters

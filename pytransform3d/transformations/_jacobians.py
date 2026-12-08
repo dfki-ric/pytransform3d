@@ -1,8 +1,11 @@
 """Jacobians of SE(3)."""
 
+from __future__ import annotations
+
 import math
 
 import numpy as np
+import numpy.typing as npt
 
 from ._screws import check_exponential_coordinates
 from ..rotations import (
@@ -12,7 +15,7 @@ from ..rotations import (
 )
 
 
-def left_jacobian_SE3(Stheta):
+def left_jacobian_SE3(Stheta: npt.ArrayLike) -> np.ndarray:
     r"""Left Jacobian of SE(3).
 
     .. math::
@@ -71,7 +74,7 @@ def left_jacobian_SE3(Stheta):
     return np.block([[J, np.zeros((3, 3))], [_Q(Stheta), J]])
 
 
-def left_jacobian_SE3_series(Stheta, n_terms):
+def left_jacobian_SE3_series(Stheta: npt.ArrayLike, n_terms: int) -> np.ndarray:
     """Left Jacobian of SE(3) at theta from Taylor series.
 
     Parameters
@@ -105,7 +108,7 @@ def left_jacobian_SE3_series(Stheta, n_terms):
     return J
 
 
-def left_jacobian_SE3_inv(Stheta):
+def left_jacobian_SE3_inv(Stheta: npt.ArrayLike) -> np.ndarray:
     r"""Left inverse Jacobian of SE(3).
 
     .. math::
@@ -247,7 +250,9 @@ def _Q(Stheta):
     return Q
 
 
-def left_jacobian_SE3_inv_series(Stheta, n_terms):
+def left_jacobian_SE3_inv_series(
+    Stheta: npt.ArrayLike, n_terms: int
+) -> np.ndarray:
     """Left inverse Jacobian of SE(3) at theta from Taylor series.
 
     Parameters

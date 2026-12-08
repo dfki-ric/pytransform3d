@@ -1,11 +1,15 @@
 """Common interface to load meshes."""
 
+from __future__ import annotations
+
 import abc
 
 import numpy as np
+import numpy.typing as npt
+from typing import Any
 
 
-def load_mesh(filename):
+def load_mesh(filename: str) -> MeshBase:
     """Load mesh from file.
 
     This feature relies on optional dependencies. It can use trimesh or
@@ -58,11 +62,13 @@ class MeshBase(abc.ABC):
         File in which the mesh is stored.
     """
 
-    def __init__(self, filename):
+    filename: str
+
+    def __init__(self, filename: str):
         self.filename = filename
 
     @abc.abstractmethod
-    def load(self):
+    def load(self) -> bool:
         """Load mesh from file.
 
         Returns
@@ -76,7 +82,7 @@ class MeshBase(abc.ABC):
         """Compute convex hull of mesh."""
 
     @abc.abstractmethod
-    def get_open3d_mesh(self):
+    def get_open3d_mesh(self) -> Any:
         """Return Open3D mesh.
 
         Returns
@@ -87,12 +93,12 @@ class MeshBase(abc.ABC):
 
     @property
     @abc.abstractmethod
-    def vertices(self):
+    def vertices(self) -> npt.ArrayLike:
         """Vertices."""
 
     @property
     @abc.abstractmethod
-    def triangles(self):
+    def triangles(self) -> npt.ArrayLike:
         """Triangles."""
 
 

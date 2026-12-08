@@ -1,8 +1,12 @@
 """Batch operations for quaternions."""
 
+from __future__ import annotations
+
 from itertools import pairwise
+from typing import AnyStr
 
 import numpy as np
+import numpy.typing as npt
 
 from ._axis_angle import norm_axis_angles
 from ._utils import norm_vectors
@@ -13,7 +17,9 @@ from ..rotations import (
 )
 
 
-def smooth_quaternion_trajectory(Q, start_component_positive="x"):
+def smooth_quaternion_trajectory(
+    Q: npt.ArrayLike, start_component_positive: AnyStr = "x"
+) -> np.ndarray:
     """Smooth quaternion trajectory.
 
     Quaternion q and -q represent the same rotation but cannot be
@@ -69,7 +75,9 @@ def smooth_quaternion_trajectory(Q, start_component_positive="x"):
     return Q
 
 
-def batch_concatenate_quaternions(Q1, Q2, out=None):
+def batch_concatenate_quaternions(
+    Q1: npt.ArrayLike, Q2: npt.ArrayLike, out: np.ndarray | None = None
+) -> np.ndarray:
     """Concatenate two batches of quaternions.
 
     We use Hamilton's quaternion multiplication.
@@ -137,7 +145,7 @@ def batch_concatenate_quaternions(Q1, Q2, out=None):
     return out
 
 
-def batch_q_conj(Q):
+def batch_q_conj(Q: npt.ArrayLike) -> np.ndarray:
     """Conjugate of quaternions.
 
     The conjugate of a unit quaternion inverts the rotation represented by
@@ -161,7 +169,12 @@ def batch_q_conj(Q):
     return out
 
 
-def quaternion_slerp_batch(start, end, t, shortest_path=False):
+def quaternion_slerp_batch(
+    start: npt.ArrayLike,
+    end: npt.ArrayLike,
+    t: npt.ArrayLike,
+    shortest_path: bool = False,
+) -> np.ndarray:
     """Spherical linear interpolation for a batch of steps.
 
     Parameters
@@ -209,7 +222,7 @@ def quaternion_slerp_batch(start, end, t, shortest_path=False):
     )
 
 
-def axis_angles_from_quaternions(qs):
+def axis_angles_from_quaternions(qs: npt.ArrayLike) -> np.ndarray:
     """Compute axis-angle from quaternion.
 
     This operation is called logarithmic map.
@@ -251,7 +264,11 @@ def axis_angles_from_quaternions(qs):
     return result
 
 
-def matrices_from_quaternions(Q, normalize_quaternions=True, out=None):
+def matrices_from_quaternions(
+    Q: npt.ArrayLike,
+    normalize_quaternions: bool = True,
+    out: np.ndarray | None = None,
+) -> np.ndarray:
     """Compute rotation matrices from quaternions.
 
     Parameters
@@ -306,7 +323,9 @@ def matrices_from_quaternions(Q, normalize_quaternions=True, out=None):
     return out
 
 
-def batch_quaternion_wxyz_from_xyzw(Q_xyzw, out=None):
+def batch_quaternion_wxyz_from_xyzw(
+    Q_xyzw: npt.ArrayLike, out: np.ndarray | None = None
+) -> np.ndarray:
     """Converts from x, y, z, w to w, x, y, z convention.
 
     Parameters
@@ -332,7 +351,9 @@ def batch_quaternion_wxyz_from_xyzw(Q_xyzw, out=None):
     return out
 
 
-def batch_quaternion_xyzw_from_wxyz(Q_wxyz, out=None):
+def batch_quaternion_xyzw_from_wxyz(
+    Q_wxyz: npt.ArrayLike, out: np.ndarray | None = None
+) -> np.ndarray:
     """Converts from w, x, y, z to x, y, z, w convention.
 
     Parameters

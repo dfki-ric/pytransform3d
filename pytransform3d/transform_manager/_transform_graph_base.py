@@ -1,14 +1,21 @@
 """Common base class of transformation graphs."""
 
+from __future__ import annotations
+
 import abc
 import copy
 from itertools import pairwise
+from typing import Any, TYPE_CHECKING
 
 import numpy as np
 import scipy.sparse as sp
 from scipy.sparse import csgraph
 
 from ..transformations import concat, invert_transform
+
+
+if TYPE_CHECKING:
+    from collections.abc import Hashable
 
 
 class TransformGraphBase(abc.ABC):
@@ -26,7 +33,17 @@ class TransformGraphBase(abc.ABC):
         which might significantly slow down some operations.
     """
 
-    def __init__(self, strict_check=True, check=True):
+    strict_check: bool
+    check: bool
+    nodes: list[Hashable]
+    i: list[int]
+    j: list[int]
+    connections: sp.csr_matrix
+    dist: np.ndarray
+    predecessors: np.ndarray
+    _cached_shortest_paths: dict[tuple[int, int], list[Hashable]]
+
+    def __init__(self, strict_check: bool = True, check: bool = True):
         self.strict_check = strict_check
         self.check = check
 
@@ -50,14 +67,14 @@ class TransformGraphBase(abc.ABC):
 
     @property
     @abc.abstractmethod
-    def transforms(self):
+    def transforms(self) -> dict[tuple[Hashable, Hashable], Any]:
         """Rigid transformations between nodes."""
 
     @abc.abstractmethod
-    def _check_transform(self, A2B):
+    def _check_transform(self, A2B: Any) -> Any:
         """Check validity of rigid transformation."""
 
-    def _path_transform(self, path):
+    def _path_transform(self, path: list[Hashable]) -> np.ndarray:
         """Convert sequence of node names to rigid transformation."""
         A2B = np.eye(4)
         for from_f, to_f in pairwise(path):
@@ -70,22 +87,22 @@ class TransformGraphBase(abc.ABC):
         return A2B
 
     @abc.abstractmethod
-    def _transform_available(self, key):
+    def _transform_available(self, key: tuple[Hashable, Hashable]) -> bool:
         """Check if transformation key is available."""
 
     @abc.abstractmethod
-    def _set_transform(self, key, A2B):
+    def _set_transform(self, key: tuple[Hashable, Hashable], A2B: Any):
         """Store transformation under given key."""
 
     @abc.abstractmethod
-    def _get_transform(self, key):
+    def _get_transform(self, key: tuple[Hashable, Hashable]) -> Any:
         """Retrieve stored transformation under given key."""
 
     @abc.abstractmethod
-    def _del_transform(self, key):
+    def _del_transform(self, key: tuple[Hashable, Hashable]):
         """Delete transformation stored under given key."""
 
-    def has_frame(self, frame):
+    def has_frame(self, frame: Hashable) -> bool:
         """Check if frame has been registered.
 
         Parameters
@@ -100,7 +117,9 @@ class TransformGraphBase(abc.ABC):
         """
         return frame in self.nodes
 
-    def add_transform(self, from_frame, to_frame, A2B):
+    def add_transform(
+        self, from_frame: Hashable, to_frame: Hashable, A2B: Any
+    ) -> TransformGraphBase:
         """Register a transformation.
 
         Parameters
@@ -159,7 +178,7 @@ class TransformGraphBase(abc.ABC):
         )
         self._cached_shortest_paths.clear()
 
-    def _find_connected_transforms(self, frame):
+    def _find_connected_transforms(self, frame: Hashable) -> list[Hashable]:
         """Find all transformations connected to a frame."""
         connected_transforms = []
         for from_frame, to_frame in self.transform_to_ij_index:
@@ -167,7 +186,9 @@ class TransformGraphBase(abc.ABC):
                 connected_transforms.append((from_frame, to_frame))
         return connected_transforms
 
-    def remove_transform(self, from_frame, to_frame):
+    def remove_transform(
+        self, from_frame: Hashable, to_frame: Hashable
+    ) -> TransformGraphBase:
         """Remove a transformation.
 
         Nothing happens if there is no such transformation.
@@ -198,7 +219,7 @@ class TransformGraphBase(abc.ABC):
             self._recompute_shortest_path()
         return self
 
-    def remove_frame(self, frame):
+    def remove_frame(self, frame: Hashable) -> TransformGraphBase:
         """Remove a frame (node) from the graph.
 
         Parameters
@@ -240,7 +261,9 @@ class TransformGraphBase(abc.ABC):
 
         return self
 
-    def get_transform(self, from_frame, to_frame):
+    def get_transform(
+        self, from_frame: Hashable, to_frame: Hashable
+    ) -> np.ndarray:
         """Request a transformation.
 
         Parameters
@@ -290,7 +313,7 @@ class TransformGraphBase(abc.ABC):
         path = self._shortest_path(i, j)
         return self._path_transform(path)
 
-    def _shortest_path(self, i, j):
+    def _shortest_path(self, i: int, j: int) -> list[Hashable]:
         """Names of nodes along the shortest path between two indices."""
         if (i, j) in self._cached_shortest_paths:
             return self._cached_shortest_paths[(i, j)]
@@ -303,7 +326,7 @@ class TransformGraphBase(abc.ABC):
         self._cached_shortest_paths[(i, j)] = path
         return path
 
-    def connected_components(self):
+    def connected_components(self) -> int:
         """Get number of connected components.
 
         If the number is larger than 1 there will be frames without
@@ -318,7 +341,7 @@ class TransformGraphBase(abc.ABC):
             self.connections, directed=False, return_labels=False
         )
 
-    def check_consistency(self):
+    def check_consistency(self) -> bool:
         """Check consistency of the known transformations.
 
         The computational cost of this operation is very high.

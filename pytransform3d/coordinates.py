@@ -1,9 +1,12 @@
 """Conversions between coordinate systems to represent positions."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 
-def cartesian_from_cylindrical(p):
+def cartesian_from_cylindrical(p: npt.ArrayLike) -> np.ndarray:
     """Convert cylindrical coordinates to Cartesian coordinates.
 
     Parameters
@@ -25,7 +28,7 @@ def cartesian_from_cylindrical(p):
     return q
 
 
-def cartesian_from_spherical(p):
+def cartesian_from_spherical(p: npt.ArrayLike) -> np.ndarray:
     """Convert spherical coordinates to Cartesian coordinates.
 
     Parameters
@@ -48,7 +51,7 @@ def cartesian_from_spherical(p):
     return q
 
 
-def cylindrical_from_cartesian(p):
+def cylindrical_from_cartesian(p: npt.ArrayLike) -> np.ndarray:
     """Convert Cartesian coordinates to cylindrical coordinates.
 
     Parameters
@@ -70,7 +73,7 @@ def cylindrical_from_cartesian(p):
     return q
 
 
-def cylindrical_from_spherical(p):
+def cylindrical_from_spherical(p: npt.ArrayLike) -> np.ndarray:
     """Convert spherical coordinates to cylindrical coordinates.
 
     Parameters
@@ -93,7 +96,7 @@ def cylindrical_from_spherical(p):
     return q
 
 
-def spherical_from_cartesian(p):
+def spherical_from_cartesian(p: npt.ArrayLike) -> np.ndarray:
     """Convert Cartesian coordinates to spherical coordinates.
 
     Parameters
@@ -116,7 +119,7 @@ def spherical_from_cartesian(p):
     return q
 
 
-def spherical_from_cylindrical(p):
+def spherical_from_cylindrical(p: npt.ArrayLike) -> np.ndarray:
     """Convert cylindrical coordinates to spherical coordinates.
 
     Parameters

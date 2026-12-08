@@ -1,9 +1,14 @@
 """Utility functions."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 
-def norm_vectors(V, out=None):
+def norm_vectors(
+    V: npt.ArrayLike, out: npt.ArrayLike | None = None
+) -> np.ndarray:
     """Normalize vectors.
 
     Parameters
@@ -31,7 +36,7 @@ def norm_vectors(V, out=None):
     return out
 
 
-def angles_between_vectors(A, B):
+def angles_between_vectors(A: npt.ArrayLike, B: npt.ArrayLike) -> np.ndarray:
     r"""Compute angle between two vectors.
 
     .. math::
@@ -80,7 +85,7 @@ def angles_between_vectors(A, B):
     )
 
 
-def cross_product_matrices(V):
+def cross_product_matrices(V: npt.ArrayLike) -> np.ndarray:
     """Generate the cross-product matrices of vectors.
 
     The cross-product matrix :math:`\\boldsymbol{V}` satisfies the equation

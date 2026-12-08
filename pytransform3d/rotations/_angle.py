@@ -1,13 +1,16 @@
 """Angle operations."""
 
+from __future__ import annotations
+
 import math
 
 import numpy as np
+import numpy.typing as npt
 
 from ._constants import two_pi
 
 
-def norm_angle(a):
+def norm_angle(a: npt.ArrayLike) -> np.ndarray:
     """Normalize angle to (-pi, pi].
 
     It is worth noting that using `numpy.ceil` to normalize angles will lose
@@ -32,7 +35,7 @@ def norm_angle(a):
     return a - (np.ceil((a + np.pi) / two_pi) - 1.0) * two_pi
 
 
-def passive_matrix_from_angle(basis, angle):
+def passive_matrix_from_angle(basis: int, angle: float) -> np.ndarray:
     """Compute passive rotation matrix from rotation about basis vector.
 
     Parameters
@@ -68,7 +71,7 @@ def passive_matrix_from_angle(basis, angle):
     return R
 
 
-def active_matrix_from_angle(basis, angle):
+def active_matrix_from_angle(basis: int, angle: float) -> np.ndarray:
     r"""Compute active rotation matrix from rotation about basis vector.
 
     With the angle :math:`\alpha` and :math:`s = \sin{\alpha}, c=\cos{\alpha}`,
@@ -140,7 +143,7 @@ def active_matrix_from_angle(basis, angle):
     return R
 
 
-def quaternion_from_angle(basis, angle):
+def quaternion_from_angle(basis: int, angle: float) -> np.ndarray:
     """Compute quaternion from rotation about basis vector.
 
     Parameters

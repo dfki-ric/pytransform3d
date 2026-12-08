@@ -1,11 +1,16 @@
 """Basic functionality for geometrical shapes."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from .transformations import check_transform
 
 
-def unit_sphere_surface_grid(n_steps):
+def unit_sphere_surface_grid(
+    n_steps: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Create grid on the surface of a unit sphere in 3D.
 
     Parameters
@@ -36,7 +41,12 @@ def unit_sphere_surface_grid(n_steps):
     return x, y, z
 
 
-def transform_surface(surface2origin, x, y, z):
+def transform_surface(
+    surface2origin: npt.ArrayLike,
+    x: npt.ArrayLike,
+    y: npt.ArrayLike,
+    z: npt.ArrayLike,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Transform surface grid.
 
     Parameters

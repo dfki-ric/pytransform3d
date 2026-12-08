@@ -1,6 +1,11 @@
 """Plotting functions."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
+import numpy.typing as npt
 
 from ._axis_angle import check_axis_angle
 from ._constants import a_id, p0, unitx, unity
@@ -10,9 +15,19 @@ from ._slerp import slerp_weights
 from ._utils import perpendicular_to_vectors, angle_between_vectors
 
 
+if TYPE_CHECKING:
+    from mpl_toolkits.mplot3d import Axes3D
+
+
 def plot_basis(
-    ax=None, R=None, p=None, s=1.0, ax_s=1, strict_check=True, **kwargs
-):
+    ax: Axes3D | None = None,
+    R: npt.ArrayLike | None = None,
+    p: npt.ArrayLike | None = None,
+    s: float = 1.0,
+    ax_s: float = 1,
+    strict_check: bool = True,
+    **kwargs,
+) -> Axes3D:
     """Plot basis of a rotation matrix.
 
     Parameters
@@ -65,7 +80,14 @@ def plot_basis(
     return ax
 
 
-def plot_axis_angle(ax=None, a=a_id, p=p0, s=1.0, ax_s=1, **kwargs):
+def plot_axis_angle(
+    ax: Axes3D | None = None,
+    a: npt.ArrayLike = a_id,
+    p: npt.ArrayLike = p0,
+    s: float = 1.0,
+    ax_s: float = 1,
+    **kwargs,
+) -> Axes3D:
     """Plot rotation axis and angle.
 
     Parameters
@@ -167,7 +189,12 @@ def _arc_axis_angle(a, p, s):  # pragma: no cover
     return arc
 
 
-def plot_bivector(ax=None, a=None, b=None, ax_s=1):
+def plot_bivector(
+    ax: Axes3D | None = None,
+    a: npt.ArrayLike | None = None,
+    b: npt.ArrayLike | None = None,
+    ax_s: float = 1,
+):
     """Plot bivector from wedge product of two vectors a and b.
 
     The two vectors will be displayed in grey together with the parallelogram

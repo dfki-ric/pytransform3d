@@ -1,11 +1,16 @@
 """Logarithm of rotation."""
 
+from __future__ import annotations
+
 import warnings
 
 import numpy as np
+import numpy.typing as npt
 
 
-def check_skew_symmetric_matrix(V, tolerance=2e-6, strict_check=True):
+def check_skew_symmetric_matrix(
+    V: npt.ArrayLike, tolerance: float = 2e-6, strict_check: bool = True
+) -> np.ndarray:
     """Input validation of a skew-symmetric matrix.
 
     Check whether the transpose of the matrix is its negative:
@@ -56,7 +61,7 @@ def check_skew_symmetric_matrix(V, tolerance=2e-6, strict_check=True):
 check_rot_log = check_skew_symmetric_matrix
 
 
-def cross_product_matrix(v):
+def cross_product_matrix(v: npt.ArrayLike) -> np.ndarray:
     r"""Generate the cross-product matrix of a vector.
 
     The cross-product matrix :math:`\boldsymbol{V}` satisfies the equation

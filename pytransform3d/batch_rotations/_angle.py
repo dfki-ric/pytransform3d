@@ -1,9 +1,14 @@
 """Batch operations for angles."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 
-def active_matrices_from_angles(basis, angles, out=None):
+def active_matrices_from_angles(
+    basis: int, angles: npt.ArrayLike, out: npt.ArrayLike | None = None
+) -> np.ndarray:
     """Compute active rotation matrices from rotation about basis vectors.
 
     Parameters

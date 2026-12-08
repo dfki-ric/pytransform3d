@@ -3,11 +3,15 @@
 See :doc:`user_guide/transform_manager` for more information.
 """
 
+from __future__ import annotations
+
 import os
 import re
 import warnings
+from typing import TYPE_CHECKING
 
 import numpy as np
+import numpy.typing as npt
 from lxml import etree
 
 from .rotations import (
@@ -17,6 +21,12 @@ from .rotations import (
 )
 from .transform_manager import TransformManager
 from .transformations import transform_from, concat
+
+
+if TYPE_CHECKING:
+    from collections.abc import Hashable
+    from lxml.etree import _Element as Element
+    from mpl_toolkits.mplot3d import Axes3D
 
 
 class UrdfTransformManager(TransformManager):
@@ -56,7 +66,16 @@ class UrdfTransformManager(TransformManager):
        doi: 10.1109/LRA.2024.3381482. https://arxiv.org/abs/2308.00514
     """
 
-    def __init__(self, strict_check=True, check=True):
+    _joints: dict[
+        str,
+        tuple[
+            Hashable, Hashable, np.ndarray, np.ndarray, tuple[float, float], str
+        ],
+    ]
+    collision_objects: list[Geometry]
+    visuals: list[Geometry]
+
+    def __init__(self, strict_check: bool = True, check: bool = True):
         super().__init__(strict_check, check)
         self._joints = {}
         self.collision_objects = []
@@ -64,13 +83,13 @@ class UrdfTransformManager(TransformManager):
 
     def add_joint(
         self,
-        joint_name,
-        from_frame,
-        to_frame,
-        child2parent,
-        axis,
-        limits=(float("-inf"), float("inf")),
-        joint_type="revolute",
+        joint_name: str,
+        from_frame: Hashable,
+        to_frame: Hashable,
+        child2parent: npt.ArrayLike,
+        axis: npt.ArrayLike,
+        limits: tuple[float, float] = (float("-inf"), float("inf")),
+        joint_type: str = "revolute",
     ):
         """Add joint.
 
@@ -108,7 +127,7 @@ class UrdfTransformManager(TransformManager):
             joint_type,
         )
 
-    def set_joint(self, joint_name, value):
+    def set_joint(self, joint_name: str, value: float):
         """Set joint position.
 
         Note that joint values are clipped to their limits.
@@ -161,7 +180,7 @@ class UrdfTransformManager(TransformManager):
             ),
         )
 
-    def get_joint_limits(self, joint_name):
+    def get_joint_limits(self, joint_name: str) -> tuple[float, float]:
         """Get limits of a joint.
 
         Parameters
@@ -183,7 +202,12 @@ class UrdfTransformManager(TransformManager):
             raise KeyError(f"Joint '{joint_name}' is not known")
         return self._joints[joint_name][4]
 
-    def load_urdf(self, urdf_xml, mesh_path=None, package_dir=None):
+    def load_urdf(
+        self,
+        urdf_xml: str,
+        mesh_path: str | None = None,
+        package_dir: str | None = None,
+    ):
         """Load URDF file into transformation manager.
 
         Parameters
@@ -208,12 +232,12 @@ class UrdfTransformManager(TransformManager):
 
     def plot_visuals(
         self,
-        frame,
-        ax=None,
-        ax_s=1,
-        wireframe=False,
-        convex_hull_of_mesh=True,
-        alpha=0.3,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        ax_s: float = 1,
+        wireframe: bool = False,
+        convex_hull_of_mesh: bool = True,
+        alpha: float = 0.3,
     ):  # pragma: no cover
         """Plot all visuals in a given reference frame.
 
@@ -252,12 +276,12 @@ class UrdfTransformManager(TransformManager):
 
     def plot_collision_objects(
         self,
-        frame,
-        ax=None,
-        ax_s=1,
-        wireframe=True,
-        convex_hull_of_mesh=True,
-        alpha=1.0,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        ax_s: float = 1,
+        wireframe: bool = True,
+        convex_hull_of_mesh: bool = True,
+        alpha: float = 1.0,
     ):  # pragma: no cover
         """Plot all collision objects in a given reference frame.
 
@@ -304,12 +328,12 @@ class UrdfTransformManager(TransformManager):
     def _plot_objects(
         self,
         objects,
-        frame,
-        ax=None,
-        ax_s=1,
-        wireframe=True,
-        convex_hull_of_mesh=True,
-        alpha=1.0,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        ax_s: float = 1,
+        wireframe: bool = True,
+        convex_hull_of_mesh: bool = True,
+        alpha: float = 1.0,
     ):  # pragma: no cover
         """Plot all objects in a given reference frame.
 
@@ -361,7 +385,12 @@ class UrdfTransformManager(TransformManager):
         return ax
 
 
-def parse_urdf(urdf_xml, mesh_path=None, package_dir=None, strict_check=True):
+def parse_urdf(
+    urdf_xml: str,
+    mesh_path: str | None = None,
+    package_dir: str | None = None,
+    strict_check: bool = True,
+) -> tuple[str, list[Link], list[Joint]]:
     """Parse information from URDF file.
 
     Parameters
@@ -450,7 +479,12 @@ def parse_urdf(urdf_xml, mesh_path=None, package_dir=None, strict_check=True):
     return robot_name, links, joints
 
 
-def initialize_urdf_transform_manager(tm, robot_name, links, joints):
+def initialize_urdf_transform_manager(
+    tm: UrdfTransformManager,
+    robot_name: str,
+    links: list[Link],
+    joints: list[Joint],
+):
     """Initializes transform manager from previously parsed URDF data.
 
     Parameters
@@ -791,6 +825,14 @@ class Link:
         Inertia matrix
     """
 
+    name: str | None
+    visuals: list[Geometry]
+    collision_objects: list[Geometry]
+    transforms: list[tuple[str, str, np.ndarray]]
+    inertial_frame: np.ndarray
+    mass: float
+    inertia: np.ndarray
+
     def __init__(self):
         self.name = None
         self.visuals = []
@@ -830,6 +872,14 @@ class Joint:
         Lower and upper joint angle limit
     """
 
+    child: str | None
+    parent: str | None
+    child2parent: np.ndarray
+    joint_name: str | None
+    joint_axis: np.ndarray | None
+    joint_type: str
+    limits: tuple[float, float]
+
     def __init__(self):
         self.child = None
         self.parent = None
@@ -843,23 +893,42 @@ class Joint:
 class Geometry:
     """Geometrical object."""
 
-    def __init__(self, frame, mesh_path, package_dir, color):
+    frame: str
+    mesh_path: str | None
+    package_dir: str | None
+    color: npt.ArrayLike
+
+    def __init__(
+        self,
+        frame: str,
+        mesh_path: str | None,
+        package_dir: str | None,
+        color: str,
+    ):
         self.frame = frame
         self.mesh_path = mesh_path
         self.package_dir = package_dir
         self.color = color
 
-    def parse(self, xml):
+    def parse(self, xml: Element):
         """Parse parameters of geometry."""
 
     def plot(
-        self, tm, frame, ax=None, alpha=0.3, wireframe=True, convex_hull=True
+        self,
+        tm: UrdfTransformManager,
+        frame: Hashable,
+        ax: Axes3D | None = None,
+        alpha: float = 0.3,
+        wireframe: bool = True,
+        convex_hull: bool = True,
     ):
         """Plot geometry."""
 
 
 class Box(Geometry):
     """Geometrical object: box."""
+
+    size: np.ndarray
 
     def __init__(self, frame, mesh_path, package_dir, color):
         super().__init__(frame, mesh_path, package_dir, color)
@@ -885,6 +954,8 @@ class Box(Geometry):
 
 class Sphere(Geometry):
     """Geometrical object: sphere."""
+
+    radius: float
 
     def __init__(self, frame, mesh_path, package_dir, color):
         super().__init__(frame, mesh_path, package_dir, color)
@@ -916,6 +987,9 @@ class Sphere(Geometry):
 
 class Cylinder(Geometry):
     """Geometrical object: cylinder."""
+
+    radius: float
+    length: float
 
     def __init__(self, frame, mesh_path, package_dir, color):
         super().__init__(frame, mesh_path, package_dir, color)
@@ -953,6 +1027,9 @@ class Cylinder(Geometry):
 
 class Mesh(Geometry):
     """Geometrical object: mesh."""
+
+    filename: str | None
+    scale: np.ndarray
 
     def __init__(self, frame, mesh_path, package_dir, color):
         super().__init__(frame, mesh_path, package_dir, color)

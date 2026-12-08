@@ -1,6 +1,9 @@
 """Inversion of uncertain transformations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..transformations import (
     adjoint_from_transform,
@@ -8,7 +11,9 @@ from ..transformations import (
 )
 
 
-def invert_uncertain_transform(mean, cov):
+def invert_uncertain_transform(
+    mean: npt.ArrayLike, cov: npt.ArrayLike
+) -> tuple[np.ndarray, np.ndarray]:
     r"""Invert uncertain transform.
 
     For the mean :math:`\boldsymbol{T}_{BA}`, the inverse is simply

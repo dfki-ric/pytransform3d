@@ -1,6 +1,9 @@
 """Representations related to screw theory."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..batch_rotations import (
     matrices_from_compact_axis_angles,
@@ -16,7 +19,7 @@ from ..transformations import (
 from ..transformations._screws import _NEAR_ZERO_TOL
 
 
-def mirror_screw_axis_direction(Sthetas):
+def mirror_screw_axis_direction(Sthetas: npt.ArrayLike) -> np.ndarray:
     """Switch to the other representation of the same transformation.
 
     We take the negative of the screw axis, invert the rotation angle
@@ -53,7 +56,9 @@ def mirror_screw_axis_direction(Sthetas):
     return Sthetas_new
 
 
-def transforms_from_exponential_coordinates(Sthetas):
+def transforms_from_exponential_coordinates(
+    Sthetas: npt.ArrayLike,
+) -> np.ndarray:
     """Compute transformations from exponential coordinates.
 
     Parameters
@@ -157,7 +162,12 @@ def transforms_from_exponential_coordinates(Sthetas):
     return A2Bs
 
 
-def dual_quaternions_from_screw_parameters(qs, s_axis, hs, thetas):
+def dual_quaternions_from_screw_parameters(
+    qs: npt.ArrayLike,
+    s_axis: npt.ArrayLike,
+    hs: npt.ArrayLike,
+    thetas: npt.ArrayLike,
+) -> np.ndarray:
     """Compute dual quaternions from arrays of screw parameters.
 
     Parameters

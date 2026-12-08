@@ -1,10 +1,17 @@
 """Matplotlib artists."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 from matplotlib import artist
 from matplotlib.patches import FancyArrowPatch
-from mpl_toolkits.mplot3d import proj3d
+from mpl_toolkits.mplot3d import Axes3D, proj3d
 from mpl_toolkits.mplot3d.art3d import Line3D, Text3D
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from matplotlib.backend_bases import RendererBase
 
 
 class Frame(artist.Artist):
@@ -28,7 +35,13 @@ class Frame(artist.Artist):
     Other arguments except 'c' and 'color' are passed on to Line3D.
     """
 
-    def __init__(self, A2B, label=None, s=1.0, **kwargs):
+    def __init__(
+        self,
+        A2B: npt.ArrayLike,
+        label: str | None = None,
+        s: float = 1.0,
+        **kwargs,
+    ):
         super().__init__()
 
         if "c" in kwargs:
@@ -54,7 +67,7 @@ class Frame(artist.Artist):
 
         self.set_data(A2B, label)
 
-    def set_data(self, A2B, label=None):
+    def set_data(self, A2B: npt.ArrayLike, label: str | None = None):
         """Set the transformation data.
 
         Parameters
@@ -94,7 +107,7 @@ class Frame(artist.Artist):
             self.label_text.set_3d_properties(label_pos[2], zdir="x")
 
     @artist.allow_rasterization
-    def draw(self, renderer, *args, **kwargs):
+    def draw(self, renderer: RendererBase, *args, **kwargs):
         """Draw the artist."""
         for b in [self.x_axis, self.y_axis, self.z_axis]:
             b.draw(renderer, *args, **kwargs)
@@ -104,7 +117,7 @@ class Frame(artist.Artist):
             self.label_text.draw(renderer, *args, **kwargs)
         super().draw(renderer, *args, **kwargs)
 
-    def add_frame(self, axis):
+    def add_frame(self, axis: Axes3D):
         """Add the frame to a 3D axis."""
         for b in [self.x_axis, self.y_axis, self.z_axis]:
             axis.add_line(b)
@@ -135,13 +148,19 @@ class LabeledFrame(Frame):
     Other arguments except 'c' and 'color' are passed on to Line3D.
     """
 
-    def __init__(self, A2B, label=None, s=1.0, **kwargs):
+    def __init__(
+        self,
+        A2B: npt.ArrayLike,
+        label: str | None = None,
+        s: float = 1.0,
+        **kwargs,
+    ):
         self.x_label = Text3D(0, 0, 0, text="", zdir="x")
         self.y_label = Text3D(0, 0, 0, text="", zdir="x")
         self.z_label = Text3D(0, 0, 0, text="", zdir="x")
         super().__init__(A2B, label=label, s=s, **kwargs)
 
-    def set_data(self, A2B, label=None):
+    def set_data(self, A2B: npt.ArrayLike, label=None):
         """Set the transformation data.
 
         Parameters
@@ -173,14 +192,14 @@ class LabeledFrame(Frame):
         self.z_label.set_3d_properties(z_label_location[2], zdir="x")
 
     @artist.allow_rasterization
-    def draw(self, renderer, *args, **kwargs):
+    def draw(self, renderer: RendererBase, *args, **kwargs):
         """Draw the artist."""
         self.x_label.draw(renderer, *args, **kwargs)
         self.y_label.draw(renderer, *args, **kwargs)
         self.z_label.draw(renderer, *args, **kwargs)
         super().draw(renderer, *args, **kwargs)
 
-    def add_frame(self, axis):
+    def add_frame(self, axis: Axes3D):
         """Add the frame to a 3D axis."""
         super().add_frame(axis)
         axis._add_text(self.x_label)
@@ -211,8 +230,16 @@ class Trajectory(artist.Artist):
     Other arguments are passed onto Line3D.
     """
 
+    trajectory: Line3D
+
     def __init__(
-        self, H, show_direction=True, n_frames=10, s=1.0, label=None, **kwargs
+        self,
+        H: npt.ArrayLike,
+        show_direction: bool = True,
+        n_frames: int = 10,
+        s: float = 1.0,
+        label: str | None = None,
+        **kwargs,
     ):
         super().__init__()
 
@@ -236,7 +263,7 @@ class Trajectory(artist.Artist):
 
         self.set_data(H)
 
-    def set_data(self, H):
+    def set_data(self, H: npt.ArrayLike):
         """Set the trajectory data.
 
         Parameters
@@ -262,7 +289,7 @@ class Trajectory(artist.Artist):
             )
 
     @artist.allow_rasterization
-    def draw(self, renderer, *args, **kwargs):
+    def draw(self, renderer: RendererBase, *args, **kwargs):
         """Draw the artist."""
         self.trajectory.draw(renderer, *args, **kwargs)
         for key_frame in self.key_frames:
@@ -271,7 +298,7 @@ class Trajectory(artist.Artist):
             self.direction_arrow.draw(renderer)
         super().draw(renderer, *args, **kwargs)
 
-    def add_trajectory(self, axis):
+    def add_trajectory(self, axis: Axes3D):
         """Add the trajectory to a 3D axis."""
         axis.add_line(self.trajectory)
         for key_frame in self.key_frames:
@@ -286,11 +313,18 @@ class Arrow3D(FancyArrowPatch):
     Source: http://stackoverflow.com/a/11156353/915743
     """
 
-    def __init__(self, xs, ys, zs, *args, **kwargs):
+    def __init__(
+        self,
+        xs: npt.ArrayLike,
+        ys: npt.ArrayLike,
+        zs: npt.ArrayLike,
+        *args,
+        **kwargs,
+    ):
         super().__init__((0, 0), (0, 0), *args, **kwargs)
         self._verts3d = xs, ys, zs
 
-    def set_data(self, xs, ys, zs):
+    def set_data(self, xs: npt.ArrayLike, ys: npt.ArrayLike, zs: npt.ArrayLike):
         """Set the arrow data.
 
         Parameters
@@ -306,7 +340,7 @@ class Arrow3D(FancyArrowPatch):
         """
         self._verts3d = xs, ys, zs
 
-    def draw(self, renderer):
+    def draw(self, renderer: RendererBase):
         """Draw the patch."""
         xs3d, ys3d, zs3d = self._verts3d
         try:
@@ -355,12 +389,17 @@ class Camera(artist.Artist):
         Additional arguments for the plotting functions, e.g. alpha.
     """
 
+    sensor_corners: np.ndarray
+    top_corners: np.ndarray
+    lines_sensor: list[Line3D]
+    line_top: Line3D
+
     def __init__(
         self,
-        M,
-        cam2world,
-        virtual_image_distance=1.0,
-        sensor_size=(1920, 1080),
+        M: npt.ArrayLike,
+        cam2world: npt.ArrayLike,
+        virtual_image_distance: float = 1.0,
+        sensor_size: npt.ArrayLike = (1920, 1080),
         **kwargs,
     ):
         super().__init__()
@@ -384,7 +423,7 @@ class Camera(artist.Artist):
 
         self.set_data(cam2world)
 
-    def set_data(self, cam2world):
+    def set_data(self, cam2world: npt.ArrayLike):
         """Set the transformation data.
 
         Parameters
@@ -418,21 +457,23 @@ class Camera(artist.Artist):
         self.line_top.set_data_3d(xs, ys, zs)
 
     @artist.allow_rasterization
-    def draw(self, renderer, *args, **kwargs):
+    def draw(self, renderer: RendererBase, *args, **kwargs):
         """Draw the artist."""
         for b in self.lines_sensor:
             b.draw(renderer, *args, **kwargs)
         self.line_top.draw(renderer, *args, **kwargs)
         super().draw(renderer, *args, **kwargs)
 
-    def add_camera(self, axis):
+    def add_camera(self, axis: Axes3D):
         """Add the camera to a 3D axis."""
         for b in self.lines_sensor:
             axis.add_line(b)
         axis.add_line(self.line_top)
 
 
-def _calculate_sensor_corners_in_camera(M, virtual_image_distance, sensor_size):
+def _calculate_sensor_corners_in_camera(
+    M: npt.ArrayLike, virtual_image_distance: float, sensor_size: npt.ArrayLike
+) -> npt.ArrayLike:
     """Calculate the corners of the sensor frame in camera coordinates."""
     focal_length = np.mean((M[0, 0], M[1, 1]))
     sensor_corners = np.array(
@@ -448,7 +489,9 @@ def _calculate_sensor_corners_in_camera(M, virtual_image_distance, sensor_size):
     return virtual_image_distance / focal_length * sensor_corners
 
 
-def _calculate_top_corners_in_camera(sensor_corners):
+def _calculate_top_corners_in_camera(
+    sensor_corners: npt.ArrayLike,
+) -> npt.ArrayLike:
     """Calculate the corners of the top triangle in camera coordinates."""
     up = sensor_corners[0] - sensor_corners[1]
     return np.array(

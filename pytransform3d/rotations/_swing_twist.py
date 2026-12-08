@@ -1,12 +1,17 @@
 """Swing-twist decomposition of a rotation."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._quaternion import check_quaternion, concatenate_quaternions, q_conj
 from ._utils import norm_vector
 
 
-def swing_twist_decomposition(q, axis, eps=np.finfo(float).eps):
+def swing_twist_decomposition(
+    q: npt.ArrayLike, axis: npt.ArrayLike, eps: float = np.finfo(float).eps
+) -> tuple[np.ndarray, np.ndarray]:
     r"""Decompose quaternion into swing and twist about an axis.
 
     Any rotation :math:`\boldsymbol{q}` can be split into a *twist* about a
@@ -130,7 +135,9 @@ def swing_twist_decomposition(q, axis, eps=np.finfo(float).eps):
     return swing, twist
 
 
-def swing_twist_composition(swing, twist):
+def swing_twist_composition(
+    swing: npt.ArrayLike, twist: npt.ArrayLike
+) -> np.ndarray:
     r"""Recompose a rotation from its swing and twist components.
 
     This is the inverse of :func:`swing_twist_decomposition`. Given a swing

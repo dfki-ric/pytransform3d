@@ -1,8 +1,11 @@
 """Conversions between transform representations."""
 
+from __future__ import annotations
+
 import warnings
 
 import numpy as np
+import numpy.typing as npt
 from numpy.testing import assert_array_almost_equal
 
 from ._transform import translate_transform
@@ -42,7 +45,9 @@ def _check_translation_direction(v_norm, tolerance):
         )
 
 
-def check_screw_parameters(q, s_axis, h):
+def check_screw_parameters(
+    q: npt.ArrayLike, s_axis: npt.ArrayLike, h: float
+) -> tuple[np.ndarray, np.ndarray, float]:
     r"""Input validation of screw parameters.
 
     The parameters :math:`(\boldsymbol{q}, \hat{\boldsymbol{s}}, h)`
@@ -99,7 +104,9 @@ def check_screw_parameters(q, s_axis, h):
     return q, norm_vector(s_axis), h
 
 
-def check_screw_axis(screw_axis, tolerance=2e-6):
+def check_screw_axis(
+    screw_axis: npt.ArrayLike, tolerance: float = 2e-6
+) -> np.ndarray:
     r"""Input validation of screw axis.
 
     A screw axis
@@ -163,7 +170,7 @@ def check_screw_axis(screw_axis, tolerance=2e-6):
     return screw_axis
 
 
-def check_exponential_coordinates(Stheta):
+def check_exponential_coordinates(Stheta: npt.ArrayLike) -> np.ndarray:
     """Input validation for exponential coordinates of transformation.
 
     Exponential coordinates of a transformation :math:`\\mathcal{S}\\theta
@@ -206,7 +213,11 @@ def check_exponential_coordinates(Stheta):
     return Stheta
 
 
-def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
+def check_screw_matrix(
+    screw_matrix: npt.ArrayLike,
+    tolerance: float = 2e-6,
+    strict_check: bool = True,
+) -> np.ndarray:
     """Input validation for screw matrix.
 
     A screw matrix consists of the cross-product matrix of a rotation
@@ -293,7 +304,11 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
     return screw_matrix
 
 
-def check_transform_log(transform_log, tolerance=2e-6, strict_check=True):
+def check_transform_log(
+    transform_log: npt.ArrayLike,
+    tolerance: float = 2e-6,
+    strict_check: bool = True,
+) -> np.ndarray:
     """Input validation for logarithm of transformation.
 
     The logarithm of a transformation :math:`\\left[\\mathcal{S}\\right]\\theta
@@ -343,7 +358,7 @@ def check_transform_log(transform_log, tolerance=2e-6, strict_check=True):
     return transform_log
 
 
-def norm_exponential_coordinates(Stheta):
+def norm_exponential_coordinates(Stheta: npt.ArrayLike) -> np.ndarray:
     """Normalize exponential coordinates of transformation.
 
     Parameters
@@ -388,7 +403,9 @@ def norm_exponential_coordinates(Stheta):
     )
 
 
-def assert_exponential_coordinates_equal(Stheta1, Stheta2, *args, **kwargs):
+def assert_exponential_coordinates_equal(
+    Stheta1: npt.ArrayLike, Stheta2: npt.ArrayLike, *args, **kwargs
+):
     """Raise an assertion if exp. coordinates are not approximately equal.
 
     Parameters
@@ -419,7 +436,16 @@ def assert_exponential_coordinates_equal(Stheta1, Stheta2, *args, **kwargs):
 
 
 def assert_screw_parameters_equal(
-    q1, s_axis1, h1, theta1, q2, s_axis2, h2, theta2, *args, **kwargs
+    q1: npt.ArrayLike,
+    s_axis1: npt.ArrayLike,
+    h1: float,
+    theta1: float,
+    q2: npt.ArrayLike,
+    s_axis2: npt.ArrayLike,
+    h2: float,
+    theta2: float,
+    *args,
+    **kwargs,
 ):
     """Raise an assertion if two sets of screw parameters are not similar.
 
@@ -502,7 +528,9 @@ def assert_screw_parameters_equal(
         assert abs(theta1 - theta2) < numerical_tolerance
 
 
-def screw_parameters_from_screw_axis(screw_axis):
+def screw_parameters_from_screw_axis(
+    screw_axis: npt.ArrayLike,
+) -> tuple[np.ndarray, np.ndarray, float]:
     """Compute screw parameters from screw axis.
 
     Note that there is not just one solution since q can be any point on the
@@ -546,7 +574,9 @@ def screw_parameters_from_screw_axis(screw_axis):
     return q, s_axis, h
 
 
-def screw_axis_from_screw_parameters(q, s_axis, h):
+def screw_axis_from_screw_parameters(
+    q: npt.ArrayLike, s_axis: npt.ArrayLike, h: float
+) -> np.ndarray:
     """Compute screw axis representation from screw parameters.
 
     Parameters
@@ -576,7 +606,9 @@ def screw_axis_from_screw_parameters(q, s_axis, h):
     return np.concatenate((s_axis, np.cross(q, s_axis) + h * s_axis))
 
 
-def screw_axis_from_exponential_coordinates(Stheta):
+def screw_axis_from_exponential_coordinates(
+    Stheta: npt.ArrayLike,
+) -> tuple[np.ndarray, float]:
     """Compute screw axis and theta from exponential coordinates.
 
     Parameters
@@ -622,7 +654,7 @@ def screw_axis_from_exponential_coordinates(Stheta):
     return Stheta / theta, theta
 
 
-def screw_axis_from_screw_matrix(screw_matrix):
+def screw_axis_from_screw_matrix(screw_matrix: npt.ArrayLike) -> np.ndarray:
     """Compute screw axis from screw matrix.
 
     Parameters
@@ -649,7 +681,9 @@ def screw_axis_from_screw_matrix(screw_matrix):
     return screw_axis
 
 
-def exponential_coordinates_from_screw_axis(screw_axis, theta):
+def exponential_coordinates_from_screw_axis(
+    screw_axis: npt.ArrayLike, theta: float
+) -> np.ndarray:
     """Compute exponential coordinates from screw axis and theta.
 
     Parameters
@@ -679,7 +713,9 @@ def exponential_coordinates_from_screw_axis(screw_axis, theta):
     return screw_axis * theta
 
 
-def exponential_coordinates_from_transform_log(transform_log, check=True):
+def exponential_coordinates_from_transform_log(
+    transform_log: npt.ArrayLike, check: bool = True
+) -> np.ndarray:
     r"""Compute exponential coordinates from logarithm of transformation.
 
     Extracts the vector :math:`\mathcal{S} \theta =
@@ -726,7 +762,7 @@ def exponential_coordinates_from_transform_log(transform_log, check=True):
     return Stheta
 
 
-def screw_matrix_from_screw_axis(screw_axis):
+def screw_matrix_from_screw_axis(screw_axis: npt.ArrayLike) -> np.ndarray:
     """Compute screw matrix from screw axis.
 
     Parameters
@@ -753,7 +789,9 @@ def screw_matrix_from_screw_axis(screw_axis):
     return screw_matrix
 
 
-def screw_matrix_from_transform_log(transform_log):
+def screw_matrix_from_transform_log(
+    transform_log: npt.ArrayLike,
+) -> tuple[np.ndarray, float]:
     """Compute screw matrix from logarithm of transformation.
 
     Parameters
@@ -795,7 +833,9 @@ def screw_matrix_from_transform_log(transform_log):
     return transform_log / theta, theta
 
 
-def transform_log_from_exponential_coordinates(Stheta):
+def transform_log_from_exponential_coordinates(
+    Stheta: npt.ArrayLike,
+) -> np.ndarray:
     r"""Compute matrix logarithm of transformation from exponential coordinates.
 
     Builds the matrix
@@ -839,7 +879,9 @@ def transform_log_from_exponential_coordinates(Stheta):
     return transform_log
 
 
-def transform_log_from_screw_matrix(screw_matrix, theta):
+def transform_log_from_screw_matrix(
+    screw_matrix: npt.ArrayLike, theta: float
+) -> np.ndarray:
     """Compute matrix logarithm of transformation from screw matrix and theta.
 
     Parameters
@@ -861,7 +903,9 @@ def transform_log_from_screw_matrix(screw_matrix, theta):
     return screw_matrix * theta
 
 
-def transform_from_exponential_coordinates(Stheta, check=True):
+def transform_from_exponential_coordinates(
+    Stheta: npt.ArrayLike, check: bool = True
+) -> np.ndarray:
     r"""Compute transformation matrix from exponential coordinates.
 
     Exponential map.
@@ -926,7 +970,7 @@ def transform_from_exponential_coordinates(Stheta, check=True):
     return A2B
 
 
-def transform_from_transform_log(transform_log):
+def transform_from_transform_log(transform_log: npt.ArrayLike) -> np.ndarray:
     r"""Compute transformation from matrix logarithm of transformation.
 
     Exponential map.
@@ -980,7 +1024,9 @@ def transform_from_transform_log(transform_log):
     return A2B
 
 
-def dual_quaternion_from_screw_parameters(q, s_axis, h, theta):
+def dual_quaternion_from_screw_parameters(
+    q: npt.ArrayLike, s_axis: npt.ArrayLike, h: float, theta: float
+) -> np.ndarray:
     """Compute dual quaternion from screw parameters.
 
     Parameters

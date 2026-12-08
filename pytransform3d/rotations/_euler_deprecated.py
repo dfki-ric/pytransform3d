@@ -1,6 +1,9 @@
 """Deprecated Euler angle functions."""
 
+from __future__ import annotations
+
 import warnings
+from typing import TYPE_CHECKING
 
 from ._angle import active_matrix_from_angle
 from ._constants import unitx, unity, unitz
@@ -8,7 +11,12 @@ from ._euler import general_intrinsic_euler_from_active_matrix
 from ._matrix import quaternion_from_matrix
 
 
-def active_matrix_from_intrinsic_euler_xzx(e):
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+
+
+def active_matrix_from_intrinsic_euler_xzx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic xzx Euler angles.
 
     Parameters
@@ -35,7 +43,7 @@ def active_matrix_from_intrinsic_euler_xzx(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_xzx(e):
+def active_matrix_from_extrinsic_euler_xzx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic xzx Euler angles.
 
     Parameters
@@ -62,7 +70,7 @@ def active_matrix_from_extrinsic_euler_xzx(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_xyx(e):
+def active_matrix_from_intrinsic_euler_xyx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic xyx Euler angles.
 
     Parameters
@@ -89,7 +97,7 @@ def active_matrix_from_intrinsic_euler_xyx(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_xyx(e):
+def active_matrix_from_extrinsic_euler_xyx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic xyx Euler angles.
 
     Parameters
@@ -116,7 +124,7 @@ def active_matrix_from_extrinsic_euler_xyx(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_yxy(e):
+def active_matrix_from_intrinsic_euler_yxy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic yxy Euler angles.
 
     Parameters
@@ -143,7 +151,7 @@ def active_matrix_from_intrinsic_euler_yxy(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_yxy(e):
+def active_matrix_from_extrinsic_euler_yxy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic yxy Euler angles.
 
     Parameters
@@ -170,7 +178,7 @@ def active_matrix_from_extrinsic_euler_yxy(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_yzy(e):
+def active_matrix_from_intrinsic_euler_yzy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic yzy Euler angles.
 
     Parameters
@@ -197,7 +205,7 @@ def active_matrix_from_intrinsic_euler_yzy(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_yzy(e):
+def active_matrix_from_extrinsic_euler_yzy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic yzy Euler angles.
 
     Parameters
@@ -224,7 +232,7 @@ def active_matrix_from_extrinsic_euler_yzy(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_zyz(e):
+def active_matrix_from_intrinsic_euler_zyz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic zyz Euler angles.
 
     Parameters
@@ -251,7 +259,7 @@ def active_matrix_from_intrinsic_euler_zyz(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_zyz(e):
+def active_matrix_from_extrinsic_euler_zyz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic zyz Euler angles.
 
     .. warning::
@@ -284,7 +292,7 @@ def active_matrix_from_extrinsic_euler_zyz(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_zxz(e):
+def active_matrix_from_intrinsic_euler_zxz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic zxz Euler angles.
 
     Parameters
@@ -311,7 +319,7 @@ def active_matrix_from_intrinsic_euler_zxz(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_zxz(e):
+def active_matrix_from_extrinsic_euler_zxz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic zxz Euler angles.
 
     .. warning::
@@ -344,7 +352,7 @@ def active_matrix_from_extrinsic_euler_zxz(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_xzy(e):
+def active_matrix_from_intrinsic_euler_xzy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic xzy Cardan angles.
 
     Parameters
@@ -371,7 +379,7 @@ def active_matrix_from_intrinsic_euler_xzy(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_xzy(e):
+def active_matrix_from_extrinsic_euler_xzy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic xzy Cardan angles.
 
     Parameters
@@ -398,7 +406,7 @@ def active_matrix_from_extrinsic_euler_xzy(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_xyz(e):
+def active_matrix_from_intrinsic_euler_xyz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic xyz Cardan angles.
 
     Parameters
@@ -425,7 +433,7 @@ def active_matrix_from_intrinsic_euler_xyz(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_xyz(e):
+def active_matrix_from_extrinsic_euler_xyz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic xyz Cardan angles.
 
     Parameters
@@ -452,7 +460,7 @@ def active_matrix_from_extrinsic_euler_xyz(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_yxz(e):
+def active_matrix_from_intrinsic_euler_yxz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic yxz Cardan angles.
 
     Parameters
@@ -479,7 +487,7 @@ def active_matrix_from_intrinsic_euler_yxz(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_yxz(e):
+def active_matrix_from_extrinsic_euler_yxz(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic yxz Cardan angles.
 
     Parameters
@@ -506,7 +514,7 @@ def active_matrix_from_extrinsic_euler_yxz(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_yzx(e):
+def active_matrix_from_intrinsic_euler_yzx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic yzx Cardan angles.
 
     Parameters
@@ -533,7 +541,7 @@ def active_matrix_from_intrinsic_euler_yzx(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_yzx(e):
+def active_matrix_from_extrinsic_euler_yzx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic yzx Cardan angles.
 
     Parameters
@@ -560,7 +568,7 @@ def active_matrix_from_extrinsic_euler_yzx(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_zyx(e):
+def active_matrix_from_intrinsic_euler_zyx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic zyx Cardan angles.
 
     Parameters
@@ -587,7 +595,7 @@ def active_matrix_from_intrinsic_euler_zyx(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_zyx(e):
+def active_matrix_from_extrinsic_euler_zyx(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic zyx Cardan angles.
 
     Parameters
@@ -614,7 +622,7 @@ def active_matrix_from_extrinsic_euler_zyx(e):
     return R
 
 
-def active_matrix_from_intrinsic_euler_zxy(e):
+def active_matrix_from_intrinsic_euler_zxy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from intrinsic zxy Cardan angles.
 
     Parameters
@@ -641,7 +649,7 @@ def active_matrix_from_intrinsic_euler_zxy(e):
     return R
 
 
-def active_matrix_from_extrinsic_euler_zxy(e):
+def active_matrix_from_extrinsic_euler_zxy(e: npt.ArrayLike) -> np.ndarray:
     """Compute active rotation matrix from extrinsic zxy Cardan angles.
 
     Parameters
@@ -668,7 +676,9 @@ def active_matrix_from_extrinsic_euler_zxy(e):
     return R
 
 
-def active_matrix_from_extrinsic_roll_pitch_yaw(rpy):
+def active_matrix_from_extrinsic_roll_pitch_yaw(
+    rpy: npt.ArrayLike,
+) -> np.ndarray:
     """Compute active rotation matrix from extrinsic roll, pitch, and yaw.
 
     Parameters
@@ -690,7 +700,9 @@ def active_matrix_from_extrinsic_roll_pitch_yaw(rpy):
     return active_matrix_from_extrinsic_euler_xyz(rpy)
 
 
-def intrinsic_euler_xzx_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_xzx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic xzx Euler angles from active rotation matrix.
 
     Parameters
@@ -717,7 +729,9 @@ def intrinsic_euler_xzx_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_xzx_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_xzx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic xzx Euler angles from active rotation matrix.
 
     Parameters
@@ -744,7 +758,9 @@ def extrinsic_euler_xzx_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_xyx_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_xyx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic xyx Euler angles from active rotation matrix.
 
     Parameters
@@ -771,7 +787,9 @@ def intrinsic_euler_xyx_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_xyx_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_xyx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic xyx Euler angles from active rotation matrix.
 
     Parameters
@@ -798,7 +816,9 @@ def extrinsic_euler_xyx_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_yxy_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_yxy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic yxy Euler angles from active rotation matrix.
 
     Parameters
@@ -825,7 +845,9 @@ def intrinsic_euler_yxy_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_yxy_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_yxy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic yxy Euler angles from active rotation matrix.
 
     Parameters
@@ -852,7 +874,9 @@ def extrinsic_euler_yxy_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_yzy_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_yzy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic yzy Euler angles from active rotation matrix.
 
     Parameters
@@ -879,7 +903,9 @@ def intrinsic_euler_yzy_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_yzy_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_yzy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic yzy Euler angles from active rotation matrix.
 
     Parameters
@@ -906,7 +932,9 @@ def extrinsic_euler_yzy_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_zyz_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_zyz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic zyz Euler angles from active rotation matrix.
 
     Parameters
@@ -933,7 +961,9 @@ def intrinsic_euler_zyz_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_zyz_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_zyz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic zyz Euler angles from active rotation matrix.
 
     Parameters
@@ -960,7 +990,9 @@ def extrinsic_euler_zyz_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_zxz_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_zxz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic zxz Euler angles from active rotation matrix.
 
     Parameters
@@ -987,7 +1019,9 @@ def intrinsic_euler_zxz_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_zxz_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_zxz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic zxz Euler angles from active rotation matrix.
 
     Parameters
@@ -1014,7 +1048,9 @@ def extrinsic_euler_zxz_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_xzy_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_xzy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic xzy Cardan angles from active rotation matrix.
 
     Parameters
@@ -1041,7 +1077,9 @@ def intrinsic_euler_xzy_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_xzy_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_xzy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic xzy Cardan angles from active rotation matrix.
 
     Parameters
@@ -1068,7 +1106,9 @@ def extrinsic_euler_xzy_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_xyz_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_xyz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic xyz Cardan angles from active rotation matrix.
 
     Parameters
@@ -1095,7 +1135,9 @@ def intrinsic_euler_xyz_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_xyz_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_xyz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic xyz Cardan angles from active rotation matrix.
 
     Parameters
@@ -1122,7 +1164,9 @@ def extrinsic_euler_xyz_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_yxz_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_yxz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic yxz Cardan angles from active rotation matrix.
 
     Parameters
@@ -1149,7 +1193,9 @@ def intrinsic_euler_yxz_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_yxz_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_yxz_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic yxz Cardan angles from active rotation matrix.
 
     Parameters
@@ -1176,7 +1222,9 @@ def extrinsic_euler_yxz_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_yzx_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_yzx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic yzx Cardan angles from active rotation matrix.
 
     Parameters
@@ -1203,7 +1251,9 @@ def intrinsic_euler_yzx_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_yzx_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_yzx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic yzx Cardan angles from active rotation matrix.
 
     Parameters
@@ -1230,7 +1280,9 @@ def extrinsic_euler_yzx_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_zyx_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_zyx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic zyx Cardan angles from active rotation matrix.
 
     Parameters
@@ -1257,7 +1309,9 @@ def intrinsic_euler_zyx_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_zyx_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_zyx_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic zyx Cardan angles from active rotation matrix.
 
     Parameters
@@ -1284,7 +1338,9 @@ def extrinsic_euler_zyx_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def intrinsic_euler_zxy_from_active_matrix(R, strict_check=True):
+def intrinsic_euler_zxy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute intrinsic zxy Cardan angles from active rotation matrix.
 
     Parameters
@@ -1311,7 +1367,9 @@ def intrinsic_euler_zxy_from_active_matrix(R, strict_check=True):
     )
 
 
-def extrinsic_euler_zxy_from_active_matrix(R, strict_check=True):
+def extrinsic_euler_zxy_from_active_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute extrinsic zxy Cardan angles from active rotation matrix.
 
     Parameters
@@ -1338,7 +1396,7 @@ def extrinsic_euler_zxy_from_active_matrix(R, strict_check=True):
     )[::-1]
 
 
-def quaternion_from_extrinsic_euler_xyz(e):
+def quaternion_from_extrinsic_euler_xyz(e: npt.ArrayLike) -> np.ndarray:
     """Compute quaternion from extrinsic xyz Euler angles.
 
     Parameters

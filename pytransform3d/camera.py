@@ -3,14 +3,26 @@
 See :doc:`user_guide/camera` for more information.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
+import numpy.typing as npt
 
 from .transformations import invert_transform, transform, check_transform
 
 
+if TYPE_CHECKING:
+    from mpl_toolkits.mplot3d import Axes3D
+
+
 def make_world_grid(
-    n_lines=11, n_points_per_line=51, xlim=(-0.5, 0.5), ylim=(-0.5, 0.5)
-):
+    n_lines: int = 11,
+    n_points_per_line: int = 51,
+    xlim: npt.ArrayLike = (-0.5, 0.5),
+    ylim: npt.ArrayLike = (-0.5, 0.5),
+) -> np.ndarray:
     """Generate grid in world coordinate frame.
 
     The grid will have the form
@@ -65,7 +77,9 @@ def make_world_grid(
     return np.vstack((world_grid_x, world_grid_y))
 
 
-def make_world_line(p1, p2, n_points):
+def make_world_line(
+    p1: npt.ArrayLike, p2: npt.ArrayLike, n_points: int
+) -> np.ndarray:
     """Generate line in world coordinate frame.
 
     Parameters
@@ -98,7 +112,9 @@ def make_world_line(p1, p2, n_points):
     ).T
 
 
-def cam2sensor(P_cam, focal_length, kappa=0.0):
+def cam2sensor(
+    P_cam: npt.ArrayLike, focal_length: float, kappa: float = 0.0
+) -> np.ndarray:
     """Project points from 3D camera coordinate system to sensor plane.
 
     Parameters
@@ -143,7 +159,12 @@ def cam2sensor(P_cam, focal_length, kappa=0.0):
     return P_sensor
 
 
-def sensor2img(P_sensor, sensor_size, image_size, image_center=None):
+def sensor2img(
+    P_sensor: npt.ArrayLike,
+    sensor_size: npt.ArrayLike,
+    image_size: npt.ArrayLike,
+    image_center: npt.ArrayLike | None = None,
+) -> np.ndarray:
     """Project points from 2D sensor plane to image coordinate system.
 
     Parameters
@@ -173,14 +194,14 @@ def sensor2img(P_sensor, sensor_size, image_size, image_center=None):
 
 
 def world2image(
-    P_world,
-    cam2world,
-    sensor_size,
-    image_size,
-    focal_length,
-    image_center=None,
-    kappa=0.0,
-):
+    P_world: npt.ArrayLike,
+    cam2world: npt.ArrayLike,
+    sensor_size: npt.ArrayLike,
+    image_size: npt.ArrayLike,
+    focal_length: float,
+    image_center: npt.ArrayLike | None = None,
+    kappa: float = 0.0,
+) -> np.ndarray:
     """Project points from 3D world coordinate system to 2D image.
 
     Parameters
@@ -219,15 +240,15 @@ def world2image(
 
 
 def plot_camera(
-    ax=None,
-    M=None,
-    cam2world=None,
-    virtual_image_distance=1.0,
-    sensor_size=(1920, 1080),
-    ax_s=1,
-    strict_check=True,
+    ax: Axes3D | None = None,
+    M: npt.ArrayLike | None = None,
+    cam2world: npt.ArrayLike | None = None,
+    virtual_image_distance: float = 1.0,
+    sensor_size: npt.ArrayLike = (1920, 1080),
+    ax_s: float = 1,
+    strict_check: bool = True,
     **kwargs,
-):  # pragma: no cover
+) -> Axes3D:  # pragma: no cover
     """Plot camera in world coordinates.
 
     This function is inspired by Blender's camera visualization. It will

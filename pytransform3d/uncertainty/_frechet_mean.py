@@ -1,6 +1,11 @@
 """Frechet mean and related functions."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
+import numpy.typing as npt
 
 from ..batch_rotations import (
     axis_angles_from_matrices,
@@ -17,16 +22,20 @@ from ..transformations import (
 )
 
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+
 def frechet_mean(
-    samples,
-    mean0,
-    exp,
-    log,
-    inv,
-    concat_one_to_one,
-    concat_one_to_many,
-    n_iter=20,
-):
+    samples: npt.ArrayLike,
+    mean0: npt.ArrayLike,
+    exp: Callable,
+    log: Callable,
+    inv: Callable,
+    concat_one_to_one: Callable,
+    concat_one_to_many: Callable,
+    n_iter: int = 20,
+) -> tuple[np.ndarray, np.ndarray]:
     r"""Compute the Fréchet mean of samples on a smooth Riemannian manifold.
 
     The mean is computed with an iterative optimization algorithm [1]_ [2]_
@@ -126,7 +135,9 @@ def frechet_mean(
     return mean, mean_diffs
 
 
-def estimate_gaussian_rotation_matrix_from_samples(samples):
+def estimate_gaussian_rotation_matrix_from_samples(
+    samples: npt.ArrayLike,
+) -> tuple[np.ndarray, np.ndarray]:
     r"""Estimate Gaussian distribution over rotations from samples.
 
     Computes the Fréchet mean of the samples and the covariance in tangent
@@ -182,7 +193,9 @@ def estimate_gaussian_rotation_matrix_from_samples(samples):
     return mean, cov
 
 
-def estimate_gaussian_transform_from_samples(samples):
+def estimate_gaussian_transform_from_samples(
+    samples: npt.ArrayLike,
+) -> tuple[np.ndarray, np.ndarray]:
     r"""Estimate Gaussian distribution over transformations from samples.
 
     Computes the Fréchet mean of the samples and the covariance in tangent

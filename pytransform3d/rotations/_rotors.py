@@ -1,13 +1,16 @@
 """Rotor operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._constants import unitx, unity, unitz, numerical_tolerance
 from ._quaternion import concatenate_quaternions, q_prod_vector
 from ._utils import norm_vector, perpendicular_to_vector
 
 
-def check_rotor(rotor):
+def check_rotor(rotor: npt.ArrayLike) -> np.ndarray:
     """Input validation of rotor.
 
     Parameters
@@ -34,7 +37,7 @@ def check_rotor(rotor):
     return norm_vector(rotor)
 
 
-def wedge(a, b):
+def wedge(a: npt.ArrayLike, b: npt.ArrayLike) -> np.ndarray:
     r"""Outer product of two vectors (also exterior or wedge product).
 
     .. math::
@@ -58,7 +61,7 @@ def wedge(a, b):
     return np.cross(a, b)
 
 
-def plane_normal_from_bivector(B):
+def plane_normal_from_bivector(B: npt.ArrayLike) -> np.ndarray:
     """Convert bivector to normal vector of a plane.
 
     Parameters
@@ -74,7 +77,7 @@ def plane_normal_from_bivector(B):
     return norm_vector(B)
 
 
-def geometric_product(a, b):
+def geometric_product(a: npt.ArrayLike, b: npt.ArrayLike) -> np.ndarray:
     r"""Geometric product of two vectors.
 
     The geometric product consists of the symmetric inner / dot product and the
@@ -105,7 +108,7 @@ def geometric_product(a, b):
     return np.hstack(((np.dot(a, b),), wedge(a, b)))
 
 
-def rotor_reverse(rotor):
+def rotor_reverse(rotor: npt.ArrayLike) -> np.ndarray:
     """Invert rotor.
 
     Parameters
@@ -126,7 +129,9 @@ def rotor_reverse(rotor):
     return np.hstack(((rotor[0],), -rotor[1:]))
 
 
-def concatenate_rotors(rotor1, rotor2):
+def concatenate_rotors(
+    rotor1: npt.ArrayLike, rotor2: npt.ArrayLike
+) -> np.ndarray:
     """Concatenate rotors.
 
     Suppose we want to apply two extrinsic rotations given by rotors
@@ -156,7 +161,7 @@ def concatenate_rotors(rotor1, rotor2):
     return concatenate_quaternions(rotor1, rotor2)
 
 
-def rotor_apply(rotor, v):
+def rotor_apply(rotor: npt.ArrayLike, v: npt.ArrayLike) -> np.ndarray:
     r"""Apply rotor to vector.
 
     .. math::
@@ -184,7 +189,7 @@ def rotor_apply(rotor, v):
     return q_prod_vector(rotor, v)
 
 
-def matrix_from_rotor(rotor):
+def matrix_from_rotor(rotor: npt.ArrayLike) -> np.ndarray:
     """Compute rotation matrix from rotor.
 
     Parameters
@@ -207,7 +212,9 @@ def matrix_from_rotor(rotor):
     )
 
 
-def rotor_from_two_directions(v_from, v_to):
+def rotor_from_two_directions(
+    v_from: npt.ArrayLike, v_to: npt.ArrayLike
+) -> np.ndarray:
     """Construct the rotor that rotates one vector to another.
 
     Parameters
@@ -237,7 +244,7 @@ def rotor_from_two_directions(v_from, v_to):
     return norm_vector(multivector)
 
 
-def rotor_from_plane_angle(B, angle):
+def rotor_from_plane_angle(B: npt.ArrayLike, angle: float) -> np.ndarray:
     r"""Compute rotor from plane bivector and angle.
 
     Parameters

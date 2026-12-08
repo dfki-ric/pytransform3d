@@ -1,6 +1,9 @@
 """Transformation matrices."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from pytransform3d.batch_rotations import (
     quaternions_from_matrices,
@@ -9,7 +12,7 @@ from pytransform3d.batch_rotations import (
 )
 
 
-def invert_transforms(A2Bs):
+def invert_transforms(A2Bs: npt.ArrayLike) -> np.ndarray:
     """Invert transforms.
 
     Parameters
@@ -45,7 +48,7 @@ def invert_transforms(A2Bs):
     return B2As
 
 
-def concat_one_to_many(A2B, B2Cs):
+def concat_one_to_many(A2B: npt.ArrayLike, B2Cs: npt.ArrayLike) -> np.ndarray:
     """Concatenate transformation A2B with multiple transformations B2C.
 
     We use the extrinsic convention, which means that B2Cs are left-multiplied
@@ -75,7 +78,7 @@ def concat_one_to_many(A2B, B2Cs):
     return np.einsum("nij,jk->nik", B2Cs, A2B)
 
 
-def concat_many_to_one(A2Bs, B2C):
+def concat_many_to_one(A2Bs: npt.ArrayLike, B2C: npt.ArrayLike) -> np.ndarray:
     """Concatenate multiple transformations A2B with transformation B2C.
 
     We use the extrinsic convention, which means that B2C is left-multiplied
@@ -105,7 +108,7 @@ def concat_many_to_one(A2Bs, B2C):
     return np.einsum("ij,njk->nik", B2C, A2Bs)
 
 
-def concat_many_to_many(A2B, B2C):
+def concat_many_to_many(A2B: npt.ArrayLike, B2C: npt.ArrayLike) -> np.ndarray:
     """Concatenate multiple transformations A2B with transformation B2C.
 
     We use the extrinsic convention, which means that B2C is left-multiplied
@@ -135,7 +138,7 @@ def concat_many_to_many(A2B, B2C):
     return np.einsum("ijk,ikl->ijl", B2C, A2B)
 
 
-def concat_dynamic(A2B, B2C):
+def concat_dynamic(A2B: npt.ArrayLike, B2C: npt.ArrayLike) -> np.ndarray:
     """Concatenate multiple transformations A2B,B2C with different shapes.
 
     We use the extrinsic convention, which means that B2C is left-multiplied
@@ -185,7 +188,7 @@ def concat_dynamic(A2B, B2C):
         )
 
 
-def pqs_from_transforms(A2Bs):
+def pqs_from_transforms(A2Bs: npt.ArrayLike) -> np.ndarray:
     """Get sequence of positions and quaternions from homogeneous matrices.
 
     Parameters
@@ -207,7 +210,7 @@ def pqs_from_transforms(A2Bs):
     return P
 
 
-def exponential_coordinates_from_transforms(A2Bs):
+def exponential_coordinates_from_transforms(A2Bs: npt.ArrayLike) -> np.ndarray:
     """Compute exponential coordinates from transformations.
 
     Parameters
@@ -300,7 +303,7 @@ def exponential_coordinates_from_transforms(A2Bs):
     return Sthetas
 
 
-def dual_quaternions_from_transforms(A2Bs):
+def dual_quaternions_from_transforms(A2Bs: npt.ArrayLike) -> np.ndarray:
     """Get dual quaternions from transformations.
 
     Parameters

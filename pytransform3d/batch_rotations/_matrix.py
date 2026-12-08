@@ -1,9 +1,16 @@
 """Batch operations for rotation matrices."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 
-def axis_angles_from_matrices(Rs, traces=None, out=None):
+def axis_angles_from_matrices(
+    Rs: npt.ArrayLike,
+    traces: np.ndarray | None = None,
+    out: np.ndarray | None = None,
+) -> np.ndarray:
     """Compute compact axis-angle representations from rotation matrices.
 
     This is called logarithmic map.
@@ -98,7 +105,9 @@ def axis_angles_from_matrices(Rs, traces=None, out=None):
     return out
 
 
-def quaternions_from_matrices(Rs, out=None):
+def quaternions_from_matrices(
+    Rs: npt.ArrayLike, out: np.ndarray | None = None
+) -> np.ndarray:
     """Compute quaternions from rotation matrices.
 
     Parameters

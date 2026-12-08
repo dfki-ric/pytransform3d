@@ -1,6 +1,9 @@
 """Quaternion operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 from numpy.testing import assert_array_almost_equal
 
 from ._angle import quaternion_from_angle
@@ -12,7 +15,7 @@ from ._axis_angle import (
 from ._utils import check_axis_index, norm_vector
 
 
-def check_quaternion(q, unit=True):
+def check_quaternion(q: npt.ArrayLike, unit: bool = True) -> np.ndarray:
     """Input validation of quaternion representation.
 
     Parameters
@@ -44,7 +47,7 @@ def check_quaternion(q, unit=True):
     return q
 
 
-def check_quaternions(Q, unit=True):
+def check_quaternions(Q: npt.ArrayLike, unit: bool = True) -> np.ndarray:
     """Input validation of quaternion representation.
 
     Parameters
@@ -77,7 +80,9 @@ def check_quaternions(Q, unit=True):
     return Q_checked
 
 
-def quaternion_requires_renormalization(q, tolerance=1e-6):
+def quaternion_requires_renormalization(
+    q: npt.ArrayLike, tolerance: float = 1e-6
+) -> bool:
     r"""Check if a unit quaternion requires renormalization.
 
     Quaternions that represent rotations should have unit norm, so we check
@@ -103,7 +108,7 @@ def quaternion_requires_renormalization(q, tolerance=1e-6):
     return abs(np.linalg.norm(q) - 1.0) > tolerance
 
 
-def quaternion_double(q):
+def quaternion_double(q: npt.ArrayLike) -> np.ndarray:
     """Create another quaternion that represents the same orientation.
 
     The unit quaternions q and -q represent the same orientation (double
@@ -127,7 +132,9 @@ def quaternion_double(q):
     return -check_quaternion(q, unit=True)
 
 
-def pick_closest_quaternion(quaternion, target_quaternion):
+def pick_closest_quaternion(
+    quaternion: npt.ArrayLike, target_quaternion: npt.ArrayLike
+) -> np.ndarray:
     """Resolve quaternion ambiguity and pick the closest one to the target.
 
     .. warning::
@@ -153,7 +160,9 @@ def pick_closest_quaternion(quaternion, target_quaternion):
     return pick_closest_quaternion_impl(quaternion, target_quaternion)
 
 
-def pick_closest_quaternion_impl(quaternion, target_quaternion):
+def pick_closest_quaternion_impl(
+    quaternion: np.ndarray, target_quaternion: np.ndarray
+) -> np.ndarray:
     """Resolve quaternion ambiguity and pick the closest one to the target.
 
     This is an internal function that does not validate the inputs.
@@ -179,7 +188,9 @@ def pick_closest_quaternion_impl(quaternion, target_quaternion):
     return quaternion
 
 
-def assert_quaternion_equal(q1, q2, *args, **kwargs):
+def assert_quaternion_equal(
+    q1: npt.ArrayLike, q2: npt.ArrayLike, *args, **kwargs
+):
     """Raise an assertion if two quaternions are not approximately equal.
 
     Note that quaternions are equal either if q1 == q2 or if q1 == -q2. See
@@ -208,7 +219,9 @@ def assert_quaternion_equal(q1, q2, *args, **kwargs):
         assert_array_almost_equal(q1, -q2, *args, **kwargs)
 
 
-def quaternion_integrate(Qd, q0=None, dt=1.0):
+def quaternion_integrate(
+    Qd: npt.ArrayLike, q0: npt.ArrayLike | None = None, dt: float = 1.0
+) -> np.ndarray:
     """Integrate angular velocities to quaternions.
 
      Angular velocities are given in global frame and will be left-multiplied
@@ -243,7 +256,7 @@ def quaternion_integrate(Qd, q0=None, dt=1.0):
     return Q
 
 
-def quaternion_gradient(Q, dt=1.0):
+def quaternion_gradient(Q: npt.ArrayLike, dt: float = 1.0) -> np.ndarray:
     """Time-derivatives of a sequence of quaternions.
 
     Note that this function does not provide the exact same functionality for
@@ -295,7 +308,7 @@ def quaternion_gradient(Q, dt=1.0):
     return Qd
 
 
-def concatenate_quaternions(q1, q2):
+def concatenate_quaternions(q1: npt.ArrayLike, q2: npt.ArrayLike) -> np.ndarray:
     r"""Concatenate two quaternions.
 
     We concatenate two quaternions by quaternion multiplication
@@ -342,7 +355,7 @@ def concatenate_quaternions(q1, q2):
     return q12
 
 
-def q_prod_vector(q, v):
+def q_prod_vector(q: npt.ArrayLike, v: npt.ArrayLike) -> np.ndarray:
     r"""Apply rotation represented by a quaternion to a vector.
 
     We use Hamilton's quaternion multiplication.
@@ -394,7 +407,7 @@ def q_prod_vector(q, v):
     return v + q[0] * t + np.cross(q[1:], t)
 
 
-def q_conj(q):
+def q_conj(q: npt.ArrayLike) -> np.ndarray:
     r"""Conjugate of quaternion.
 
     The conjugate of a quaternion :math:`\boldsymbol{q}` is often denoted as
@@ -427,7 +440,7 @@ def q_conj(q):
     return np.array([q[0], -q[1], -q[2], -q[3]])
 
 
-def quaternion_dist(q1, q2):
+def quaternion_dist(q1: npt.ArrayLike, q2: npt.ArrayLike) -> np.ndarray:
     r"""Compute distance between two quaternions.
 
     We use the angular metric of :math:`S^3`, which is defined as
@@ -457,7 +470,7 @@ def quaternion_dist(q1, q2):
     return min(angle, 2.0 * np.pi - angle)
 
 
-def quaternion_diff(q1, q2):
+def quaternion_diff(q1: npt.ArrayLike, q2: npt.ArrayLike) -> np.ndarray:
     r"""Compute the rotation in angle-axis format that rotates q2 into q1.
 
     .. math::
@@ -483,7 +496,9 @@ def quaternion_diff(q1, q2):
     return axis_angle_from_quaternion(q1q2c)
 
 
-def quaternion_from_euler(e, i, j, k, extrinsic):
+def quaternion_from_euler(
+    e: npt.ArrayLike, i: int, j: int, k: int, extrinsic: bool
+) -> np.ndarray:
     """General conversion to quaternion from any Euler angles.
 
     Parameters
@@ -528,7 +543,7 @@ def quaternion_from_euler(e, i, j, k, extrinsic):
     return concatenate_quaternions(concatenate_quaternions(q2, q1), q0)
 
 
-def matrix_from_quaternion(q):
+def matrix_from_quaternion(q: npt.ArrayLike) -> np.ndarray:
     """Compute rotation matrix from quaternion.
 
     This typically results in an active rotation matrix.
@@ -565,7 +580,7 @@ def matrix_from_quaternion(q):
     return R
 
 
-def axis_angle_from_quaternion(q):
+def axis_angle_from_quaternion(q: npt.ArrayLike) -> np.ndarray:
     """Compute axis-angle from quaternion.
 
     This operation is called logarithmic map.
@@ -596,7 +611,7 @@ def axis_angle_from_quaternion(q):
     return norm_axis_angle(np.hstack((axis, (angle,))))
 
 
-def compact_axis_angle_from_quaternion(q):
+def compact_axis_angle_from_quaternion(q: npt.ArrayLike) -> np.ndarray:
     """Compute compact axis-angle from quaternion (logarithmic map).
 
     We usually assume active rotations.
@@ -616,7 +631,7 @@ def compact_axis_angle_from_quaternion(q):
     return compact_axis_angle(a)
 
 
-def mrp_from_quaternion(q):
+def mrp_from_quaternion(q: npt.ArrayLike) -> np.ndarray:
     """Compute modified Rodrigues parameters from quaternion.
 
     Parameters
@@ -635,7 +650,7 @@ def mrp_from_quaternion(q):
     return q[1:] / (1.0 + q[0])
 
 
-def quaternion_xyzw_from_wxyz(q_wxyz):
+def quaternion_xyzw_from_wxyz(q_wxyz: npt.ArrayLike) -> np.ndarray:
     """Converts from w, x, y, z to x, y, z, w convention.
 
     Parameters
@@ -652,7 +667,7 @@ def quaternion_xyzw_from_wxyz(q_wxyz):
     return np.array([q_wxyz[1], q_wxyz[2], q_wxyz[3], q_wxyz[0]])
 
 
-def quaternion_wxyz_from_xyzw(q_xyzw):
+def quaternion_wxyz_from_xyzw(q_xyzw: npt.ArrayLike) -> np.ndarray:
     """Converts from x, y, z, w to w, x, y, z convention.
 
     Parameters

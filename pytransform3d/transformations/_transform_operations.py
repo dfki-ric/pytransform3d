@@ -1,6 +1,9 @@
 """Transform operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._screws import transform_from_exponential_coordinates
 from ._transform import check_transform, exponential_coordinates_from_transform
@@ -11,7 +14,9 @@ from ..rotations import (
 )
 
 
-def invert_transform(A2B, strict_check=True, check=True):
+def invert_transform(
+    A2B: npt.ArrayLike, strict_check: bool = True, check: bool = True
+) -> np.ndarray:
     """Invert transform.
 
     Parameters
@@ -49,7 +54,7 @@ def invert_transform(A2B, strict_check=True, check=True):
     return np.linalg.inv(A2B)
 
 
-def vector_to_point(v):
+def vector_to_point(v: npt.ArrayLike) -> np.ndarray:
     """Convert 3D vector to position.
 
     A point (x, y, z) given by the components of a vector will be represented
@@ -80,7 +85,7 @@ def vector_to_point(v):
     return np.hstack((v, 1))
 
 
-def vectors_to_points(V):
+def vectors_to_points(V: npt.ArrayLike) -> np.ndarray:
     """Convert 3D vectors to positions.
 
     A point (x, y, z) given by the components of a vector will be represented
@@ -111,7 +116,7 @@ def vectors_to_points(V):
     return np.hstack((V, np.ones((len(V), 1))))
 
 
-def vector_to_direction(v):
+def vector_to_direction(v: npt.ArrayLike) -> np.ndarray:
     """Convert 3D vector to direction.
 
     A direction (x, y, z) given by the components of a vector will be
@@ -142,7 +147,7 @@ def vector_to_direction(v):
     return np.hstack((v, 0))
 
 
-def vectors_to_directions(V):
+def vectors_to_directions(V: npt.ArrayLike) -> np.ndarray:
     """Convert 3D vectors to directions.
 
     A direction (x, y, z) given by the components of a vector will be
@@ -173,7 +178,12 @@ def vectors_to_directions(V):
     return np.hstack((V, np.zeros((len(V), 1))))
 
 
-def concat(A2B, B2C, strict_check=True, check=True):
+def concat(
+    A2B: npt.ArrayLike,
+    B2C: npt.ArrayLike,
+    strict_check: bool = True,
+    check: bool = True,
+) -> np.ndarray:
     r"""Concatenate transformations.
 
     We use the extrinsic convention, which means that B2C is left-multiplied
@@ -224,7 +234,9 @@ def concat(A2B, B2C, strict_check=True, check=True):
     return B2C.dot(A2B)
 
 
-def transform(A2B, PA, strict_check=True):
+def transform(
+    A2B: npt.ArrayLike, PA: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Transform point or list of points or directions.
 
     Parameters
@@ -279,18 +291,18 @@ def transform(A2B, PA, strict_check=True):
 
 
 def scale_transform(
-    A2B,
-    s_xr=1.0,
-    s_yr=1.0,
-    s_zr=1.0,
-    s_r=1.0,
-    s_xt=1.0,
-    s_yt=1.0,
-    s_zt=1.0,
-    s_t=1.0,
-    s_d=1.0,
-    strict_check=True,
-):
+    A2B: npt.ArrayLike,
+    s_xr: float = 1.0,
+    s_yr: float = 1.0,
+    s_zr: float = 1.0,
+    s_r: float = 1.0,
+    s_xt: float = 1.0,
+    s_yt: float = 1.0,
+    s_zt: float = 1.0,
+    s_t: float = 1.0,
+    s_d: float = 1.0,
+    strict_check: bool = True,
+) -> np.ndarray:
     """Scale a transform from A to reference frame B.
 
     See algorithm 10 from "Analytic Approaches for Design and Operation of
@@ -358,7 +370,9 @@ def scale_transform(
     return A2B_scaled
 
 
-def transform_sclerp(start, end, t):
+def transform_sclerp(
+    start: npt.ArrayLike, end: npt.ArrayLike, t: float
+) -> np.ndarray:
     r"""Screw linear interpolation (ScLERP) for transformation matrices.
 
     We compute the difference between two poses
@@ -398,7 +412,7 @@ def transform_sclerp(start, end, t):
     return np.dot(start, transform_power(end2start, t))
 
 
-def transform_power(A2B, t):
+def transform_power(A2B: npt.ArrayLike, t: float) -> np.ndarray:
     r"""Compute power of a transformation matrix with respect to scalar.
 
     .. math::

@@ -1,6 +1,11 @@
 """Plotting of uncertain transformations."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
+import numpy.typing as npt
 
 from .._geometry import unit_sphere_surface_grid
 from ..trajectories import (
@@ -11,7 +16,13 @@ from ..transformations import (
 )
 
 
-def to_ellipsoid(mean, cov):
+if TYPE_CHECKING:
+    from mpl_toolkits.mplot3d import Axes3D
+
+
+def to_ellipsoid(
+    mean: npt.ArrayLike, cov: npt.ArrayLike
+) -> tuple[np.ndarray, np.ndarray]:
     """Compute error ellipsoid.
 
     An error ellipsoid indicates the equiprobable surface. The resulting
@@ -56,7 +67,12 @@ def to_ellipsoid(mean, cov):
     return ellipsoid2origin, np.sqrt(np.abs(radii))
 
 
-def to_projected_ellipsoid(mean, cov, factor=1.96, n_steps=20):
+def to_projected_ellipsoid(
+    mean: npt.ArrayLike,
+    cov: npt.ArrayLike,
+    factor: float = 1.96,
+    n_steps: int = 20,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Compute projected error ellipsoid.
 
     An error ellipsoid shows equiprobable points. This is a projection of a
@@ -118,16 +134,16 @@ def to_projected_ellipsoid(mean, cov, factor=1.96, n_steps=20):
 
 
 def plot_projected_ellipsoid(
-    ax,
-    mean,
-    cov,
-    factor=1.96,
-    wireframe=True,
-    n_steps=20,
-    color=None,
-    alpha=1.0,
-    linewidth=1.0,
-):  # pragma: no cover
+    ax: Axes3D | None,
+    mean: npt.ArrayLike,
+    cov: npt.ArrayLike,
+    factor: float = 1.96,
+    wireframe: bool = True,
+    n_steps: int = 20,
+    color: str = None,
+    alpha: float = 1.0,
+    linewidth: float = 1.0,
+) -> Axes3D:  # pragma: no cover
     """Plots projected equiprobable ellipsoid in 3D.
 
     An error ellipsoid shows equiprobable points. This is a projection of a

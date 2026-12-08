@@ -1,15 +1,20 @@
 """Rotation matrices."""
 
+from __future__ import annotations
+
 import warnings
 
 import numpy as np
+import numpy.typing as npt
 from numpy.testing import assert_array_almost_equal
 
 from ._axis_angle import compact_axis_angle
 from ._utils import norm_vector, perpendicular_to_vectors, vector_projection
 
 
-def check_matrix(R, tolerance=2e-6, strict_check=True):
+def check_matrix(
+    R: npt.ArrayLike, tolerance: float = 2e-6, strict_check: bool = True
+) -> np.ndarray:
     r"""Input validation of a rotation matrix.
 
     We check whether R multiplied by its inverse is approximately the identity
@@ -86,7 +91,9 @@ def check_matrix(R, tolerance=2e-6, strict_check=True):
     return R
 
 
-def matrix_requires_renormalization(R, tolerance=2e-6):
+def matrix_requires_renormalization(
+    R: npt.ArrayLike, tolerance: float = 2e-6
+) -> bool:
     r"""Check if a rotation matrix needs renormalization.
 
     This function will check if :math:`R R^T \approx I`.
@@ -116,7 +123,7 @@ def matrix_requires_renormalization(R, tolerance=2e-6):
     return not np.allclose(RRT, np.eye(3), atol=tolerance, rtol=0.0)
 
 
-def norm_matrix(R):
+def norm_matrix(R: npt.ArrayLike) -> np.ndarray:
     r"""Orthonormalize rotation matrix.
 
     A rotation matrix is defined as
@@ -170,7 +177,7 @@ def norm_matrix(R):
     return np.column_stack((c1, c2, c3))
 
 
-def assert_rotation_matrix(R, *args, **kwargs):
+def assert_rotation_matrix(R: npt.ArrayLike, *args, **kwargs):
     """Raise an assertion if a matrix is not a rotation matrix.
 
     The two properties :math:`\\boldsymbol{I} = \\boldsymbol{R R}^T` and
@@ -195,7 +202,7 @@ def assert_rotation_matrix(R, *args, **kwargs):
     assert_array_almost_equal(np.linalg.det(R), 1.0, *args, **kwargs)
 
 
-def matrix_from_two_vectors(a, b):
+def matrix_from_two_vectors(a: npt.ArrayLike, b: npt.ArrayLike) -> np.ndarray:
     """Compute rotation matrix from two vectors.
 
     We assume that the two given vectors form a plane so that we can compute
@@ -243,7 +250,9 @@ def matrix_from_two_vectors(a, b):
     return np.column_stack((a, b, c))
 
 
-def rotation_6d_from_matrix(R, strict_check=True):
+def rotation_6d_from_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     r"""Compute 6D rotation representation from rotation matrix.
 
     The 6D representation of Zhou et al. [1]_ is a continuous representation of
@@ -305,7 +314,7 @@ def rotation_6d_from_matrix(R, strict_check=True):
     return np.hstack((R[:, 0], R[:, 1]))
 
 
-def matrix_from_rotation_6d(rotation_6d):
+def matrix_from_rotation_6d(rotation_6d: npt.ArrayLike) -> np.ndarray:
     r"""Compute rotation matrix from 6D rotation representation.
 
     Recovers a rotation matrix from the continuous 6D representation of Zhou
@@ -370,7 +379,9 @@ def matrix_from_rotation_6d(rotation_6d):
     return matrix_from_two_vectors(rotation_6d[:3], rotation_6d[3:])
 
 
-def quaternion_from_matrix(R, strict_check=True):
+def quaternion_from_matrix(
+    R: npt.ArrayLike, strict_check: bool = True
+) -> np.ndarray:
     """Compute quaternion from rotation matrix.
 
     We usually assume active rotations.
@@ -428,7 +439,9 @@ def quaternion_from_matrix(R, strict_check=True):
     return q
 
 
-def axis_angle_from_matrix(R, strict_check=True, check=True):
+def axis_angle_from_matrix(
+    R: npt.ArrayLike, strict_check: bool = True, check: bool = True
+) -> np.ndarray:
     """Compute axis-angle from rotation matrix.
 
     This operation is called logarithmic map. Note that there are two possible
@@ -510,7 +523,9 @@ def axis_angle_from_matrix(R, strict_check=True, check=True):
     return a
 
 
-def compact_axis_angle_from_matrix(R, check=True):
+def compact_axis_angle_from_matrix(
+    R: npt.ArrayLike, check: bool = True
+) -> np.ndarray:
     """Compute compact axis-angle from rotation matrix.
 
     This operation is called logarithmic map. Note that there are two possible

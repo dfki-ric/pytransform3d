@@ -1,6 +1,9 @@
 """Fusion of poses."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ..transformations import (
     exponential_coordinates_from_transform,
@@ -10,7 +13,7 @@ from ..transformations import (
 )
 
 
-def pose_fusion(means, covs):
+def pose_fusion(means: npt.ArrayLike, covs: npt.ArrayLike) -> np.ndarray:
     """Fuse Gaussian distributions of multiple poses.
 
     Parameters

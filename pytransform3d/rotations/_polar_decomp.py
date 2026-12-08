@@ -1,11 +1,16 @@
 """Polar decomposition."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._axis_angle import matrix_from_compact_axis_angle
 
 
-def robust_polar_decomposition(A, n_iter=20, eps=np.finfo(float).eps):
+def robust_polar_decomposition(
+    A: npt.ArrayLike, n_iter: int = 20, eps: float = np.finfo(float).eps
+) -> np.ndarray:
     r"""Orthonormalize rotation matrix with robust polar decomposition.
 
     Robust polar decomposition [1]_ [2]_ is a computationally more costly

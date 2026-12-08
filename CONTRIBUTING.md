@@ -106,8 +106,7 @@ review.
 
 * Format the code with black and lint it with ruff. Both are configured in
   `pyproject.toml` (line length 80).
-* Public functions have NumPy-style docstrings and a matching signature in
-  the corresponding `.pyi` stub file.
+* Public functions have NumPy-style docstrings and type annotations.
 * Put tests in the existing test module for the code you change, for example
   `pytransform3d/rotations/test/test_slerp.py` for
   `pytransform3d/rotations/_slerp.py`. Do not create a new test file for a

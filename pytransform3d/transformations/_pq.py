@@ -1,12 +1,15 @@
 """Position+quaternion operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._transform import transform_from
 from .. import rotations
 
 
-def check_pq(pq):
+def check_pq(pq: npt.ArrayLike) -> np.ndarray:
     """Input validation for position and orientation quaternion.
 
     Parameters
@@ -34,7 +37,7 @@ def check_pq(pq):
     return pq
 
 
-def pq_slerp(start, end, t):
+def pq_slerp(start: npt.ArrayLike, end: npt.ArrayLike, t: float) -> np.ndarray:
     """Spherical linear interpolation of position and quaternion.
 
     We will use spherical linear interpolation (SLERP) for the quaternion and
@@ -80,7 +83,7 @@ def pq_slerp(start, end, t):
     return np.hstack((p_t, q_t))
 
 
-def transform_from_pq(pq):
+def transform_from_pq(pq: npt.ArrayLike) -> np.ndarray:
     """Compute transformation matrix from position and quaternion.
 
     Parameters
@@ -97,7 +100,7 @@ def transform_from_pq(pq):
     return transform_from(rotations.matrix_from_quaternion(pq[3:]), pq[:3])
 
 
-def dual_quaternion_from_pq(pq):
+def dual_quaternion_from_pq(pq: npt.ArrayLike) -> np.ndarray:
     """Compute dual quaternion from position and quaternion.
 
     Parameters

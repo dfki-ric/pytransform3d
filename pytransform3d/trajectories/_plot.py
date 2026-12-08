@@ -1,19 +1,28 @@
 """Plotting utilities."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from ._pqs import transforms_from_pqs
 
 
+if TYPE_CHECKING:
+    from mpl_toolkits.mplot3d import Axes3D
+    import numpy.typing as npt
+
+
 def plot_trajectory(
-    ax=None,
-    P=None,
-    normalize_quaternions=True,
-    show_direction=True,
-    n_frames=10,
-    s=1.0,
-    label=None,
-    ax_s=1,
+    ax: Axes3D | None = None,
+    P: npt.ArrayLike | None = None,
+    normalize_quaternions: bool = True,
+    show_direction: bool = True,
+    n_frames: int = 10,
+    s: float = 1.0,
+    label: str | None = None,
+    ax_s: float = 1,
     **kwargs,
-):  # pragma: no cover
+) -> Axes3D:  # pragma: no cover
     """Plot pose trajectory.
 
     Parameters

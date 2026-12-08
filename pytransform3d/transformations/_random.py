@@ -1,13 +1,20 @@
 """Random transform generation."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._screws import transform_from_exponential_coordinates
 from ._transform import check_transform
 from ..rotations import norm_vector
 
 
-def random_transform(rng=None, mean=None, cov=None):
+def random_transform(
+    rng: int | np.random.Generator | None = None,
+    mean: npt.ArrayLike | None = None,
+    cov: npt.ArrayLike | None = None,
+) -> np.ndarray:
     r"""Generate random transform.
 
     Generate :math:`\Delta \boldsymbol{T}_{B_{i+1}{B_i}}
@@ -48,7 +55,9 @@ def random_transform(rng=None, mean=None, cov=None):
     return np.dot(delta, mean)
 
 
-def random_screw_axis(rng=None):
+def random_screw_axis(
+    rng: int | np.random.Generator | None = None,
+) -> np.ndarray:
     r"""Generate random screw axis.
 
     Each component of v will be sampled from a standard normal distribution
@@ -75,7 +84,10 @@ def random_screw_axis(rng=None):
     return np.hstack((omega, v))
 
 
-def random_exponential_coordinates(rng=None, cov=None):
+def random_exponential_coordinates(
+    rng: int | np.random.Generator | None = None,
+    cov: npt.ArrayLike | None = None,
+) -> np.ndarray:
     r"""Generate random exponential coordinates.
 
     Each component of Stheta will be sampled from a standard normal

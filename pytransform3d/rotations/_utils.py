@@ -1,13 +1,16 @@
 """Utility functions for rotations."""
 
+from __future__ import annotations
+
 import math
 
 import numpy as np
+import numpy.typing as npt
 
 from ._constants import unitz, numerical_tolerance
 
 
-def check_axis_index(name, i):
+def check_axis_index(name: str, i: int):
     """Checks axis index.
 
     Parameters
@@ -27,7 +30,7 @@ def check_axis_index(name, i):
         raise ValueError(f"Axis index {name} ({i}) must be in [0, 1, 2]")
 
 
-def norm_vector(v):
+def norm_vector(v: npt.ArrayLike) -> np.ndarray:
     """Normalize vector.
 
     Parameters
@@ -47,7 +50,7 @@ def norm_vector(v):
     return np.asarray(v) / norm
 
 
-def perpendicular_to_vectors(a, b):
+def perpendicular_to_vectors(a: npt.ArrayLike, b: npt.ArrayLike) -> np.ndarray:
     """Compute perpendicular vector to two other vectors.
 
     Parameters
@@ -66,7 +69,7 @@ def perpendicular_to_vectors(a, b):
     return np.cross(a, b)
 
 
-def perpendicular_to_vector(a):
+def perpendicular_to_vector(a: npt.ArrayLike) -> np.ndarray:
     """Compute perpendicular vector to one other vector.
 
     There is an infinite number of solutions to this problem. Thus, we
@@ -93,7 +96,9 @@ def perpendicular_to_vector(a):
     return np.array([1.0, 0.0, -a[0] / a[2]])
 
 
-def angle_between_vectors(a, b, fast=False):
+def angle_between_vectors(
+    a: npt.ArrayLike, b: npt.ArrayLike, fast: bool = False
+) -> float:
     r"""Compute angle between two vectors.
 
     .. math::
@@ -149,7 +154,7 @@ def angle_between_vectors(a, b, fast=False):
     return 2.0 * np.arctan2(np.linalg.norm(a - b), np.linalg.norm(a + b))
 
 
-def vector_projection(a, b):
+def vector_projection(a: npt.ArrayLike, b: npt.ArrayLike) -> np.ndarray:
     """Orthogonal projection of vector a on vector b.
 
     Parameters
@@ -171,7 +176,9 @@ def vector_projection(a, b):
     return np.dot(a, b) * b / b_norm_squared
 
 
-def plane_basis_from_normal(plane_normal):
+def plane_basis_from_normal(
+    plane_normal: npt.ArrayLike,
+) -> tuple[np.ndarray, np.ndarray]:
     """Compute two basis vectors of a plane from the plane's normal vector.
 
     Note that there are infinitely many solutions because any rotation of the

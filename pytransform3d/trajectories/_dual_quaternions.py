@@ -1,6 +1,9 @@
 """Dual quaternion operations."""
 
+from __future__ import annotations
+
 import numpy as np
+import numpy.typing as npt
 
 from ._screws import (
     dual_quaternions_from_screw_parameters,
@@ -13,7 +16,7 @@ from ..batch_rotations import (
 )
 
 
-def batch_dq_conj(dqs):
+def batch_dq_conj(dqs: npt.ArrayLike) -> np.ndarray:
     """Conjugate of dual quaternions.
 
     There are three different conjugates for dual quaternions. The one that we
@@ -39,7 +42,7 @@ def batch_dq_conj(dqs):
     return out
 
 
-def batch_dq_q_conj(dqs):
+def batch_dq_q_conj(dqs: npt.ArrayLike) -> np.ndarray:
     """Quaternion conjugate of dual quaternions.
 
     For unit dual quaternions that represent transformations,
@@ -70,7 +73,9 @@ def batch_dq_q_conj(dqs):
     return out
 
 
-def batch_concatenate_dual_quaternions(dqs1, dqs2):
+def batch_concatenate_dual_quaternions(
+    dqs1: npt.ArrayLike, dqs2: npt.ArrayLike
+) -> np.ndarray:
     """Concatenate dual quaternions.
 
     Suppose we want to apply two extrinsic transforms given by dual
@@ -105,7 +110,7 @@ def batch_concatenate_dual_quaternions(dqs1, dqs2):
     return out
 
 
-def batch_dq_prod_vector(dqs, V):
+def batch_dq_prod_vector(dqs: npt.ArrayLike, V: npt.ArrayLike) -> np.ndarray:
     """Apply transforms represented by a dual quaternions to vectors.
 
     Parameters
@@ -133,7 +138,7 @@ def batch_dq_prod_vector(dqs, V):
     return v_dq_transformed[..., 5:]
 
 
-def dual_quaternions_power(dqs, ts):
+def dual_quaternions_power(dqs: npt.ArrayLike, ts: npt.ArrayLike) -> np.ndarray:
     """Compute power of unit dual quaternions with respect to scalar.
 
     Parameters
@@ -160,7 +165,9 @@ def dual_quaternions_power(dqs, ts):
     return dual_quaternions_from_screw_parameters(q, s_axis, h, theta * ts)
 
 
-def dual_quaternions_sclerp(starts, ends, ts):
+def dual_quaternions_sclerp(
+    starts: npt.ArrayLike, ends: npt.ArrayLike, ts: npt.ArrayLike
+) -> np.ndarray:
     """Screw linear interpolation (ScLERP) for array of dual quaternions.
 
     Parameters
@@ -209,7 +216,7 @@ def dual_quaternions_sclerp(starts, ends, ts):
     return batch_concatenate_dual_quaternions(starts, powers)
 
 
-def pqs_from_dual_quaternions(dqs):
+def pqs_from_dual_quaternions(dqs: npt.ArrayLike) -> np.ndarray:
     """Get positions and quaternions from dual quaternions.
 
     Parameters
@@ -237,7 +244,7 @@ def pqs_from_dual_quaternions(dqs):
     return out
 
 
-def screw_parameters_from_dual_quaternions(dqs):
+def screw_parameters_from_dual_quaternions(dqs: npt.ArrayLike) -> np.ndarray:
     """Compute screw parameters from dual quaternions.
 
     Parameters
@@ -327,7 +334,7 @@ def screw_parameters_from_dual_quaternions(dqs):
     return qs, s_axis, hs, thetas
 
 
-def transforms_from_dual_quaternions(dqs):
+def transforms_from_dual_quaternions(dqs: npt.ArrayLike) -> np.ndarray:
     """Get transformations from dual quaternions.
 
     Parameters
