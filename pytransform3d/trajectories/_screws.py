@@ -13,6 +13,7 @@ from ..transformations import (
 from ..transformations import (
     transform_from_exponential_coordinates,
 )
+from ..transformations._screws import _NEAR_ZERO_TOL
 
 
 def mirror_screw_axis_direction(Sthetas):
@@ -36,7 +37,7 @@ def mirror_screw_axis_direction(Sthetas):
     """
     Sthetas_new = np.empty((len(Sthetas), 6))
     for i, Stheta in enumerate(Sthetas):
-        pure_translation = np.linalg.norm(Stheta[:3]) < np.finfo(float).eps
+        pure_translation = np.linalg.norm(Stheta[:3]) < _NEAR_ZERO_TOL
         if pure_translation:
             Sthetas_new[i] = Stheta
             continue

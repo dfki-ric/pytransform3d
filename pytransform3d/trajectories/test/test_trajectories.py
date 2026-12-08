@@ -455,6 +455,12 @@ def test_mirror_screw_axis_preserves_straight_translation_trajectory():
         )
 
 
+def test_mirror_screw_axis_near_zero_rotation():
+    coordinates = np.array([[3.0 * np.finfo(float).eps, 0, 0, 1.0, 2.0, 3.0]])
+    mirrored = ptr.mirror_screw_axis_direction(coordinates)
+    assert_array_equal(mirrored, coordinates)
+
+
 def test_mirror_screw_axis_mixed_translation_and_rotation_segments():
     coordinates = np.array(
         [
@@ -514,9 +520,13 @@ def test_mirror_screw_axis_preserves_rotations_below_threshold():
 
 
 def test_mirror_screw_axis_rotates_at_and_above_threshold():
-    eps = np.finfo(float).eps
+    threshold = 10.0 * np.finfo(float).eps  # rotation is zero below this
     rotations = np.array(
-        [[eps, 0.0, 0.0], [0.0, -2.0 * eps, 0.0], [0.75 * eps] * 3]
+        [
+            [threshold, 0.0, 0.0],
+            [0.0, -2.0 * threshold, 0.0],
+            [0.75 * threshold] * 3,
+        ]
     )
     coordinates = np.column_stack((rotations, np.zeros_like(rotations)))
     with np.errstate(all="raise"):

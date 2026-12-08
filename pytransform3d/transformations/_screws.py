@@ -14,6 +14,13 @@ from ..rotations import (
     left_jacobian_SO3,
 )
 
+# Threshold for "omega was meant to be zero but has floating-point noise", in
+# which case a screw axis represents a pure translation. 10 ULPs is a widely
+# used heuristic. All tests for zero rotation must use it: different values
+# would, e.g., accept an axis as pure translation in one function and
+# interpret it as a rotation in another.
+_NEAR_ZERO_TOL = 10.0 * np.finfo(float).eps
+
 
 def check_screw_parameters(q, s_axis, h):
     r"""Input validation of screw parameters.
@@ -117,12 +124,6 @@ def check_screw_axis(screw_axis, tolerance=2e-6):
             "Expected 3D vector with shape (6,), got array-like "
             "object with shape %s" % (screw_axis.shape,)
         )
-
-    # _NEAR_ZERO_TOL: practical threshold for "omega was meant to be zero but
-    # has floating-point noise".  10 ULPs is a widely used heuristic.  Both
-    # "near zero" tests below must use it: different values would create a
-    # dead zone where invalid axes are silently accepted.
-    _NEAR_ZERO_TOL = 10.0 * np.finfo(float).eps
 
     omega_norm = np.linalg.norm(screw_axis[:3])
     if abs(omega_norm - 1.0) > tolerance and abs(omega_norm) > _NEAR_ZERO_TOL:
@@ -252,15 +253,12 @@ def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
         [screw_matrix[2, 1], screw_matrix[0, 2], screw_matrix[1, 0]]
     )
 
-    if (
-        abs(omega_norm - 1.0) > tolerance
-        and abs(omega_norm) > np.finfo(float).eps
-    ):
+    if abs(omega_norm - 1.0) > tolerance and abs(omega_norm) > _NEAR_ZERO_TOL:
         raise ValueError(
             "Norm of rotation axis must either be 0 or 1, but it is %g."
             % omega_norm
         )
-    if abs(omega_norm) < np.finfo(float).eps:
+    if abs(omega_norm) < _NEAR_ZERO_TOL:
         v_norm = np.linalg.norm(screw_matrix[:3, 3])
         if abs(v_norm - 1.0) > tolerance and abs(v_norm) > np.finfo(float).eps:
             raise ValueError(
@@ -509,7 +507,7 @@ def screw_parameters_from_screw_axis(screw_axis):
     v = screw_axis[3:]
 
     omega_norm = np.linalg.norm(omega)
-    if abs(omega_norm) < np.finfo(float).eps:  # pure translation
+    if omega_norm < _NEAR_ZERO_TOL:  # pure translation
         q = np.zeros(3)
         s_axis = v
         h = np.inf
@@ -582,7 +580,7 @@ def screw_axis_from_exponential_coordinates(Stheta):
     omega_theta = Stheta[:3]
     v_theta = Stheta[3:]
     theta = np.linalg.norm(omega_theta)
-    if theta < np.finfo(float).eps:
+    if theta < _NEAR_ZERO_TOL:
         # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(v_theta)
         if theta < np.finfo(float).eps:
@@ -746,7 +744,7 @@ def screw_matrix_from_transform_log(transform_log):
         [transform_log[2, 1], transform_log[0, 2], transform_log[1, 0]]
     )
     theta = np.linalg.norm(omega)
-    if theta < np.finfo(float).eps:
+    if theta < _NEAR_ZERO_TOL:
         # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(transform_log[:3, 3])
         screw_matrix = np.zeros((4, 4))

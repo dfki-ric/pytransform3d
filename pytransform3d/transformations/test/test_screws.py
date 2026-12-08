@@ -88,6 +88,30 @@ def test_check_screw_axis_rejects_dead_zone():
         pt.check_screw_axis(np.r_[omega, v])
 
 
+def test_near_zero_rotation_is_pure_translation():
+    # All functions must agree when omega is zero up to floating-point noise
+    omega = np.array([3.0 * np.finfo(float).eps, 0.0, 0.0])
+    v = np.array([1.0, 0.0, 0.0])
+    S = np.r_[omega, v]
+
+    pt.check_screw_axis(S)
+    pt.check_screw_matrix(pt.screw_matrix_from_screw_axis(S))
+
+    q, s_axis, h = pt.screw_parameters_from_screw_axis(S)
+    assert_array_almost_equal(s_axis, v)
+    assert h == np.inf
+
+    S2, theta = pt.screw_axis_from_exponential_coordinates(2.0 * S)
+    assert_array_almost_equal(S2, [0.0, 0.0, 0.0, 1.0, 0.0, 0.0])
+    assert pytest.approx(2.0) == theta
+
+    S_mat, theta = pt.screw_matrix_from_transform_log(
+        pt.transform_log_from_exponential_coordinates(2.0 * S)
+    )
+    pt.check_screw_matrix(S_mat)
+    assert pytest.approx(2.0) == theta
+
+
 def test_check_exponential_coordinates():
     with pytest.raises(ValueError, match="Expected array-like with shape"):
         pt.check_exponential_coordinates([0])
