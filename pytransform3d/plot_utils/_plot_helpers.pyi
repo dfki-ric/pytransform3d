@@ -5,8 +5,8 @@ from typing import Union
 
 def plot_vector(
     ax: Union[None, Axes3D] = ...,
-    start: npt.ArrayLike = ...,
-    direction: npt.ArrayLike = ...,
+    start: Union[npt.ArrayLike, None] = ...,
+    direction: Union[npt.ArrayLike, None] = ...,
     s: float = ...,
     arrowstyle: str = ...,
     ax_s: float = ...,
@@ -14,8 +14,8 @@ def plot_vector(
 ) -> Axes3D: ...
 def plot_length_variable(
     ax: Union[None, Axes3D] = ...,
-    start: npt.ArrayLike = ...,
-    end: npt.ArrayLike = ...,
+    start: Union[npt.ArrayLike, None] = ...,
+    end: Union[npt.ArrayLike, None] = ...,
     name: str = ...,
     above: bool = ...,
     ax_s: float = ...,

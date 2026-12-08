@@ -1,12 +1,13 @@
+from typing import Union
 import numpy as np
 import numpy.typing as npt
 
 def random_transform(
     rng: np.random.Generator = ...,
-    mean: npt.ArrayLike = ...,
-    cov: npt.ArrayLike = ...,
+    mean: Union[npt.ArrayLike, None] = ...,
+    cov: Union[npt.ArrayLike, None] = ...,
 ) -> np.ndarray: ...
 def random_screw_axis(rng: np.random.Generator = ...) -> np.ndarray: ...
 def random_exponential_coordinates(
-    rng: np.random.Generator = ..., cov: npt.ArrayLike = ...
+    rng: np.random.Generator = ..., cov: Union[npt.ArrayLike, None] = ...
 ) -> np.ndarray: ...

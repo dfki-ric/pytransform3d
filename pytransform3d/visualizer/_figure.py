@@ -263,9 +263,7 @@ class Figure:
         point_collection.add_artist(self)
         return point_collection
 
-    def plot_vector(
-        self, start=np.zeros(3), direction=np.array([1, 0, 0]), c=(0, 0, 0)
-    ):
+    def plot_vector(self, start=None, direction=None, c=(0, 0, 0)):
         """Plot vector.
 
         Parameters
@@ -285,11 +283,15 @@ class Figure:
         vector : Vector3D
             New vector.
         """
+        if start is None:
+            start = np.zeros(3)
+        if direction is None:
+            direction = np.array([1, 0, 0])
         vector3d = Vector3D(start, direction, c)
         vector3d.add_artist(self)
         return vector3d
 
-    def plot_basis(self, R=None, p=np.zeros(3), s=1.0, strict_check=True):
+    def plot_basis(self, R=None, p=None, s=1.0, strict_check=True):
         """Plot basis.
 
         Parameters
@@ -313,6 +315,8 @@ class Figure:
         Frame : frame
             New frame.
         """
+        if p is None:
+            p = np.zeros(3)
         if R is None:
             R = np.eye(3)
         R = pr.check_matrix(R, strict_check=strict_check)
@@ -385,7 +389,7 @@ class Figure:
         trajectory.add_artist(self)
         return trajectory
 
-    def plot_sphere(self, radius=1.0, A2B=np.eye(4), resolution=20, c=None):
+    def plot_sphere(self, radius=1.0, A2B=None, resolution=20, c=None):
         """Plot sphere.
 
         Parameters
@@ -411,11 +415,13 @@ class Figure:
         sphere : Sphere
             New sphere.
         """
+        if A2B is None:
+            A2B = np.eye(4)
         sphere = Sphere(radius, A2B, resolution, c)
         sphere.add_artist(self)
         return sphere
 
-    def plot_box(self, size=np.ones(3), A2B=np.eye(4), c=None):
+    def plot_box(self, size=None, A2B=None, c=None):
         """Plot box.
 
         Parameters
@@ -434,6 +440,10 @@ class Figure:
         box : Box
             New box.
         """
+        if size is None:
+            size = np.ones(3)
+        if A2B is None:
+            A2B = np.eye(4)
         box = Box(size, A2B, c)
         box.add_artist(self)
         return box
@@ -442,7 +452,7 @@ class Figure:
         self,
         length=2.0,
         radius=1.0,
-        A2B=np.eye(4),
+        A2B=None,
         resolution=20,
         split=4,
         c=None,
@@ -475,11 +485,13 @@ class Figure:
         cylinder : Cylinder
             New cylinder.
         """
+        if A2B is None:
+            A2B = np.eye(4)
         cylinder = Cylinder(length, radius, A2B, resolution, split, c)
         cylinder.add_artist(self)
         return cylinder
 
-    def plot_mesh(self, filename, A2B=np.eye(4), s=np.ones(3), c=None):
+    def plot_mesh(self, filename, A2B=None, s=None, c=None):
         """Plot mesh.
 
         Parameters
@@ -501,13 +513,15 @@ class Figure:
         mesh : Mesh
             New mesh.
         """
+        if A2B is None:
+            A2B = np.eye(4)
+        if s is None:
+            s = np.ones(3)
         mesh = Mesh(filename, A2B, s, c)
         mesh.add_artist(self)
         return mesh
 
-    def plot_ellipsoid(
-        self, radii=np.ones(3), A2B=np.eye(4), resolution=20, c=None
-    ):
+    def plot_ellipsoid(self, radii=None, A2B=None, resolution=20, c=None):
         """Plot ellipsoid.
 
         Parameters
@@ -533,13 +547,15 @@ class Figure:
         ellipsoid : Ellipsoid
             New ellipsoid.
         """
+        if radii is None:
+            radii = np.ones(3)
+        if A2B is None:
+            A2B = np.eye(4)
         ellipsoid = Ellipsoid(radii, A2B, resolution, c)
         ellipsoid.add_artist(self)
         return ellipsoid
 
-    def plot_capsule(
-        self, height=1, radius=1, A2B=np.eye(4), resolution=20, c=None
-    ):
+    def plot_capsule(self, height=1, radius=1, A2B=None, resolution=20, c=None):
         """Plot capsule.
 
         A capsule is the volume covered by a sphere moving along a line
@@ -572,13 +588,13 @@ class Figure:
         capsule : Capsule
             New capsule.
         """
+        if A2B is None:
+            A2B = np.eye(4)
         capsule = Capsule(height, radius, A2B, resolution, c)
         capsule.add_artist(self)
         return capsule
 
-    def plot_cone(
-        self, height=1, radius=1, A2B=np.eye(4), resolution=20, c=None
-    ):
+    def plot_cone(self, height=1, radius=1, A2B=None, resolution=20, c=None):
         """Plot cone.
 
         Parameters
@@ -603,13 +619,15 @@ class Figure:
         cone : Cone
             New cone.
         """
+        if A2B is None:
+            A2B = np.eye(4)
         cone = Cone(height, radius, A2B, resolution, c)
         cone.add_artist(self)
         return cone
 
     def plot_plane(
         self,
-        normal=np.array([0.0, 0.0, 1.0]),
+        normal=None,
         d=None,
         point_in_plane=None,
         s=1.0,
@@ -639,6 +657,8 @@ class Figure:
         plane : Plane
             New plane.
         """
+        if normal is None:
+            normal = np.array([0.0, 0.0, 1.0])
         plane = Plane(normal, d, point_in_plane, s, c)
         plane.add_artist(self)
         return plane

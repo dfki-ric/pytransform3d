@@ -187,9 +187,11 @@ class Vector3D(Artist):
         representing red, green, and blue respectively.
     """
 
-    def __init__(
-        self, start=np.zeros(3), direction=np.array([1, 0, 0]), c=(0, 0, 0)
-    ):
+    def __init__(self, start=None, direction=None, c=(0, 0, 0)):
+        if start is None:
+            start = np.zeros(3)
+        if direction is None:
+            direction = np.array([1, 0, 0])
         self.vector = o3d.geometry.TriangleMesh.create_arrow(
             cylinder_radius=0.035,
             cone_radius=0.07,
@@ -393,7 +395,9 @@ class Sphere(Artist):
         Color
     """
 
-    def __init__(self, radius=1.0, A2B=np.eye(4), resolution=20, c=None):
+    def __init__(self, radius=1.0, A2B=None, resolution=20, c=None):
+        if A2B is None:
+            A2B = np.eye(4)
         self.sphere = o3d.geometry.TriangleMesh.create_sphere(
             radius, resolution
         )
@@ -449,7 +453,11 @@ class Box(Artist):
         Color
     """
 
-    def __init__(self, size=np.ones(3), A2B=np.eye(4), c=None):
+    def __init__(self, size=None, A2B=None, c=None):
+        if size is None:
+            size = np.ones(3)
+        if A2B is None:
+            A2B = np.eye(4)
         self.half_size = np.asarray(size) / 2.0
         width, height, depth = size
         self.box = o3d.geometry.TriangleMesh.create_box(width, height, depth)
@@ -524,11 +532,13 @@ class Cylinder(Artist):
         self,
         length=2.0,
         radius=1.0,
-        A2B=np.eye(4),
+        A2B=None,
         resolution=20,
         split=4,
         c=None,
     ):
+        if A2B is None:
+            A2B = np.eye(4)
         self.cylinder = o3d.geometry.TriangleMesh.create_cylinder(
             radius=radius, height=length, resolution=resolution, split=split
         )
@@ -590,9 +600,11 @@ class Mesh(Artist):
         Compute convex hull of mesh.
     """
 
-    def __init__(
-        self, filename, A2B=np.eye(4), s=np.ones(3), c=None, convex_hull=False
-    ):
+    def __init__(self, filename, A2B=None, s=None, c=None, convex_hull=False):
+        if A2B is None:
+            A2B = np.eye(4)
+        if s is None:
+            s = np.ones(3)
         mesh = load_mesh(filename)
         if convex_hull:
             mesh.convex_hull()
@@ -660,7 +672,9 @@ class Ellipsoid(Artist):
         Color
     """
 
-    def __init__(self, radii, A2B=np.eye(4), resolution=20, c=None):
+    def __init__(self, radii, A2B=None, resolution=20, c=None):
+        if A2B is None:
+            A2B = np.eye(4)
         self.ellipsoid = o3d.geometry.TriangleMesh.create_sphere(
             1.0, resolution
         )
@@ -732,9 +746,9 @@ class Capsule(Artist):
         Color
     """
 
-    def __init__(
-        self, height=1, radius=1, A2B=np.eye(4), resolution=20, c=None
-    ):
+    def __init__(self, height=1, radius=1, A2B=None, resolution=20, c=None):
+        if A2B is None:
+            A2B = np.eye(4)
         self.capsule = o3d.geometry.TriangleMesh.create_sphere(
             radius, resolution
         )
@@ -800,9 +814,9 @@ class Cone(Artist):
         Color
     """
 
-    def __init__(
-        self, height=1, radius=1, A2B=np.eye(4), resolution=20, c=None
-    ):
+    def __init__(self, height=1, radius=1, A2B=None, resolution=20, c=None):
+        if A2B is None:
+            A2B = np.eye(4)
         self.cone = o3d.geometry.TriangleMesh.create_cone(
             radius, height, resolution
         )
@@ -872,12 +886,14 @@ class Plane(Artist):
 
     def __init__(
         self,
-        normal=np.array([0.0, 0.0, 1.0]),
+        normal=None,
         d=None,
         point_in_plane=None,
         s=1.0,
         c=None,
     ):
+        if normal is None:
+            normal = np.array([0.0, 0.0, 1.0])
         self.triangles = np.array(
             [
                 [0, 1, 2],

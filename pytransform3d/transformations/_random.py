@@ -7,9 +7,7 @@ from ._transform import check_transform
 from ..rotations import norm_vector
 
 
-def random_transform(
-    rng=np.random.default_rng(0), mean=np.eye(4), cov=np.eye(6)
-):
+def random_transform(rng=np.random.default_rng(0), mean=None, cov=None):
     r"""Generate random transform.
 
     Generate :math:`\Delta \boldsymbol{T}_{B_{i+1}{B_i}}
@@ -38,6 +36,10 @@ def random_transform(
     A2B : array, shape (4, 4)
         Random transform from frame A to frame B
     """
+    if mean is None:
+        mean = np.eye(4)
+    if cov is None:
+        cov = np.eye(6)
     mean = check_transform(mean)
     Stheta = random_exponential_coordinates(rng=rng, cov=cov)
     delta = transform_from_exponential_coordinates(Stheta)
@@ -69,7 +71,7 @@ def random_screw_axis(rng=np.random.default_rng(0)):
     return np.hstack((omega, v))
 
 
-def random_exponential_coordinates(rng=np.random.default_rng(0), cov=np.eye(6)):
+def random_exponential_coordinates(rng=np.random.default_rng(0), cov=None):
     r"""Generate random exponential coordinates.
 
     Each component of Stheta will be sampled from a standard normal
@@ -95,4 +97,6 @@ def random_exponential_coordinates(rng=np.random.default_rng(0), cov=np.eye(6)):
         will be represented by a negative screw axis instead. This is relevant
         if you want to recover theta from exponential coordinates.
     """
+    if cov is None:
+        cov = np.eye(6)
     return rng.multivariate_normal(mean=np.zeros(6), cov=cov)

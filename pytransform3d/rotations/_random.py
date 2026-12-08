@@ -104,7 +104,7 @@ def random_quaternion(rng=np.random.default_rng(0)):
     return norm_vector(rng.standard_normal(size=4))
 
 
-def random_matrix(rng=np.random.default_rng(0), mean=np.eye(3), cov=np.eye(3)):
+def random_matrix(rng=np.random.default_rng(0), mean=None, cov=None):
     r"""Generate random rotation matrix.
 
     Generate :math:`\Delta \boldsymbol{R}_{B_{i+1}{B_i}}
@@ -133,6 +133,10 @@ def random_matrix(rng=np.random.default_rng(0), mean=np.eye(3), cov=np.eye(3)):
     R : array, shape (3, 3)
         Rotation matrix
     """
+    if mean is None:
+        mean = np.eye(3)
+    if cov is None:
+        cov = np.eye(3)
     mean = check_matrix(mean)
     a = rng.multivariate_normal(mean=np.zeros(3), cov=cov)
     delta = matrix_from_compact_axis_angle(a)

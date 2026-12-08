@@ -13,8 +13,8 @@ from ..transformations import transform
 
 def plot_box(
     ax=None,
-    size=np.ones(3),
-    A2B=np.eye(4),
+    size=None,
+    A2B=None,
     ax_s=1,
     wireframe=True,
     color="k",
@@ -54,6 +54,10 @@ def plot_box(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if size is None:
+        size = np.ones(3)
+    if A2B is None:
+        A2B = np.eye(4)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -114,7 +118,7 @@ def plot_box(
 def plot_sphere(
     ax=None,
     radius=1.0,
-    p=np.zeros(3),
+    p=None,
     ax_s=1,
     wireframe=True,
     n_steps=20,
@@ -158,6 +162,8 @@ def plot_sphere(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if p is None:
+        p = np.zeros(3)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -185,13 +191,13 @@ def plot_sphere(
 
 def plot_spheres(
     ax=None,
-    radius=np.ones(1),
-    p=np.zeros((1, 3)),
+    radius=None,
+    p=None,
     ax_s=1,
     wireframe=True,
     n_steps=20,
-    alpha=np.ones(1),
-    color=np.zeros((1, 3)),
+    alpha=None,
+    color=None,
     linewidth=1.0,
 ):
     """Plot multiple spheres.
@@ -230,6 +236,14 @@ def plot_spheres(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if radius is None:
+        radius = np.ones(1)
+    if p is None:
+        p = np.zeros((1, 3))
+    if alpha is None:
+        alpha = np.ones(1)
+    if color is None:
+        color = np.zeros((1, 3))
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -271,7 +285,7 @@ def plot_cylinder(
     length=1.0,
     radius=1.0,
     thickness=0.0,
-    A2B=np.eye(4),
+    A2B=None,
     ax_s=1,
     wireframe=True,
     n_steps=100,
@@ -330,6 +344,8 @@ def plot_cylinder(
     ValueError
         If thickness is <= 0
     """
+    if A2B is None:
+        A2B = np.eye(4)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -381,8 +397,8 @@ def plot_cylinder(
 def plot_mesh(
     ax=None,
     filename=None,
-    A2B=np.eye(4),
-    s=np.array([1.0, 1.0, 1.0]),
+    A2B=None,
+    s=None,
     ax_s=1,
     wireframe=False,
     convex_hull=False,
@@ -433,6 +449,10 @@ def plot_mesh(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if A2B is None:
+        A2B = np.eye(4)
+    if s is None:
+        s = np.array([1.0, 1.0, 1.0])
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -467,8 +487,8 @@ def plot_mesh(
 
 def plot_ellipsoid(
     ax=None,
-    radii=np.ones(3),
-    A2B=np.eye(4),
+    radii=None,
+    A2B=None,
     ax_s=1,
     wireframe=True,
     n_steps=20,
@@ -512,6 +532,10 @@ def plot_ellipsoid(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if radii is None:
+        radii = np.ones(3)
+    if A2B is None:
+        A2B = np.eye(4)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -543,7 +567,7 @@ def plot_ellipsoid(
 
 def plot_capsule(
     ax=None,
-    A2B=np.eye(4),
+    A2B=None,
     height=1.0,
     radius=1.0,
     ax_s=1,
@@ -594,6 +618,8 @@ def plot_capsule(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if A2B is None:
+        A2B = np.eye(4)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -627,7 +653,7 @@ def plot_cone(
     ax=None,
     height=1.0,
     radius=1.0,
-    A2B=np.eye(4),
+    A2B=None,
     ax_s=1,
     wireframe=True,
     n_steps=20,
@@ -674,6 +700,8 @@ def plot_cone(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if A2B is None:
+        A2B = np.eye(4)
     if ax is None:
         ax = make_3d_axis(ax_s)
 

@@ -11,7 +11,7 @@ from ._utils import perpendicular_to_vectors, angle_between_vectors
 
 
 def plot_basis(
-    ax=None, R=None, p=np.zeros(3), s=1.0, ax_s=1, strict_check=True, **kwargs
+    ax=None, R=None, p=None, s=1.0, ax_s=1, strict_check=True, **kwargs
 ):
     """Plot basis of a rotation matrix.
 
@@ -44,6 +44,8 @@ def plot_basis(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if p is None:
+        p = np.zeros(3)
     from ..plot_utils import make_3d_axis, Frame
 
     if ax is None:

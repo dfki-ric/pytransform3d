@@ -5,8 +5,8 @@ from typing import Union
 
 def plot_box(
     ax: Union[None, Axes3D] = ...,
-    size: npt.ArrayLike = ...,
-    A2B: npt.ArrayLike = ...,
+    size: Union[npt.ArrayLike, None] = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     color: str = ...,
@@ -16,7 +16,7 @@ def plot_box(
 def plot_sphere(
     ax: Union[None, Axes3D] = ...,
     radius: float = ...,
-    p: npt.ArrayLike = ...,
+    p: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     n_steps: int = ...,
@@ -26,13 +26,13 @@ def plot_sphere(
 ) -> Axes3D: ...
 def plot_spheres(
     ax: Union[None, Axes3D] = ...,
-    radius: npt.ArrayLike = ...,
-    p: npt.ArrayLike = ...,
+    radius: Union[npt.ArrayLike, None] = ...,
+    p: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     n_steps: int = ...,
-    alpha: npt.ArrayLike = ...,
-    color: npt.ArrayLike = ...,
+    alpha: Union[npt.ArrayLike, None] = ...,
+    color: Union[npt.ArrayLike, None] = ...,
     linewidth: float = ...,
 ) -> Axes3D: ...
 def plot_cylinder(
@@ -40,7 +40,7 @@ def plot_cylinder(
     length: float = ...,
     radius: float = ...,
     thickness: float = ...,
-    A2B: npt.ArrayLike = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     n_steps: int = ...,
@@ -51,8 +51,8 @@ def plot_cylinder(
 def plot_mesh(
     ax: Union[None, Axes3D] = ...,
     filename: Union[None, str] = ...,
-    A2B: npt.ArrayLike = ...,
-    s: npt.ArrayLike = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
+    s: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     convex_hull: bool = ...,
@@ -62,8 +62,8 @@ def plot_mesh(
 ) -> Axes3D: ...
 def plot_ellipsoid(
     ax: Union[None, Axes3D] = ...,
-    radii: npt.ArrayLike = ...,
-    A2B: npt.ArrayLike = ...,
+    radii: Union[npt.ArrayLike, None] = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     n_steps: int = ...,
@@ -73,7 +73,7 @@ def plot_ellipsoid(
 ) -> Axes3D: ...
 def plot_capsule(
     ax: Union[None, Axes3D] = ...,
-    A2B: npt.ArrayLike = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
     height: float = ...,
     radius: float = ...,
     ax_s: float = ...,
@@ -87,7 +87,7 @@ def plot_cone(
     ax: Union[None, Axes3D] = ...,
     height: float = ...,
     radius: float = ...,
-    A2B: npt.ArrayLike = ...,
+    A2B: Union[npt.ArrayLike, None] = ...,
     ax_s: float = ...,
     wireframe: bool = ...,
     n_steps: int = ...,

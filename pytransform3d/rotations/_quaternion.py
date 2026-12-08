@@ -208,7 +208,7 @@ def assert_quaternion_equal(q1, q2, *args, **kwargs):
         assert_array_almost_equal(q1, -q2, *args, **kwargs)
 
 
-def quaternion_integrate(Qd, q0=np.array([1.0, 0.0, 0.0, 0.0]), dt=1.0):
+def quaternion_integrate(Qd, q0=None, dt=1.0):
     """Integrate angular velocities to quaternions.
 
      Angular velocities are given in global frame and will be left-multiplied
@@ -231,6 +231,8 @@ def quaternion_integrate(Qd, q0=np.array([1.0, 0.0, 0.0, 0.0]), dt=1.0):
     Q : array-like, shape (n_steps, 4)
         Quaternions to represent rotations: (w, x, y, z)
     """
+    if q0 is None:
+        q0 = np.array([1.0, 0.0, 0.0, 0.0])
     Q = np.empty((len(Qd), 4))
     Q[0] = q0
     for t in range(1, len(Qd)):

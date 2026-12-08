@@ -6,7 +6,7 @@ from typing import Union
 def plot_basis(
     ax: Union[None, Axes3D] = ...,
     R: Union[None, npt.ArrayLike] = ...,
-    p: npt.ArrayLike = ...,
+    p: Union[npt.ArrayLike, None] = ...,
     s: float = ...,
     ax_s: float = ...,
     strict_check: bool = ...,

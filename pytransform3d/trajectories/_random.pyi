@@ -1,3 +1,4 @@
+from typing import Union
 import numpy as np
 import numpy.typing as npt
 
@@ -5,9 +6,9 @@ def random_trajectories(
     rng: np.random.Generator = ...,
     n_trajectories: int = ...,
     n_steps: int = ...,
-    start: npt.ArrayLike = ...,
-    goal: npt.ArrayLike = ...,
-    scale: npt.ArrayLike = ...,
+    start: Union[npt.ArrayLike, None] = ...,
+    goal: Union[npt.ArrayLike, None] = ...,
+    scale: Union[npt.ArrayLike, None] = ...,
 ) -> np.ndarray: ...
 def _linear_movement(
     start: npt.ArrayLike, goal: npt.ArrayLike, n_steps: int, dt: float

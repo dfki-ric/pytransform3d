@@ -51,14 +51,14 @@ class Figure:
     ): ...
     def plot_vector(
         self,
-        start: npt.ArrayLike = ...,
-        direction: npt.ArrayLike = ...,
+        start: Union[npt.ArrayLike, None] = ...,
+        direction: Union[npt.ArrayLike, None] = ...,
         c: npt.ArrayLike = ...,
     ): ...
     def plot_basis(
         self,
         R: Union[None, npt.ArrayLike] = ...,
-        p: npt.ArrayLike = ...,
+        p: Union[npt.ArrayLike, None] = ...,
         s: float = ...,
         strict_check: bool = ...,
     ) -> Frame: ...
@@ -79,21 +79,21 @@ class Figure:
     def plot_sphere(
         self,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Sphere: ...
     def plot_box(
         self,
-        size: npt.ArrayLike = ...,
-        A2B: npt.ArrayLike = ...,
+        size: Union[npt.ArrayLike, None] = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Box: ...
     def plot_cylinder(
         self,
         length: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         split: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
@@ -101,14 +101,14 @@ class Figure:
     def plot_mesh(
         self,
         filename: str,
-        A2B: npt.ArrayLike = ...,
-        s: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
+        s: Union[npt.ArrayLike, None] = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Mesh: ...
     def plot_ellipsoid(
         self,
-        radii: npt.ArrayLike = ...,
-        A2B: npt.ArrayLike = ...,
+        radii: Union[npt.ArrayLike, None] = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Ellipsoid: ...
@@ -116,7 +116,7 @@ class Figure:
         self,
         height: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Capsule: ...
@@ -124,13 +124,13 @@ class Figure:
         self,
         height: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ) -> Cone: ...
     def plot_plane(
         self,
-        normal: npt.ArrayLike = ...,
+        normal: Union[npt.ArrayLike, None] = ...,
         d: Union[None, float] = ...,
         point_in_plane: Union[None, npt.ArrayLike] = ...,
         s: float = ...,

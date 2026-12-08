@@ -64,8 +64,8 @@ def plot_transform(
 
 def plot_screw(
     ax=None,
-    q=np.zeros(3),
-    s_axis=np.array([1.0, 0.0, 0.0]),
+    q=None,
+    s_axis=None,
     h=1.0,
     theta=1.0,
     A2B=None,
@@ -114,6 +114,10 @@ def plot_screw(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if q is None:
+        q = np.zeros(3)
+    if s_axis is None:
+        s_axis = np.array([1.0, 0.0, 0.0])
     from ..plot_utils import make_3d_axis, Arrow3D
     from ..rotations import (
         vector_projection,

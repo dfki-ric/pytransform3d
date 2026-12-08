@@ -21,9 +21,9 @@ def random_trajectories(
     rng=np.random.default_rng(0),
     n_trajectories=10,
     n_steps=101,
-    start=np.eye(4),
-    goal=np.eye(4),
-    scale=100.0 * np.ones(6),
+    start=None,
+    goal=None,
+    scale=None,
 ):
     """Generate random trajectories.
 
@@ -60,6 +60,12 @@ def random_trajectories(
     trajectories : array, shape (n_trajectories, n_steps, 4, 4)
         Random trajectories between start and goal.
     """
+    if start is None:
+        start = np.eye(4)
+    if goal is None:
+        goal = np.eye(4)
+    if scale is None:
+        scale = 100.0 * np.ones(6)
     dt = 1.0 / (n_steps - 1)
     linear_component = _linear_movement(start, goal, n_steps, dt)
 

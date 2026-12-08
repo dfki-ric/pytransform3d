@@ -14,8 +14,8 @@ def plot_transform(
 ) -> Axes3D: ...
 def plot_screw(
     ax: Union[None, Axes3D] = ...,
-    q: npt.ArrayLike = ...,
-    s_axis: npt.ArrayLike = ...,
+    q: Union[npt.ArrayLike, None] = ...,
+    s_axis: Union[npt.ArrayLike, None] = ...,
     h: float = ...,
     theta: float = ...,
     A2B: Union[None, npt.ArrayLike] = ...,

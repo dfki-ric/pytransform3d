@@ -36,8 +36,8 @@ class PointCollection3D(Artist):
 class Vector3D(Artist):
     def __init__(
         self,
-        start: npt.ArrayLike = ...,
-        direction: npt.ArrayLike = ...,
+        start: Union[npt.ArrayLike, None] = ...,
+        direction: Union[npt.ArrayLike, None] = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
     def set_data(
@@ -73,7 +73,7 @@ class Sphere(Artist):
     def __init__(
         self,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
@@ -84,8 +84,8 @@ class Sphere(Artist):
 class Box(Artist):
     def __init__(
         self,
-        size: npt.ArrayLike = ...,
-        A2B: npt.ArrayLike = ...,
+        size: Union[npt.ArrayLike, None] = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
     def set_data(self, A2B: npt.ArrayLike): ...
@@ -97,7 +97,7 @@ class Cylinder(Artist):
         self,
         length: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         split: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
@@ -110,8 +110,8 @@ class Mesh(Artist):
     def __init__(
         self,
         filename: str,
-        A2B: npt.ArrayLike = ...,
-        s: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
+        s: Union[npt.ArrayLike, None] = ...,
         c: Union[None, npt.ArrayLike] = ...,
         convex_hull: bool = ...,
     ): ...
@@ -123,7 +123,7 @@ class Ellipsoid(Artist):
     def __init__(
         self,
         radii: npt.ArrayLike,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
@@ -136,7 +136,7 @@ class Capsule(Artist):
         self,
         height: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
@@ -149,7 +149,7 @@ class Cone(Artist):
         self,
         height: float = ...,
         radius: float = ...,
-        A2B: npt.ArrayLike = ...,
+        A2B: Union[npt.ArrayLike, None] = ...,
         resolution: int = ...,
         c: Union[None, npt.ArrayLike] = ...,
     ): ...
@@ -160,7 +160,7 @@ class Cone(Artist):
 class Plane(Artist):
     def __init__(
         self,
-        normal: npt.ArrayLike = ...,
+        normal: Union[npt.ArrayLike, None] = ...,
         d: Union[None, float] = ...,
         point_in_plane: Union[None, npt.ArrayLike] = ...,
         s: float = ...,

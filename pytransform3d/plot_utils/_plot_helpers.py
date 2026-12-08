@@ -9,8 +9,8 @@ from ..rotations import unitx, unitz, perpendicular_to_vectors, norm_vector
 
 def plot_vector(
     ax=None,
-    start=np.zeros(3),
-    direction=np.array([1, 0, 0]),
+    start=None,
+    direction=None,
     s=1.0,
     arrowstyle="simple",
     ax_s=1,
@@ -49,6 +49,10 @@ def plot_vector(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if start is None:
+        start = np.zeros(3)
+    if direction is None:
+        direction = np.array([1, 0, 0])
     if ax is None:
         ax = make_3d_axis(ax_s)
 
@@ -67,8 +71,8 @@ def plot_vector(
 
 def plot_length_variable(
     ax=None,
-    start=np.zeros(3),
-    end=np.ones(3),
+    start=None,
+    end=None,
     name="l",
     above=False,
     ax_s=1,
@@ -108,6 +112,10 @@ def plot_length_variable(
     ax : Matplotlib 3d axis
         New or old axis
     """
+    if start is None:
+        start = np.zeros(3)
+    if end is None:
+        end = np.ones(3)
     if ax is None:
         ax = make_3d_axis(ax_s)
 
