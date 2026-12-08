@@ -359,7 +359,10 @@ def test_batch_concatenate_dual_quaternions_2dims():
 
     dqs_result = ptr.batch_concatenate_dual_quaternions(dqs1, dqs2)
     for dq_result, dq1, dq2 in zip(
-        dqs_result.reshape(-1, 8), dqs1.reshape(-1, 8), dqs2.reshape(-1, 8), strict=False
+        dqs_result.reshape(-1, 8),
+        dqs1.reshape(-1, 8),
+        dqs2.reshape(-1, 8),
+        strict=False,
     ):
         assert_array_almost_equal(
             pt.concatenate_dual_quaternions(dq1, dq2), dq_result
@@ -388,7 +391,10 @@ def test_batch_dual_quaternion_vector_product_2dims():
     V_transformed = ptr.batch_dq_prod_vector(dqs, V)
     assert V_transformed.shape == (3, 4, 3)
     for v_t, dq, v in zip(
-        V_transformed.reshape(-1, 3), dqs.reshape(-1, 8), V.reshape(-1, 3), strict=False
+        V_transformed.reshape(-1, 3),
+        dqs.reshape(-1, 8),
+        V.reshape(-1, 3),
+        strict=False,
     ):
         assert_array_almost_equal(v_t, pt.dq_prod_vector(dq, v))
 
@@ -572,7 +578,8 @@ def test_screw_parameters_from_dual_quaternions():
         s_axes.reshape(10, -1),
         hs.reshape(10),
         thetas.reshape(10),
-        dqs.reshape(10, -1), strict=False,
+        dqs.reshape(10, -1),
+        strict=False,
     ):
         q2, s_axis2, h2, theta2 = pt.screw_parameters_from_dual_quaternion(dq)
         assert_array_almost_equal(q, q2)
@@ -685,7 +692,8 @@ def test_dual_quaternions_sclerp():
         dqs_start.reshape(-1, 8),
         dqs_end.reshape(-1, 8),
         ts.reshape(-1),
-        dqs_int.reshape(-1, 8), strict=False,
+        dqs_int.reshape(-1, 8),
+        strict=False,
     ):
         pt.assert_unit_dual_quaternion_equal(
             dq_int, pt.dual_quaternion_sclerp(dq_start, dq_end, t)

@@ -209,7 +209,10 @@ def test_dual_quaternion_sclerp_sign_ambiguity():
         for t in np.linspace(0, 1, n_steps)
     ]
     path_length = np.sum(
-        [np.linalg.norm(r - s) for r, s in zip(traj_q[:-1], traj_q[1:], strict=False)]
+        [
+            np.linalg.norm(r - s)
+            for r, s in zip(traj_q[:-1], traj_q[1:], strict=False)
+        ]
     )
 
     dq2 *= -1.0
@@ -220,7 +223,9 @@ def test_dual_quaternion_sclerp_sign_ambiguity():
     path_length_opposing = np.sum(
         [
             np.linalg.norm(r - s)
-            for r, s in zip(traj_q_opposing[:-1], traj_q_opposing[1:], strict=False)
+            for r, s in zip(
+                traj_q_opposing[:-1], traj_q_opposing[1:], strict=False
+            )
         ]
     )
 
