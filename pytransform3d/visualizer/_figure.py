@@ -55,6 +55,12 @@ class Figure:
     with_key_callbacks : bool, optional (default: False)
         Creates a visualizer that allows to register callbacks
         for keys.
+
+    Raises
+    ------
+    RuntimeError
+        If Open3D cannot create the window or its OpenGL context, e.g., in a
+        Wayland session or without a display.
     """
 
     def __init__(
@@ -68,9 +74,16 @@ class Figure:
             self.visualizer = o3d.visualization.VisualizerWithKeyCallback()
         else:
             self.visualizer = o3d.visualization.Visualizer()
-        self.visualizer.create_window(
+        window_created = self.visualizer.create_window(
             window_name=window_name, width=width, height=height
         )
+        if not window_created or self.visualizer.get_view_control() is None:
+            raise RuntimeError(
+                "Could not create the Open3D window with an OpenGL context. "
+                "In a Wayland session, run Open3D through XWayland by setting "
+                "the environment variable XDG_SESSION_TYPE=x11. Without a "
+                "display, use a virtual one, e.g., with xvfb-run."
+            )
 
     def add_geometry(self, geometry: o3d.geometry.Geometry3D):
         """Add geometry to visualizer.
