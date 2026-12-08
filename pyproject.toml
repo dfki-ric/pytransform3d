@@ -1,3 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytransform3d"
+dynamic = ["version"]
+description = "3D transformations for Python"
+readme = "README.md"
+authors = [{ name = "Alexander Fabisch", email = "afabisch@googlemail.com" }]
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["numpy", "scipy", "matplotlib", "lxml"]
+
+[project.optional-dependencies]
+all = ["pydot", "trimesh", "pycollada", "open3d"]
+doc = [
+    "numpydoc",
+    "sphinx",
+    "sphinx-gallery",
+    "pydata-sphinx-theme",
+    "sphinxcontrib.video",
+]
+test = ["pytest", "pytest-cov"]
+
+[project.urls]
+Homepage = "https://github.com/dfki-ric/pytransform3d"
+
+[tool.setuptools.dynamic]
+version = { attr = "pytransform3d.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pytransform3d", "pytransform3d.*"]
+namespaces = false  # test directories are not packages
+
+[tool.setuptools.package-data]
+"*" = ["py.typed", "*.pyi"]
+
+[tool.pytest.ini_options]
+addopts = "--cov-config=.coveragerc --cov=pytransform3d --cov-report html -W ignore::DeprecationWarning"
+testpaths = ["pytransform3d"]
+
 [tool.black]
 line-length = 80
 target-version = ["py310", "py311", "py312", "py313"]
