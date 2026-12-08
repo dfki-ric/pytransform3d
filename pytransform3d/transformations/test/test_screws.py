@@ -382,6 +382,14 @@ def test_conversions_between_screw_axis_and_exponential_coordinates():
     assert_array_almost_equal(S, S2)
     assert pytest.approx(theta) == theta2
 
+    # Rotational noise of a pure translation must not be scaled up
+    for v_norm in [1.0, 1e-3, 1e-6]:
+        Stheta = np.array([1e-16, 0.0, 0.0, v_norm, 0.0, 0.0])
+        S2, theta2 = pt.screw_axis_from_exponential_coordinates(Stheta)
+        assert_array_almost_equal(S2, [0.0, 0.0, 0.0, 1.0, 0.0, 0.0])
+        assert pytest.approx(v_norm) == theta2
+        pt.check_screw_axis(S2)
+
     rng = np.random.default_rng(33)
     for _ in range(5):
         S = pt.random_screw_axis(rng)
@@ -439,6 +447,18 @@ def test_conversions_between_screw_matrix_and_transform_log():
     S_mat2, theta2 = pt.screw_matrix_from_transform_log(transform_log)
     assert_array_almost_equal(S_mat, S_mat2)
     assert pytest.approx(theta) == theta2
+
+    # Rotational noise of a pure translation must not be scaled up
+    S_mat = np.zeros((4, 4))
+    S_mat[0, 3] = 1.0
+    for v_norm in [1.0, 1e-3, 1e-6]:
+        transform_log = pt.transform_log_from_exponential_coordinates(
+            [1e-16, 0.0, 0.0, v_norm, 0.0, 0.0]
+        )
+        S_mat2, theta2 = pt.screw_matrix_from_transform_log(transform_log)
+        assert_array_almost_equal(S_mat, S_mat2)
+        assert pytest.approx(v_norm) == theta2
+        pt.check_screw_matrix(S_mat2)
 
     rng = np.random.default_rng(65)
     for _ in range(5):

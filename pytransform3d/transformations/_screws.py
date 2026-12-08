@@ -583,9 +583,11 @@ def screw_axis_from_exponential_coordinates(Stheta):
     v_theta = Stheta[3:]
     theta = np.linalg.norm(omega_theta)
     if theta < np.finfo(float).eps:
+        # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(v_theta)
-    if theta < np.finfo(float).eps:
-        return np.zeros(6), 0.0
+        if theta < np.finfo(float).eps:
+            return np.zeros(6), 0.0
+        return np.concatenate((np.zeros(3), v_theta / theta)), theta
     return Stheta / theta, theta
 
 
@@ -740,10 +742,14 @@ def screw_matrix_from_transform_log(transform_log):
         [transform_log[2, 1], transform_log[0, 2], transform_log[1, 0]]
     )
     theta = np.linalg.norm(omega)
-    if abs(theta) < np.finfo(float).eps:
+    if theta < np.finfo(float).eps:
+        # Pure translation: drop rotational noise, 1 / theta would amplify it
         theta = np.linalg.norm(transform_log[:3, 3])
-    if abs(theta) < np.finfo(float).eps:
-        return np.zeros((4, 4)), 0.0
+        screw_matrix = np.zeros((4, 4))
+        if theta < np.finfo(float).eps:
+            return screw_matrix, 0.0
+        screw_matrix[:3, 3] = transform_log[:3, 3] / theta
+        return screw_matrix, theta
     return transform_log / theta, theta
 
 
