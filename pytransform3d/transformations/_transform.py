@@ -17,7 +17,7 @@ from ..rotations import (
 )
 
 
-def check_transform(A2B, strict_check=True, tolerance=1e-6):
+def check_transform(A2B, tolerance=2e-6, strict_check=True):
     """Input validation of transform.
 
     Parameters
@@ -25,13 +25,13 @@ def check_transform(A2B, strict_check=True, tolerance=1e-6):
     A2B : array-like, shape (4, 4)
         Transform from frame A to frame B
 
+    tolerance : float, optional (default: 2e-6)
+        Tolerance threshold for checks.
+
     strict_check : bool, optional (default: True)
         Raise a ValueError if the transformation matrix is not numerically
         close enough to a real transformation matrix. Otherwise we print a
         warning.
-
-    tolerance : float, optional (default: 1e-6)
-        Tolerance threshold for checks.
 
     Returns
     -------
@@ -42,7 +42,20 @@ def check_transform(A2B, strict_check=True, tolerance=1e-6):
     ------
     ValueError
         If input is invalid
+
+    TypeError
+        If tolerance is a bool or strict_check is not a bool, which usually
+        means that strict_check was passed as second positional argument
     """
+    if isinstance(tolerance, bool):
+        raise TypeError(
+            "tolerance must be a float, got a bool. Pass strict_check as a "
+            "keyword argument."
+        )
+    if not isinstance(strict_check, (bool, np.bool_)):
+        raise TypeError(
+            "strict_check must be a bool, got %s." % type(strict_check).__name__
+        )
     A2B = np.asarray(A2B, dtype=np.float64)
     if A2B.ndim != 2 or A2B.shape[0] != 4 or A2B.shape[1] != 4:
         raise ValueError(
@@ -63,7 +76,7 @@ def check_transform(A2B, strict_check=True, tolerance=1e-6):
     return A2B
 
 
-def transform_requires_renormalization(A2B, tolerance=1e-6):
+def transform_requires_renormalization(A2B, tolerance=2e-6):
     r"""Check if transformation matrix requires renormalization.
 
     This function will check if :math:`R R^T \approx I`.
@@ -74,7 +87,7 @@ def transform_requires_renormalization(A2B, tolerance=1e-6):
         Transform from frame A to frame B with a rotation matrix that should
         be orthonormal.
 
-    tolerance : float, optional (default: 1e-6)
+    tolerance : float, optional (default: 2e-6)
         Tolerance for check.
 
     Returns
@@ -496,7 +509,7 @@ def adjoint_from_transform(A2B, strict_check=True, check=True):
         Adjoint representation of transformation matrix
     """
     if check:
-        A2B = check_transform(A2B, strict_check)
+        A2B = check_transform(A2B, strict_check=strict_check)
 
     R = A2B[:3, :3]
     p = A2B[:3, 3]

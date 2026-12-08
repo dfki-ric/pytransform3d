@@ -32,7 +32,7 @@ def test_check_skew_symmetric_matrix():
         assert len(w) == 1
 
     V = pr.cross_product_matrix([0.0, 0.0, 3.0])
-    V[0, 1] += 2e-6
+    V[0, 1] += 3e-6
     with pytest.raises(
         ValueError,
         match="Expected skew-symmetric matrix, but it failed the test",

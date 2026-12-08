@@ -35,9 +35,14 @@ def test_check_matrix():
         assert len(w) == 1
 
     R = np.eye(3)
-    R[0, 0] += 1e-6
+    R[0, 0] += 2e-6
     with pytest.raises(ValueError, match="inversion by transposition"):
         pr.check_matrix(R)
+
+    # Rotation matrices with entries rounded to 6 decimals are accepted
+    rng = np.random.default_rng(0)
+    for _ in range(100):
+        pr.check_matrix(np.round(pr.random_matrix(rng), 6))
 
     R = np.array([[1, 0, 1e-16], [0, 1, 0], [0, 0, 1]])
     R2 = pr.check_matrix(R)
@@ -103,7 +108,7 @@ def test_matrix_requires_renormalization():
     assert pr.matrix_requires_renormalization(R)
 
     R = np.eye(3)
-    R[0, 0] += 1e-6
+    R[0, 0] += 2e-6
     assert pr.matrix_requires_renormalization(R)
 
     rng = np.random.default_rng(39232)

@@ -189,7 +189,7 @@ def check_exponential_coordinates(Stheta):
     return Stheta
 
 
-def check_screw_matrix(screw_matrix, tolerance=1e-6, strict_check=True):
+def check_screw_matrix(screw_matrix, tolerance=2e-6, strict_check=True):
     """Input validation for screw matrix.
 
     A screw matrix consists of the cross-product matrix of a rotation
@@ -220,7 +220,7 @@ def check_screw_matrix(screw_matrix, tolerance=1e-6, strict_check=True):
         A screw matrix consists of a cross-product matrix that represents an
         axis of rotation, a translation, and a row of zeros.
 
-    tolerance : float, optional (default: 1e-6)
+    tolerance : float, optional (default: 2e-6)
         Tolerance threshold for checks.
 
     strict_check : bool, optional (default: True)
@@ -276,7 +276,7 @@ def check_screw_matrix(screw_matrix, tolerance=1e-6, strict_check=True):
     return screw_matrix
 
 
-def check_transform_log(transform_log, tolerance=1e-6, strict_check=True):
+def check_transform_log(transform_log, tolerance=2e-6, strict_check=True):
     """Input validation for logarithm of transformation.
 
     The logarithm of a transformation :math:`\\left[\\mathcal{S}\\right]\\theta
@@ -288,7 +288,7 @@ def check_transform_log(transform_log, tolerance=1e-6, strict_check=True):
     transform_log : array-like, shape (4, 4)
         Matrix logarithm of transformation matrix: [S] * theta.
 
-    tolerance : float, optional (default: 1e-6)
+    tolerance : float, optional (default: 2e-6)
         Tolerance threshold for checks.
 
     strict_check : bool, optional (default: True)

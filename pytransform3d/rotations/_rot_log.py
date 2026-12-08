@@ -5,7 +5,7 @@ import warnings
 import numpy as np
 
 
-def check_skew_symmetric_matrix(V, tolerance=1e-6, strict_check=True):
+def check_skew_symmetric_matrix(V, tolerance=2e-6, strict_check=True):
     """Input validation of a skew-symmetric matrix.
 
     Check whether the transpose of the matrix is its negative:
@@ -19,7 +19,7 @@ def check_skew_symmetric_matrix(V, tolerance=1e-6, strict_check=True):
     V : array-like, shape (3, 3)
         Cross-product matrix
 
-    tolerance : float, optional (default: 1e-6)
+    tolerance : float, optional (default: 2e-6)
         Tolerance threshold for checks.
 
     strict_check : bool, optional (default: True)

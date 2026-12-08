@@ -36,11 +36,16 @@ def test_check_transform():
     pt.check_transform(A2B)
 
     A2B = np.eye(4)
-    A2B[3, 3] += 2e-6
+    A2B[3, 3] += 3e-6
     with pytest.raises(ValueError, match="homogeneous transformation matrix"):
         pt.check_transform(A2B)
     A2B[0, 0] += 1e-6
     pt.check_transform(A2B, tolerance=1e-5)
+
+    with pytest.raises(TypeError, match="tolerance must be a float"):
+        pt.check_transform(np.eye(4), False)
+    with pytest.raises(TypeError, match="strict_check must be a bool"):
+        pt.check_transform(np.eye(4), 1e-6, 1e-6)
 
     rng = np.random.default_rng(0)
     A2B = pt.random_transform(rng)

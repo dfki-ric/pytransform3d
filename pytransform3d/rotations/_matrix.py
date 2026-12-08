@@ -9,7 +9,7 @@ from ._axis_angle import compact_axis_angle
 from ._utils import norm_vector, perpendicular_to_vectors, vector_projection
 
 
-def check_matrix(R, tolerance=1e-6, strict_check=True):
+def check_matrix(R, tolerance=2e-6, strict_check=True):
     r"""Input validation of a rotation matrix.
 
     We check whether R multiplied by its inverse is approximately the identity
@@ -30,9 +30,11 @@ def check_matrix(R, tolerance=1e-6, strict_check=True):
     R : array-like, shape (3, 3)
         Rotation matrix
 
-    tolerance : float, optional (default: 1e-6)
-        Tolerance threshold for checks. Default tolerance is the same as in
-        assert_rotation_matrix(R).
+    tolerance : float, optional (default: 2e-6)
+        Tolerance threshold for checks. The default accepts any rotation
+        matrix with entries rounded to 6 decimals: rounding each entry by at
+        most eps changes each entry of R R^T by at most
+        2 sqrt(3) eps + 3 eps^2, which is about 1.73e-6 for eps = 5e-7.
 
     strict_check : bool, optional (default: True)
         Raise a ValueError if the rotation matrix is not numerically close
@@ -84,7 +86,7 @@ def check_matrix(R, tolerance=1e-6, strict_check=True):
     return R
 
 
-def matrix_requires_renormalization(R, tolerance=1e-6):
+def matrix_requires_renormalization(R, tolerance=2e-6):
     r"""Check if a rotation matrix needs renormalization.
 
     This function will check if :math:`R R^T \approx I`.
@@ -94,7 +96,7 @@ def matrix_requires_renormalization(R, tolerance=1e-6):
     R : array-like, shape (3, 3)
         Rotation matrix that should be orthonormal.
 
-    tolerance : float, optional (default: 1e-6)
+    tolerance : float, optional (default: 2e-6)
         Tolerance for check.
 
     Returns
