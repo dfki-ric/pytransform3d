@@ -263,7 +263,7 @@ def animation_callback(
 ):
     angle = 0.5 * np.cos(2.0 * np.pi * (0.5 + step / n_frames))
     thetas_t = angle * thetas
-    for joint_name, value in zip(joint_names, thetas_t, strict=False):
+    for joint_name, value in zip(joint_names, thetas_t, strict=True):
         tm.set_joint(joint_name, value)
     graph.set_data()
 
@@ -302,7 +302,7 @@ tm = ProbabilisticRobotKinematics(
 # define the joint angles,
 thetas = np.array([1, 1, 1, 0, 1, 0])
 current_thetas = -0.5 * thetas
-for joint_name, theta in zip(joint_names, current_thetas, strict=False):
+for joint_name, theta in zip(joint_names, current_thetas, strict=True):
     tm.set_joint(joint_name, theta)
 
 # %%

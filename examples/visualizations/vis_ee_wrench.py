@@ -104,7 +104,7 @@ def plot_screw(
             zip(
                 np.linspace(0, 2 * theta / np.pi, len(arc)),
                 np.linspace(0.0, 1.0, len(arc)),
-                strict=False,
+                strict=True,
             )
         ):
             t1, t2 = t
@@ -147,7 +147,7 @@ def plot_screw(
         # Transformation
         figure.plot(arc, c=[0, 0, 0])
 
-        for i, c in zip([0, -1], [[1, 0, 0], [0, 1, 0]], strict=False):
+        for i, c in zip([0, -1], [[1, 0, 0], [0, 1, 0]], strict=True):
             arc_bound = np.vstack((origin_projected_on_screw_axis, arc[i]))
             figure.plot(arc_bound, c=c)
 

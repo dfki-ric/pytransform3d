@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
@@ -208,12 +210,7 @@ def test_dual_quaternion_sclerp_sign_ambiguity():
         pt.dual_quaternion_sclerp(dq1, dq2, t)
         for t in np.linspace(0, 1, n_steps)
     ]
-    path_length = np.sum(
-        [
-            np.linalg.norm(r - s)
-            for r, s in zip(traj_q[:-1], traj_q[1:], strict=False)
-        ]
-    )
+    path_length = np.sum([np.linalg.norm(r - s) for r, s in pairwise(traj_q)])
 
     dq2 *= -1.0
     traj_q_opposing = [
@@ -221,12 +218,7 @@ def test_dual_quaternion_sclerp_sign_ambiguity():
         for t in np.linspace(0, 1, n_steps)
     ]
     path_length_opposing = np.sum(
-        [
-            np.linalg.norm(r - s)
-            for r, s in zip(
-                traj_q_opposing[:-1], traj_q_opposing[1:], strict=False
-            )
-        ]
+        [np.linalg.norm(r - s) for r, s in pairwise(traj_q_opposing)]
     )
 
     assert path_length_opposing == path_length

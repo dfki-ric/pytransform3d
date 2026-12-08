@@ -166,7 +166,7 @@ for i in range(6):
         ax = axes[i][j]
 
         for x, cov, color in zip(
-            [x1, x2, x3], [cov1, cov2, cov3], "rgb", strict=False
+            [x1, x2, x3], [cov1, cov2, cov3], "rgb", strict=True
         ):
             plot_error_ellipse(
                 ax,

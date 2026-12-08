@@ -1,5 +1,7 @@
 """Batch operations for quaternions."""
 
+from itertools import pairwise
+
 import numpy as np
 
 from ._axis_angle import norm_axis_angles
@@ -61,11 +63,7 @@ def smooth_quaternion_trajectory(Q, start_component_positive="x"):
     ).tolist()
     before_jump_indices.append(len(Q) - 1)
 
-    slices_to_correct = np.array(
-        list(
-            zip(before_jump_indices[:-1], before_jump_indices[1:], strict=False)
-        )
-    )[::2]
+    slices_to_correct = np.array(list(pairwise(before_jump_indices)))[::2]
     for i, j in slices_to_correct:
         Q[i + 1 : j + 1] *= -1.0
     return Q

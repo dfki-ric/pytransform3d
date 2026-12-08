@@ -149,8 +149,8 @@ class PointCollection3D(Artist):
             Points
         """
         P = np.copy(P)
-        for i, point, p, previous_p in zip(
-            range(len(self._P)), self._points, P, self._P, strict=False
+        for i, (point, p, previous_p) in enumerate(
+            zip(self._points, P, self._P, strict=True)
         ):
             if any(np.isnan(p)):
                 P[i] = previous_p

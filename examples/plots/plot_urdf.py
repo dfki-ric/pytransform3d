@@ -87,7 +87,7 @@ tm.load_urdf(COMPI_URDF)
 # their string names extracted from the URDF.
 joint_names = [f"joint{i}" for i in range(1, 7)]
 joint_angles = [0, 0.5, 0.5, 0, 0.5, 0]
-for name, angle in zip(joint_names, joint_angles, strict=False):
+for name, angle in zip(joint_names, joint_angles, strict=True):
     tm.set_joint(name, angle)
 
 # %%
