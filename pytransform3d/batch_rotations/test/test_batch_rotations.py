@@ -44,23 +44,24 @@ def test_norm_vectors_zero():
     assert_array_almost_equal(V_unit, V)
 
 
-@pytest.mark.parametrize(
-    "dtype", [bool, np.int8, np.uint8, np.int64, np.uint64]
-)
-@pytest.mark.parametrize("shape", [(3,), (3, 3), (2, 3, 3)])
-def test_norm_vectors_integer_inputs(dtype, shape):
-    V = np.broadcast_to(np.array([3, 4, 0], dtype=dtype), shape).copy()
-    if V.ndim > 1:
-        V.reshape(-1, 3)[0] = 0
-    original = V.copy()
-    expected = np.array([pr.norm_vector(v) for v in V.reshape(-1, 3)])
+def test_norm_vectors_integer_inputs():
+    for dtype in [bool, np.int8, np.uint8, np.int64, np.uint64]:
+        for shape in [(3,), (3, 3), (2, 3, 3)]:
+            msg = f"dtype={dtype}, shape={shape}"
+            V = np.broadcast_to(np.array([3, 4, 0], dtype=dtype), shape).copy()
+            if V.ndim > 1:
+                V.reshape(-1, 3)[0] = 0
+            original = V.copy()
+            expected = np.array([pr.norm_vector(v) for v in V.reshape(-1, 3)])
 
-    V_unit = pbr.norm_vectors(V)
+            V_unit = pbr.norm_vectors(V)
 
-    assert V_unit.shape == V.shape
-    assert_array_almost_equal(V_unit, expected.reshape(shape))
-    assert V_unit.dtype == np.float64
-    np.testing.assert_array_equal(V, original)
+            assert V_unit.shape == V.shape, msg
+            assert_array_almost_equal(
+                V_unit, expected.reshape(shape), err_msg=msg
+            )
+            assert V_unit.dtype == np.float64, msg
+            np.testing.assert_array_equal(V, original, err_msg=msg)
 
 
 def test_norm_vectors_integer_list():
@@ -70,27 +71,31 @@ def test_norm_vectors_integer_list():
     )
 
 
-@pytest.mark.parametrize("dtype", [np.float32, np.float64])
-def test_norm_vectors_preserves_float_dtype_and_inplace_output(dtype):
-    V = np.array([[3, 4, 0], [-4, 0, 3]], dtype=dtype)
-    expected = [[0.6, 0.8, 0.0], [-0.8, 0.0, 0.6]]
+def test_norm_vectors_preserves_float_dtype_and_inplace_output():
+    for dtype in [np.float32, np.float64]:
+        msg = f"dtype={dtype}"
+        V = np.array([[3, 4, 0], [-4, 0, 3]], dtype=dtype)
+        expected = [[0.6, 0.8, 0.0], [-0.8, 0.0, 0.6]]
 
-    V_unit = pbr.norm_vectors(V)
-    assert V_unit.dtype == dtype
-    assert_array_almost_equal(V_unit, expected)
+        V_unit = pbr.norm_vectors(V)
+        assert V_unit.dtype == dtype, msg
+        assert_array_almost_equal(V_unit, expected, err_msg=msg)
 
-    assert pbr.norm_vectors(V, out=V) is V
-    assert_array_almost_equal(V, expected)
+        assert pbr.norm_vectors(V, out=V) is V, msg
+        assert_array_almost_equal(V, expected, err_msg=msg)
 
 
-@pytest.mark.parametrize("dtype", [np.float32, np.float64])
-def test_norm_vectors_integer_inputs_with_output(dtype):
-    V = np.array([[3, 4, 0], [0, 0, 0]])
-    out = np.empty(V.shape, dtype=dtype)
+def test_norm_vectors_integer_inputs_with_output():
+    for dtype in [np.float32, np.float64]:
+        msg = f"dtype={dtype}"
+        V = np.array([[3, 4, 0], [0, 0, 0]])
+        out = np.empty(V.shape, dtype=dtype)
 
-    assert pbr.norm_vectors(V, out=out) is out
-    assert_array_almost_equal(out, [[0.6, 0.8, 0.0], [0.0, 0.0, 0.0]])
-    np.testing.assert_array_equal(V, [[3, 4, 0], [0, 0, 0]])
+        assert pbr.norm_vectors(V, out=out) is out, msg
+        assert_array_almost_equal(
+            out, [[0.6, 0.8, 0.0], [0.0, 0.0, 0.0]], err_msg=msg
+        )
+        np.testing.assert_array_equal(V, [[3, 4, 0], [0, 0, 0]], err_msg=msg)
 
 
 def test_norm_axis_angles():
@@ -145,47 +150,54 @@ def test_norm_axis_angles():
         assert_array_almost_equal(a_norm, pr.norm_axis_angle(a_unnormalized))
 
 
-@pytest.mark.parametrize(
-    "dtype", [bool, np.int8, np.uint8, np.int64, np.uint64]
-)
-@pytest.mark.parametrize("shape", [(4,), (4, 4), (2, 4, 4)])
-def test_norm_axis_angles_integer_inputs(dtype, shape):
-    a = np.array(
-        [[3, 4, 0, 1], [0, 0, 0, 1], [3, 4, 0, 0], [3, 4, 0, 4]],
-        dtype=dtype,
-    )
-    if len(shape) == 1:
-        a = a[0]
-    else:
-        a = np.broadcast_to(a, shape)
-    original = a.copy()
-    expected = np.array([pr.norm_axis_angle(row) for row in a.reshape(-1, 4)])
+def test_norm_axis_angles_integer_inputs():
+    for dtype in [bool, np.int8, np.uint8, np.int64, np.uint64]:
+        for shape in [(4,), (4, 4), (2, 4, 4)]:
+            msg = f"dtype={dtype}, shape={shape}"
+            a = np.array(
+                [[3, 4, 0, 1], [0, 0, 0, 1], [3, 4, 0, 0], [3, 4, 0, 4]],
+                dtype=dtype,
+            )
+            if len(shape) == 1:
+                a = a[0]
+            else:
+                a = np.broadcast_to(a, shape)
+            original = a.copy()
+            expected = np.array(
+                [pr.norm_axis_angle(row) for row in a.reshape(-1, 4)]
+            )
 
-    normalized = pbr.norm_axis_angles(a)
+            normalized = pbr.norm_axis_angles(a)
 
-    assert normalized.shape == a.shape
-    assert normalized.dtype == np.float64
-    assert_array_almost_equal(normalized, expected.reshape(shape))
-    np.testing.assert_array_equal(a, original)
-
-
-@pytest.mark.parametrize("angle", [-4, -1, 0, 1, 4])
-def test_norm_axis_angles_integer_list(angle):
-    a = [3, -4, 0, angle]
-    assert_array_almost_equal(pbr.norm_axis_angles(a), pr.norm_axis_angle(a))
+            assert normalized.shape == a.shape, msg
+            assert normalized.dtype == np.float64, msg
+            assert_array_almost_equal(
+                normalized, expected.reshape(shape), err_msg=msg
+            )
+            np.testing.assert_array_equal(a, original, err_msg=msg)
 
 
-@pytest.mark.parametrize("dtype", [np.float32, np.float64])
-def test_norm_axis_angles_preserves_float_dtype(dtype):
-    a = np.array([[3, 4, 0, -1], [0, 0, 0, 1], [3, 4, 0, 4]], dtype=dtype)
-    original = a.copy()
-    expected = np.array([pr.norm_axis_angle(row) for row in a])
+def test_norm_axis_angles_integer_list():
+    for angle in [-4, -1, 0, 1, 4]:
+        msg = f"angle={angle}"
+        a = [3, -4, 0, angle]
+        assert_array_almost_equal(
+            pbr.norm_axis_angles(a), pr.norm_axis_angle(a), err_msg=msg
+        )
 
-    normalized = pbr.norm_axis_angles(a)
 
-    assert normalized.dtype == dtype
-    assert_array_almost_equal(normalized, expected)
-    np.testing.assert_array_equal(a, original)
+def test_norm_axis_angles_preserves_float_dtype():
+    for dtype in [np.float32, np.float64]:
+        msg = f"dtype={dtype}"
+        a = np.array([[3, 4, 0, -1], [0, 0, 0, 1], [3, 4, 0, 4]], dtype=dtype)
+        original = a.copy()
+        expected = np.array([pr.norm_axis_angle(row) for row in a])
+
+        normalized = pbr.norm_axis_angles(a)
+
+        assert normalized.dtype == dtype, msg
+        assert_array_almost_equal(normalized, expected, err_msg=msg)
+        np.testing.assert_array_equal(a, original, err_msg=msg)
 
 
 def test_angles_between_vectors_0dims():
@@ -220,50 +232,50 @@ def test_angles_between_vectors_3dims():
     assert_array_almost_equal(angles, angles2)
 
 
-@pytest.mark.parametrize(
-    "angle",
-    [
+def test_angles_between_vectors_small_angle():
+    for angle in [
         1e-4,
         1e-6,
         1e-8,
         1e-10,
-    ],
-)
-def test_angles_between_vectors_small_angle(angle):
-    A = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
-    B = np.array(
-        [
-            pr.matrix_from_axis_angle([0.0, 0.0, 1.0, angle]).dot(A[0]),
-            pr.matrix_from_axis_angle([1.0, 0.0, 0.0, angle]).dot(A[1]),
-        ]
-    )
-    angles = pbr.angles_between_vectors(A, B)
-    np.testing.assert_allclose(angles, [angle, angle], rtol=1e-12)
-    angles = pbr.angles_between_vectors(A[0], B[0])
-    np.testing.assert_allclose(angles, angle, rtol=1e-12)
+    ]:
+        msg = f"angle={angle}"
+        A = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+        B = np.array(
+            [
+                pr.matrix_from_axis_angle([0.0, 0.0, 1.0, angle]).dot(A[0]),
+                pr.matrix_from_axis_angle([1.0, 0.0, 0.0, angle]).dot(A[1]),
+            ]
+        )
+        angles = pbr.angles_between_vectors(A, B)
+        np.testing.assert_allclose(
+            angles, [angle, angle], rtol=1e-12, err_msg=msg
+        )
+        angles = pbr.angles_between_vectors(A[0], B[0])
+        np.testing.assert_allclose(angles, angle, rtol=1e-12, err_msg=msg)
 
 
-@pytest.mark.parametrize(
-    "angle",
-    [
+def test_angles_between_vectors_small_angle_4d():
+    for angle in [
         1e-4,
         1e-6,
         1e-8,
         1e-10,
-    ],
-)
-def test_angles_between_vectors_small_angle_4d(angle):
-    Q1 = np.array([pr.q_id, pr.q_id])
-    Q2 = np.array(
-        [
-            pr.quaternion_from_axis_angle([1.0, 0.0, 0.0, 2.0 * angle]),
-            pr.quaternion_from_axis_angle([0.0, 1.0, 0.0, 2.0 * angle]),
-        ]
-    )
-    angles = pbr.angles_between_vectors(Q1, Q2)
-    np.testing.assert_allclose(angles, [angle, angle], rtol=1e-12)
-    angles = pbr.angles_between_vectors(Q1[0], Q2[0])
-    np.testing.assert_allclose(angles, angle, rtol=1e-12)
+    ]:
+        msg = f"angle={angle}"
+        Q1 = np.array([pr.q_id, pr.q_id])
+        Q2 = np.array(
+            [
+                pr.quaternion_from_axis_angle([1.0, 0.0, 0.0, 2.0 * angle]),
+                pr.quaternion_from_axis_angle([0.0, 1.0, 0.0, 2.0 * angle]),
+            ]
+        )
+        angles = pbr.angles_between_vectors(Q1, Q2)
+        np.testing.assert_allclose(
+            angles, [angle, angle], rtol=1e-12, err_msg=msg
+        )
+        angles = pbr.angles_between_vectors(Q1[0], Q2[0])
+        np.testing.assert_allclose(angles, angle, rtol=1e-12, err_msg=msg)
 
 
 def test_active_matrices_from_angles_0dims():
@@ -442,25 +454,30 @@ def test_quaternions_from_matrices():
     assert_array_almost_equal(q, q_from_R)
 
 
-@pytest.mark.parametrize("shape", [(), (1,), (2, 3)])
-@pytest.mark.parametrize("use_out", [False, True])
-def test_quaternions_from_matrices_near_x_half_turn(shape, use_out):
-    axis = pr.norm_vector([1.0, 2e-8, 0.0])
-    R = 2.0 * np.outer(axis, axis) - np.eye(3)
-    pr.check_matrix(R)
-    Rs = np.broadcast_to(R, shape + (3, 3))
-    out = np.empty(shape + (4,)) if use_out else None
+def test_quaternions_from_matrices_near_x_half_turn():
+    for shape in [(), (1,), (2, 3)]:
+        for use_out in [False, True]:
+            msg = f"shape={shape}, use_out={use_out}"
+            axis = pr.norm_vector([1.0, 2e-8, 0.0])
+            R = 2.0 * np.outer(axis, axis) - np.eye(3)
+            pr.check_matrix(R)
+            Rs = np.broadcast_to(R, shape + (3, 3))
+            out = np.empty(shape + (4,)) if use_out else None
 
-    Q = pbr.quaternions_from_matrices(Rs, out=out)
+            Q = pbr.quaternions_from_matrices(Rs, out=out)
 
-    if use_out:
-        assert Q is out
-    np.testing.assert_allclose(
-        np.linalg.norm(Q, axis=-1), 1.0, rtol=0, atol=1e-14
-    )
-    np.testing.assert_allclose(
-        Q, np.broadcast_to(np.r_[0.0, axis], shape + (4,)), rtol=0, atol=1e-14
-    )
+            if use_out:
+                assert Q is out, msg
+            np.testing.assert_allclose(
+                np.linalg.norm(Q, axis=-1), 1.0, rtol=0, atol=1e-14, err_msg=msg
+            )
+            np.testing.assert_allclose(
+                Q,
+                np.broadcast_to(np.r_[0.0, axis], shape + (4,)),
+                rtol=0,
+                atol=1e-14,
+                err_msg=msg,
+            )
 
 
 def test_quaternions_from_matrices_no_batch():
@@ -502,46 +519,53 @@ def test_quaternions_from_matrices_4d():
         pr.assert_quaternion_equal(q, q2[1, 1])
 
 
-@pytest.mark.parametrize("shape", [(), (3,), (2, 3), (0,), (2, 0)])
-@pytest.mark.parametrize("use_out", [False, True])
-def test_matrices_from_precomputed_axis_angles(shape, use_out):
-    rng = np.random.default_rng(84)
-    axes = rng.standard_normal(size=shape + (3,))
-    axes /= np.linalg.norm(axes, axis=-1)[..., np.newaxis]
-    angles = rng.uniform(-np.pi, np.pi, size=shape)
-    out = np.empty(shape + (3, 3)) if use_out else None
+def test_matrices_from_precomputed_axis_angles():
+    for shape in [(), (3,), (2, 3), (0,), (2, 0)]:
+        for use_out in [False, True]:
+            msg = f"shape={shape}, use_out={use_out}"
+            rng = np.random.default_rng(84)
+            axes = rng.standard_normal(size=shape + (3,))
+            axes /= np.linalg.norm(axes, axis=-1)[..., np.newaxis]
+            angles = rng.uniform(-np.pi, np.pi, size=shape)
+            out = np.empty(shape + (3, 3)) if use_out else None
 
-    Rs = pbr.matrices_from_compact_axis_angles(
-        axes=axes, angles=angles, out=out
-    )
+            Rs = pbr.matrices_from_compact_axis_angles(
+                axes=axes, angles=angles, out=out
+            )
 
-    assert Rs.shape == shape + (3, 3)
-    if use_out:
-        assert Rs is out
-    for index in np.ndindex(shape):
-        expected = pr.matrix_from_axis_angle(np.r_[axes[index], angles[index]])
-        assert_array_almost_equal(Rs[index], expected)
-
-
-@pytest.mark.parametrize("shape", [(), (3,), (2, 3)])
-def test_matrices_from_compact_axis_angle_lists(shape):
-    rng = np.random.default_rng(85)
-    A = rng.standard_normal(size=shape + (3,))
-
-    Rs = pbr.matrices_from_compact_axis_angles(A.tolist())
-
-    assert Rs.shape == shape + (3, 3)
-    for index in np.ndindex(shape):
-        expected = pr.matrix_from_compact_axis_angle(A[index])
-        assert_array_almost_equal(Rs[index], expected)
+            assert Rs.shape == shape + (3, 3), msg
+            if use_out:
+                assert Rs is out, msg
+            for index in np.ndindex(shape):
+                expected = pr.matrix_from_axis_angle(
+                    np.r_[axes[index], angles[index]]
+                )
+                assert_array_almost_equal(Rs[index], expected, err_msg=msg)
 
 
-@pytest.mark.parametrize("a", [[0, 0, 1], [0, 1, 1], [0, 0, 0]])
-def test_matrices_from_compact_axis_angle_integer_lists(a):
-    Rs = pbr.matrices_from_compact_axis_angles([a])
+def test_matrices_from_compact_axis_angle_lists():
+    for shape in [(), (3,), (2, 3)]:
+        msg = f"shape={shape}"
+        rng = np.random.default_rng(85)
+        A = rng.standard_normal(size=shape + (3,))
 
-    assert Rs.shape == (1, 3, 3)
-    assert_array_almost_equal(Rs[0], pr.matrix_from_compact_axis_angle(a))
+        Rs = pbr.matrices_from_compact_axis_angles(A.tolist())
+
+        assert Rs.shape == shape + (3, 3), msg
+        for index in np.ndindex(shape):
+            expected = pr.matrix_from_compact_axis_angle(A[index])
+            assert_array_almost_equal(Rs[index], expected, err_msg=msg)
+
+
+def test_matrices_from_compact_axis_angle_integer_lists():
+    for a in [[0, 0, 1], [0, 1, 1], [0, 0, 0]]:
+        msg = f"a={a}"
+        Rs = pbr.matrices_from_compact_axis_angles([a])
+
+        assert Rs.shape == (1, 3, 3), msg
+        assert_array_almost_equal(
+            Rs[0], pr.matrix_from_compact_axis_angle(a), err_msg=msg
+        )
 
 
 @pytest.mark.parametrize(
@@ -554,19 +578,20 @@ def test_matrices_from_compact_axis_angles_missing_parameters(kwargs):
         pbr.matrices_from_compact_axis_angles(**kwargs)
 
 
-@pytest.mark.parametrize("angles", [0.5, [0.5]])
-def test_matrices_from_compact_axis_angles_broadcast_angles(angles):
-    A = np.array([[0.0, 0.0, 0.2], [0.0, 0.3, 0.0]])
+def test_matrices_from_compact_axis_angles_broadcast_angles():
+    for angles in [0.5, [0.5]]:
+        msg = f"angles={angles}"
+        A = np.array([[0.0, 0.0, 0.2], [0.0, 0.3, 0.0]])
 
-    Rs = pbr.matrices_from_compact_axis_angles(A, angles=angles)
+        Rs = pbr.matrices_from_compact_axis_angles(A, angles=angles)
 
-    assert Rs.shape == (2, 3, 3)
-    assert_array_almost_equal(
-        Rs[0], pr.matrix_from_axis_angle([0.0, 0.0, 1.0, 0.5])
-    )
-    assert_array_almost_equal(
-        Rs[1], pr.matrix_from_axis_angle([0.0, 1.0, 0.0, 0.5])
-    )
+        assert Rs.shape == (2, 3, 3), msg
+        assert_array_almost_equal(
+            Rs[0], pr.matrix_from_axis_angle([0.0, 0.0, 1.0, 0.5]), err_msg=msg
+        )
+        assert_array_almost_equal(
+            Rs[1], pr.matrix_from_axis_angle([0.0, 1.0, 0.0, 0.5]), err_msg=msg
+        )
 
 
 def test_matrices_from_precomputed_axis_angles_with_compact_batch():
@@ -785,30 +810,30 @@ def test_axis_angles_from_quaternions():
         pr.assert_quaternion_equal(a, pr.axis_angle_from_quaternion(q))
 
 
-@pytest.mark.parametrize(
-    "angle",
-    [
+def test_axis_angles_from_quaternions_small_angle():
+    for angle in [
         1e-4,
         1e-6,
         1e-8,
         1e-10,
-    ],
-)
-def test_axis_angles_from_quaternions_small_angle(angle):
-    axis = np.array([1.0, 2.0, 3.0])
-    axis /= np.linalg.norm(axis)
-    q = pr.quaternion_from_axis_angle(np.r_[axis, angle])
-    expected = np.r_[axis, angle]
+    ]:
+        msg = f"angle={angle}"
+        axis = np.array([1.0, 2.0, 3.0])
+        axis /= np.linalg.norm(axis)
+        q = pr.quaternion_from_axis_angle(np.r_[axis, angle])
+        expected = np.r_[axis, angle]
 
-    # 1D
-    result = pbr.axis_angles_from_quaternions(q)
-    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=1e-15)
+        # 1D
+        result = pbr.axis_angles_from_quaternions(q)
+        np.testing.assert_allclose(
+            result, expected, rtol=1e-12, atol=1e-15, err_msg=msg
+        )
 
-    # 2D
-    result = pbr.axis_angles_from_quaternions(np.array([q, q]))
-    np.testing.assert_allclose(
-        result, [expected, expected], rtol=1e-12, atol=1e-15
-    )
+        # 2D
+        result = pbr.axis_angles_from_quaternions(np.array([q, q]))
+        np.testing.assert_allclose(
+            result, [expected, expected], rtol=1e-12, atol=1e-15, err_msg=msg
+        )
 
 
 def test_quaternion_slerp_batch_zero_angle():

@@ -125,25 +125,27 @@ def test_angle_between_close_vectors():
     assert pytest.approx(angle) == 0.0
 
 
-@pytest.mark.parametrize(
-    "angle",
-    [
+def test_angle_between_vectors_small_angle():
+    for angle in [
         1e-4,
         1e-6,
         1e-8,
         1e-10,
-    ],
-)
-def test_angle_between_vectors_small_angle(angle):
-    # 3D
-    a = np.array([1.0, 0.0, 0.0])
-    b = pr.matrix_from_axis_angle([0.0, 0.0, 1.0, angle]).dot(a)
-    assert pytest.approx(pr.angle_between_vectors(a, b), rel=1e-12) == angle
+    ]:
+        msg = f"angle={angle}"
+        # 3D
+        a = np.array([1.0, 0.0, 0.0])
+        b = pr.matrix_from_axis_angle([0.0, 0.0, 1.0, angle]).dot(a)
+        assert (
+            pytest.approx(pr.angle_between_vectors(a, b), rel=1e-12) == angle
+        ), msg
 
-    # 4D, e.g., quaternions
-    q1 = pr.q_id
-    q2 = pr.quaternion_from_axis_angle([1.0, 0.0, 0.0, 2.0 * angle])
-    assert pytest.approx(pr.angle_between_vectors(q1, q2), rel=1e-12) == angle
+        # 4D, e.g., quaternions
+        q1 = pr.q_id
+        q2 = pr.quaternion_from_axis_angle([1.0, 0.0, 0.0, 2.0 * angle])
+        assert (
+            pytest.approx(pr.angle_between_vectors(q1, q2), rel=1e-12) == angle
+        ), msg
 
 
 def test_angle_to_zero_vector_is_nan():

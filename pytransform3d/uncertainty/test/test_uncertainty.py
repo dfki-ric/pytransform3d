@@ -51,17 +51,18 @@ def test_frechet_mean_global_residuals():
     )
 
 
-@pytest.mark.parametrize("angle", [0.5 * np.pi, 0.8 * np.pi])
-def test_estimate_gaussian_rotation_matrix_far_from_identity(angle):
-    mean = pr.active_matrix_from_angle(2, angle)
-    amplitudes = np.array([0.1, 0.2, 0.3])
-    samples = global_rotation_samples(mean, amplitudes)
-    mean_est, cov_est = pu.estimate_gaussian_rotation_matrix_from_samples(
-        samples
-    )
-    assert_allclose(mean_est, mean, atol=1e-10)
-    expected_cov = 2.0 / (len(samples) - 1) * np.diag(amplitudes**2)
-    assert_allclose(cov_est, expected_cov, atol=1e-10)
+def test_estimate_gaussian_rotation_matrix_far_from_identity():
+    for angle in [0.5 * np.pi, 0.8 * np.pi]:
+        msg = f"angle={angle}"
+        mean = pr.active_matrix_from_angle(2, angle)
+        amplitudes = np.array([0.1, 0.2, 0.3])
+        samples = global_rotation_samples(mean, amplitudes)
+        mean_est, cov_est = pu.estimate_gaussian_rotation_matrix_from_samples(
+            samples
+        )
+        assert_allclose(mean_est, mean, atol=1e-10, err_msg=msg)
+        expected_cov = 2.0 / (len(samples) - 1) * np.diag(amplitudes**2)
+        assert_allclose(cov_est, expected_cov, atol=1e-10, err_msg=msg)
 
 
 def test_same_fuse_poses():
@@ -202,25 +203,27 @@ def test_sample_estimate_gaussian():
     assert_array_almost_equal(cov, cov_est, decimal=2)
 
 
-@pytest.mark.parametrize("angle", [0.5 * np.pi, 0.8 * np.pi])
-def test_estimate_gaussian_transform_far_from_identity(angle):
-    mean = pt.transform_from(
-        R=pr.active_matrix_from_angle(2, angle), p=np.array([0.2, -0.4, 0.3])
-    )
-    amplitudes = np.array([0.1, 0.2, 0.3])
-    # global translational noise: exp((0, v)) * mean shifts translation by v
-    translations = np.vstack((np.diag(amplitudes), -np.diag(amplitudes)))
-    samples = np.array(
-        [
-            pt.transform_from(R=mean[:3, :3], p=mean[:3, 3] + t)
-            for t in translations
-        ]
-    )
-    mean_est, cov_est = pu.estimate_gaussian_transform_from_samples(samples)
-    assert_allclose(mean_est, mean, atol=1e-10)
-    expected_cov = np.zeros((6, 6))
-    expected_cov[3:, 3:] = 2.0 / (len(samples) - 1) * np.diag(amplitudes**2)
-    assert_allclose(cov_est, expected_cov, atol=1e-10)
+def test_estimate_gaussian_transform_far_from_identity():
+    for angle in [0.5 * np.pi, 0.8 * np.pi]:
+        msg = f"angle={angle}"
+        mean = pt.transform_from(
+            R=pr.active_matrix_from_angle(2, angle),
+            p=np.array([0.2, -0.4, 0.3]),
+        )
+        amplitudes = np.array([0.1, 0.2, 0.3])
+        # global translational noise: exp((0, v)) * mean shifts translation by v
+        translations = np.vstack((np.diag(amplitudes), -np.diag(amplitudes)))
+        samples = np.array(
+            [
+                pt.transform_from(R=mean[:3, :3], p=mean[:3, 3] + t)
+                for t in translations
+            ]
+        )
+        mean_est, cov_est = pu.estimate_gaussian_transform_from_samples(samples)
+        assert_allclose(mean_est, mean, atol=1e-10, err_msg=msg)
+        expected_cov = np.zeros((6, 6))
+        expected_cov[3:, 3:] = 2.0 / (len(samples) - 1) * np.diag(amplitudes**2)
+        assert_allclose(cov_est, expected_cov, atol=1e-10, err_msg=msg)
 
 
 def test_concat_globally_uncertain_transforms():
