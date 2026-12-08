@@ -76,7 +76,7 @@ tm = UrdfTransformManager()
 tm.load_urdf(COMPI_URDF)
 joint_names = ["joint%d" % i for i in range(1, 7)]
 joint_angles = [0, 0.5, 0.5, 0, 0.5, 0]
-for name, angle in zip(joint_names, joint_angles):
+for name, angle in zip(joint_names, joint_angles, strict=False):
     tm.set_joint(name, angle)
 fig = pv.figure("URDF")
 fig.plot_graph(

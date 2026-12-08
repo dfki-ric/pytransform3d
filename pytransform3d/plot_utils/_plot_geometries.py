@@ -264,7 +264,7 @@ def plot_spheres(
     colors = np.resize(color, (len(verts), 3))
     alphas = np.resize(alpha, len(verts))
 
-    for verts_i, color_i, alpha_i in zip(verts, colors, alphas):
+    for verts_i, color_i, alpha_i in zip(verts, colors, alphas, strict=False):
         if wireframe:
             ax.plot_wireframe(
                 *verts_i,

@@ -347,6 +347,6 @@ class TemporalTransformManager(TransformGraphBase):
     def _path_transform(self, path):
         """Convert sequence of node names to rigid transformation."""
         A2B = np.eye(4)
-        for from_f, to_f in zip(path[:-1], path[1:]):
+        for from_f, to_f in zip(path[:-1], path[1:], strict=False):
             A2B = concat_dynamic(A2B, self.get_transform(from_f, to_f))
         return A2B

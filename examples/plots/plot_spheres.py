@@ -27,7 +27,7 @@ end = time.time()
 time_multi = end - start
 
 start = time.time()
-for p, radius, color, alpha in zip(P, radii, colors, alphas):
+for p, radius, color, alpha in zip(P, radii, colors, alphas, strict=False):
     plot_sphere(p=p, radius=radius, color=color, alpha=alpha, wireframe=False)
 end = time.time()
 time_single = end - start

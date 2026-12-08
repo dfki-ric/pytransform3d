@@ -152,7 +152,7 @@ def plot_screw(
         for i, t in enumerate(
             zip(
                 np.linspace(0, 2 * theta / np.pi, len(arc)),
-                np.linspace(0.0, 1.0, len(arc)),
+                np.linspace(0.0, 1.0, len(arc)), strict=False,
             )
         ):
             t1, t2 = t

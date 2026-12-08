@@ -100,7 +100,7 @@ ax.plot(ring[:, 0], ring[:, 1], ring[:, 2], color="gray", lw=1)
 
 # Pinwheel spokes: the tool's x-axis reference mark at each twist angle.
 colors = plt.cm.viridis(np.linspace(0.0, 1.0, len(family), endpoint=False))
-for q, color in zip(family, colors):
+for q, color in zip(family, colors, strict=False):
     tip = tcp + radius * matrix_from_quaternion(q)[:, 0]
     ax.plot(*np.column_stack((tcp, tip)), color=color, lw=2)
     ax.scatter(*tip, color=color, s=25)

@@ -62,7 +62,7 @@ def smooth_quaternion_trajectory(Q, start_component_positive="x"):
     before_jump_indices.append(len(Q) - 1)
 
     slices_to_correct = np.array(
-        list(zip(before_jump_indices[:-1], before_jump_indices[1:]))
+        list(zip(before_jump_indices[:-1], before_jump_indices[1:], strict=False))
     )[::2]
     for i, j in slices_to_correct:
         Q[i + 1 : j + 1] *= -1.0

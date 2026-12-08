@@ -133,7 +133,7 @@ def test_interpolate_quaternion_shortest_path():
         pr.quaternion_slerp(q1, q2, t) for t in np.linspace(0, 1, n_steps)
     ]
     path_length = np.sum(
-        [pr.quaternion_dist(r, s) for r, s in zip(traj_q[:-1], traj_q[1:])]
+        [pr.quaternion_dist(r, s) for r, s in zip(traj_q[:-1], traj_q[1:], strict=False)]
     )
 
     q2 *= -1.0
@@ -143,7 +143,7 @@ def test_interpolate_quaternion_shortest_path():
     path_length_opposing = np.sum(
         [
             pr.quaternion_dist(r, s)
-            for r, s in zip(traj_q_opposing[:-1], traj_q_opposing[1:])
+            for r, s in zip(traj_q_opposing[:-1], traj_q_opposing[1:], strict=False)
         ]
     )
 
@@ -157,7 +157,7 @@ def test_interpolate_quaternion_shortest_path():
         [
             pr.quaternion_dist(r, s)
             for r, s in zip(
-                traj_q_opposing_corrected[:-1], traj_q_opposing_corrected[1:]
+                traj_q_opposing_corrected[:-1], traj_q_opposing_corrected[1:], strict=False
             )
         ]
     )

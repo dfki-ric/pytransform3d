@@ -126,7 +126,7 @@ def test_norm_axis_angles():
 
     # 2D
     A_norm = pbr.norm_axis_angles(A_unnormalized)
-    for a_unnormalized, a_norm in zip(A_unnormalized, A_norm):
+    for a_unnormalized, a_norm in zip(A_unnormalized, A_norm, strict=False):
         # Make sure that the unnormalized version was in fact not normalized.
         assert pytest.approx(a_unnormalized[3]) != a_norm[3]
         assert pytest.approx(np.linalg.norm(a_unnormalized[:3])) != 1.0
@@ -136,7 +136,7 @@ def test_norm_axis_angles():
     A3D = A_unnormalized.reshape(n_rotations // 2, 2, -1)
     A3D_norm = pbr.norm_axis_angles(A3D)
     for a_unnormalized, a_norm in zip(
-        A3D.reshape(n_rotations, -1), A3D_norm.reshape(n_rotations, -1)
+        A3D.reshape(n_rotations, -1), A3D_norm.reshape(n_rotations, -1), strict=False
     ):
         assert_array_almost_equal(a_norm, pr.norm_axis_angle(a_unnormalized))
 
@@ -198,7 +198,7 @@ def test_angles_between_vectors_1dim():
     A = rng.standard_normal(size=(100, 3))
     B = rng.standard_normal(size=(100, 3))
     angles = pbr.angles_between_vectors(A, B)
-    angles2 = [pr.angle_between_vectors(a, b) for a, b in zip(A, B)]
+    angles2 = [pr.angle_between_vectors(a, b) for a, b in zip(A, B, strict=False)]
     assert_array_almost_equal(angles, angles2)
 
 
@@ -209,7 +209,7 @@ def test_angles_between_vectors_3dims():
     angles = pbr.angles_between_vectors(A, B).ravel()
     angles2 = [
         pr.angle_between_vectors(a, b)
-        for a, b in zip(A.reshape(-1, 4), B.reshape(-1, 4))
+        for a, b in zip(A.reshape(-1, 4), B.reshape(-1, 4), strict=False)
     ]
     assert_array_almost_equal(angles, angles2)
 
@@ -767,13 +767,13 @@ def test_axis_angles_from_quaternions():
 
     # 2D
     A = pbr.axis_angles_from_quaternions(Q)
-    for a, q in zip(A, Q):
+    for a, q in zip(A, Q, strict=False):
         pr.assert_quaternion_equal(a, pr.axis_angle_from_quaternion(q))
 
     # 3D
     Q3D = Q.reshape(n_rotations // 4, 4, 4)
     A3D = pbr.axis_angles_from_quaternions(Q3D)
-    for a, q in zip(A3D.reshape(n_rotations, 4), Q3D.reshape(n_rotations, 4)):
+    for a, q in zip(A3D.reshape(n_rotations, 4), Q3D.reshape(n_rotations, 4), strict=False):
         pr.assert_quaternion_equal(a, pr.axis_angle_from_quaternion(q))
 
 
@@ -835,7 +835,7 @@ def test_quaternion_slerp_batch_sign_ambiguity():
         q1, q2, np.linspace(0, 1, n_steps), shortest_path=True
     )
     path_length = np.sum(
-        [pr.quaternion_dist(r, s) for r, s in zip(traj_q[:-1], traj_q[1:])]
+        [pr.quaternion_dist(r, s) for r, s in zip(traj_q[:-1], traj_q[1:], strict=False)]
     )
 
     q2 *= -1.0
@@ -845,7 +845,7 @@ def test_quaternion_slerp_batch_sign_ambiguity():
     path_length_opposing = np.sum(
         [
             pr.quaternion_dist(r, s)
-            for r, s in zip(traj_q_opposing[:-1], traj_q_opposing[1:])
+            for r, s in zip(traj_q_opposing[:-1], traj_q_opposing[1:], strict=False)
         ]
     )
 
@@ -858,7 +858,7 @@ def test_quaternion_slerp_batch_sign_ambiguity():
         [
             pr.quaternion_dist(r, s)
             for r, s in zip(
-                traj_q_opposing_corrected[:-1], traj_q_opposing_corrected[1:]
+                traj_q_opposing_corrected[:-1], traj_q_opposing_corrected[1:], strict=False
             )
         ]
     )

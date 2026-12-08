@@ -165,7 +165,7 @@ for i in range(6):
         indices = np.array([i, j])
         ax = axes[i][j]
 
-        for x, cov, color in zip([x1, x2, x3], [cov1, cov2, cov3], "rgb"):
+        for x, cov, color in zip([x1, x2, x3], [cov1, cov2, cov3], "rgb", strict=False):
             plot_error_ellipse(
                 ax,
                 x[indices],

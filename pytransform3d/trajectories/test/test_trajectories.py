@@ -222,7 +222,7 @@ def test_transforms_from_exponential_coordinates_small_angles():
             ]
         )
         A2Bs = ptr.transforms_from_exponential_coordinates(Sthetas)
-        for Stheta, A2B in zip(Sthetas, A2Bs):
+        for Stheta, A2B in zip(Sthetas, A2Bs, strict=False):
             assert_allclose(
                 A2B, expm(se3_generator_matrix(Stheta)), rtol=0, atol=1e-14
             )
@@ -319,7 +319,7 @@ def test_dual_quaternions_from_pqs_1dim():
     pqs[..., 3:] /= np.linalg.norm(pqs[..., 3:], axis=-1)[..., np.newaxis]
     dqs = ptr.dual_quaternions_from_pqs(pqs)
     pqs2 = ptr.pqs_from_dual_quaternions(dqs)
-    for pq, pq2 in zip(pqs, pqs2):
+    for pq, pq2 in zip(pqs, pqs2, strict=False):
         assert_array_almost_equal(pq[:3], pq2[:3])
         pr.assert_quaternion_equal(pq[3:], pq2[3:])
 
@@ -330,7 +330,7 @@ def test_dual_quaternions_from_pqs_2dims():
     pqs[..., 3:] /= np.linalg.norm(pqs[..., 3:], axis=-1)[..., np.newaxis]
     dqs = ptr.dual_quaternions_from_pqs(pqs)
     pqs2 = ptr.pqs_from_dual_quaternions(dqs)
-    for pq, pq2 in zip(pqs.reshape(-1, 7), pqs2.reshape(-1, 7)):
+    for pq, pq2 in zip(pqs.reshape(-1, 7), pqs2.reshape(-1, 7), strict=False):
         assert_array_almost_equal(pq[:3], pq2[:3])
         pr.assert_quaternion_equal(pq[3:], pq2[3:])
 
@@ -359,7 +359,7 @@ def test_batch_concatenate_dual_quaternions_2dims():
 
     dqs_result = ptr.batch_concatenate_dual_quaternions(dqs1, dqs2)
     for dq_result, dq1, dq2 in zip(
-        dqs_result.reshape(-1, 8), dqs1.reshape(-1, 8), dqs2.reshape(-1, 8)
+        dqs_result.reshape(-1, 8), dqs1.reshape(-1, 8), dqs2.reshape(-1, 8), strict=False
     ):
         assert_array_almost_equal(
             pt.concatenate_dual_quaternions(dq1, dq2), dq_result
@@ -388,7 +388,7 @@ def test_batch_dual_quaternion_vector_product_2dims():
     V_transformed = ptr.batch_dq_prod_vector(dqs, V)
     assert V_transformed.shape == (3, 4, 3)
     for v_t, dq, v in zip(
-        V_transformed.reshape(-1, 3), dqs.reshape(-1, 8), V.reshape(-1, 3)
+        V_transformed.reshape(-1, 3), dqs.reshape(-1, 8), V.reshape(-1, 3), strict=False
     ):
         assert_array_almost_equal(v_t, pt.dq_prod_vector(dq, v))
 
@@ -414,7 +414,7 @@ def test_batch_conversions_dual_quaternions_transforms_3dims():
 
     A2Bs = ptr.transforms_from_dual_quaternions(dqs)
     dqs2 = ptr.dual_quaternions_from_transforms(A2Bs)
-    for dq1, dq2 in zip(dqs.reshape(-1, 8), dqs2.reshape(-1, 8)):
+    for dq1, dq2 in zip(dqs.reshape(-1, 8), dqs2.reshape(-1, 8), strict=False):
         pt.assert_unit_dual_quaternion_equal(dq1, dq2)
     A2Bs2 = ptr.transforms_from_dual_quaternions(dqs2)
     assert_array_almost_equal(A2Bs, A2Bs2)
@@ -446,7 +446,7 @@ def test_mirror_screw_axis_preserves_straight_translation_trajectory():
     mirrored = ptr.mirror_screw_axis_direction(coordinates)
     assert_array_equal(mirrored, coordinates)
     assert_array_equal(coordinates, saved)
-    for original, transformed in zip(coordinates, mirrored):
+    for original, transformed in zip(coordinates, mirrored, strict=False):
         assert_allclose(
             expm(se3_generator_matrix(transformed)),
             expm(se3_generator_matrix(original)),
@@ -473,7 +473,7 @@ def test_mirror_screw_axis_mixed_translation_and_rotation_segments():
     with np.errstate(all="raise"):
         mirrored = ptr.mirror_screw_axis_direction(coordinates)
     assert np.isfinite(mirrored).all()
-    for original, transformed in zip(coordinates, mirrored):
+    for original, transformed in zip(coordinates, mirrored, strict=False):
         assert_allclose(
             expm(se3_generator_matrix(transformed)),
             expm(se3_generator_matrix(original)),
@@ -512,7 +512,7 @@ def test_mirror_screw_axis_preserves_rotations_below_threshold():
         mirrored = ptr.mirror_screw_axis_direction(coordinates)
     assert_array_equal(mirrored, coordinates)
     assert_array_equal(coordinates, saved)
-    for original, transformed in zip(coordinates, mirrored):
+    for original, transformed in zip(coordinates, mirrored, strict=False):
         assert_allclose(
             expm(se3_generator_matrix(transformed)),
             expm(se3_generator_matrix(original)),
@@ -533,7 +533,7 @@ def test_mirror_screw_axis_rotates_at_and_above_threshold():
         mirrored = ptr.mirror_screw_axis_direction(coordinates)
     angles = np.linalg.norm(rotations, axis=1)
     assert_allclose(np.linalg.norm(mirrored[:, :3], axis=1), 2 * np.pi - angles)
-    for original, transformed in zip(coordinates, mirrored):
+    for original, transformed in zip(coordinates, mirrored, strict=False):
         assert_allclose(
             expm(se3_generator_matrix(transformed)),
             expm(se3_generator_matrix(original)),
@@ -572,7 +572,7 @@ def test_screw_parameters_from_dual_quaternions():
         s_axes.reshape(10, -1),
         hs.reshape(10),
         thetas.reshape(10),
-        dqs.reshape(10, -1),
+        dqs.reshape(10, -1), strict=False,
     ):
         q2, s_axis2, h2, theta2 = pt.screw_parameters_from_dual_quaternion(dq)
         assert_array_almost_equal(q, q2)
@@ -635,14 +635,14 @@ def test_dual_quaternions_from_screw_parameters():
     # 2D
     screw_parameters = ptr.screw_parameters_from_dual_quaternions(dqs)
     dqs2 = ptr.dual_quaternions_from_screw_parameters(*screw_parameters)
-    for dq1, dq2 in zip(dqs, dqs2):
+    for dq1, dq2 in zip(dqs, dqs2, strict=False):
         pt.assert_unit_dual_quaternion_equal(dq1, dq2)
 
     # 3D
     dqs = dqs.reshape(6, 3, 8)
     screw_parameters = ptr.screw_parameters_from_dual_quaternions(dqs)
     dqs2 = ptr.dual_quaternions_from_screw_parameters(*screw_parameters)
-    for dq1, dq2 in zip(dqs.reshape(-1, 8), dqs2.reshape(-1, 8)):
+    for dq1, dq2 in zip(dqs.reshape(-1, 8), dqs2.reshape(-1, 8), strict=False):
         pt.assert_unit_dual_quaternion_equal(dq1, dq2)
 
 
@@ -685,7 +685,7 @@ def test_dual_quaternions_sclerp():
         dqs_start.reshape(-1, 8),
         dqs_end.reshape(-1, 8),
         ts.reshape(-1),
-        dqs_int.reshape(-1, 8),
+        dqs_int.reshape(-1, 8), strict=False,
     ):
         pt.assert_unit_dual_quaternion_equal(
             dq_int, pt.dual_quaternion_sclerp(dq_start, dq_end, t)
