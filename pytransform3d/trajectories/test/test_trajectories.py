@@ -721,6 +721,15 @@ def test_batch_dq_q_conj():
         assert_array_almost_equal(I, np.eye(4))
 
 
+def test_random_trajectories_rng_argument():
+    kwargs = dict(n_trajectories=2, n_steps=5)
+    assert_array_equal(
+        ptr.random_trajectories(rng=42, **kwargs),
+        ptr.random_trajectories(rng=np.random.default_rng(42), **kwargs),
+    )
+    assert ptr.random_trajectories(rng=None, **kwargs).shape == (2, 5, 4, 4)
+
+
 def test_random_trajectories():
     rng = np.random.default_rng(3427)
     start = pt.random_transform(rng)

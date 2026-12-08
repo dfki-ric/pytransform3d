@@ -18,7 +18,7 @@ from pytransform3d.rotations import (
     plot_axis_angle,
 )
 
-original = random_axis_angle(np.random.RandomState(5))
+original = random_axis_angle(np.random.default_rng(5))
 ax = plot_axis_angle(a=original)
 for fraction in np.linspace(0, 1, 50):
     a = original.copy()

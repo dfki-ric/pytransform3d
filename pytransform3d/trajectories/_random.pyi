@@ -3,7 +3,7 @@ import numpy as np
 import numpy.typing as npt
 
 def random_trajectories(
-    rng: np.random.Generator = ...,
+    rng: Union[int, np.random.Generator, None] = ...,
     n_trajectories: int = ...,
     n_steps: int = ...,
     start: Union[npt.ArrayLike, None] = ...,

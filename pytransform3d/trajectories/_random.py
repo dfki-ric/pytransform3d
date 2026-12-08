@@ -18,7 +18,7 @@ _N_EXP_COORDINATE_DIMS = 6
 
 
 def random_trajectories(
-    rng=np.random.default_rng(0),
+    rng=None,
     n_trajectories=10,
     n_steps=101,
     start=None,
@@ -36,8 +36,9 @@ def random_trajectories(
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     n_trajectories : int, optional (default: 10)
         Number of trajectories that should be generated.
@@ -60,6 +61,7 @@ def random_trajectories(
     trajectories : array, shape (n_trajectories, n_steps, 4, 4)
         Random trajectories between start and goal.
     """
+    rng = np.random.default_rng(rng)
     if start is None:
         start = np.eye(4)
     if goal is None:

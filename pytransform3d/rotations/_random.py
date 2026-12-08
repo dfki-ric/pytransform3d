@@ -7,15 +7,16 @@ from ._matrix import check_matrix, norm_matrix
 from ._utils import norm_vector
 
 
-def random_vector(rng=np.random.default_rng(0), n=3):
+def random_vector(rng=None, n=3):
     r"""Generate an nd vector with normally distributed components.
 
     Each component will be sampled from :math:`\mathcal{N}(\mu=0, \sigma=1)`.
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     n : int, optional (default: 3)
         Number of vector components
@@ -25,10 +26,11 @@ def random_vector(rng=np.random.default_rng(0), n=3):
     v : array, shape (n,)
         Random vector
     """
+    rng = np.random.default_rng(rng)
     return rng.standard_normal(size=n)
 
 
-def random_axis_angle(rng=np.random.default_rng(0)):
+def random_axis_angle(rng=None):
     r"""Generate random axis-angle.
 
     The angle will be sampled uniformly from the interval :math:`[0, \pi)`
@@ -38,21 +40,23 @@ def random_axis_angle(rng=np.random.default_rng(0)):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     Returns
     -------
     a : array, shape (4,)
         Axis of rotation and rotation angle: (x, y, z, angle)
     """
+    rng = np.random.default_rng(rng)
     angle = np.pi * rng.random()
     a = np.array([0, 0, 0, angle])
     a[:3] = norm_vector(rng.standard_normal(size=3))
     return a
 
 
-def random_compact_axis_angle(rng=np.random.default_rng(0)):
+def random_compact_axis_angle(rng=None):
     r"""Generate random compact axis-angle.
 
     The angle will be sampled uniformly from the interval :math:`[0, \pi)`
@@ -62,19 +66,21 @@ def random_compact_axis_angle(rng=np.random.default_rng(0)):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     Returns
     -------
     a : array, shape (3,)
         Axis of rotation and rotation angle: angle * (x, y, z)
     """
+    rng = np.random.default_rng(rng)
     a = random_axis_angle(rng)
     return a[:3] * a[3]
 
 
-def random_quaternion(rng=np.random.default_rng(0)):
+def random_quaternion(rng=None):
     r"""Generate uniform random quaternion.
 
     This is similar to scipy's implementation of uniform random sampling of
@@ -87,8 +93,9 @@ def random_quaternion(rng=np.random.default_rng(0)):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     Returns
     -------
@@ -101,10 +108,11 @@ def random_quaternion(rng=np.random.default_rng(0)):
        pages 124-132. Academic, New York.
        DOI: 10.1016/B978-0-08-050755-2.50036-1
     """
+    rng = np.random.default_rng(rng)
     return norm_vector(rng.standard_normal(size=4))
 
 
-def random_matrix(rng=np.random.default_rng(0), mean=None, cov=None):
+def random_matrix(rng=None, mean=None, cov=None):
     r"""Generate random rotation matrix.
 
     Generate :math:`\Delta \boldsymbol{R}_{B_{i+1}{B_i}}
@@ -119,8 +127,9 @@ def random_matrix(rng=np.random.default_rng(0), mean=None, cov=None):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator.
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     mean : array-like, shape (3, 3), optional (default: I)
         Mean rotation matrix.
@@ -133,6 +142,7 @@ def random_matrix(rng=np.random.default_rng(0), mean=None, cov=None):
     R : array, shape (3, 3)
         Rotation matrix
     """
+    rng = np.random.default_rng(rng)
     if mean is None:
         mean = np.eye(3)
     if cov is None:

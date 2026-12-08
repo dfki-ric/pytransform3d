@@ -7,7 +7,7 @@ from ._transform import check_transform
 from ..rotations import norm_vector
 
 
-def random_transform(rng=np.random.default_rng(0), mean=None, cov=None):
+def random_transform(rng=None, mean=None, cov=None):
     r"""Generate random transform.
 
     Generate :math:`\Delta \boldsymbol{T}_{B_{i+1}{B_i}}
@@ -22,8 +22,9 @@ def random_transform(rng=np.random.default_rng(0), mean=None, cov=None):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     mean : array-like, shape (4, 4), optional (default: I)
         Mean transform as homogeneous transformation matrix.
@@ -36,6 +37,7 @@ def random_transform(rng=np.random.default_rng(0), mean=None, cov=None):
     A2B : array, shape (4, 4)
         Random transform from frame A to frame B
     """
+    rng = np.random.default_rng(rng)
     if mean is None:
         mean = np.eye(4)
     if cov is None:
@@ -46,7 +48,7 @@ def random_transform(rng=np.random.default_rng(0), mean=None, cov=None):
     return np.dot(delta, mean)
 
 
-def random_screw_axis(rng=np.random.default_rng(0)):
+def random_screw_axis(rng=None):
     r"""Generate random screw axis.
 
     Each component of v will be sampled from a standard normal distribution
@@ -55,8 +57,9 @@ def random_screw_axis(rng=np.random.default_rng(0)):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     Returns
     -------
@@ -66,12 +69,13 @@ def random_screw_axis(rng=np.random.default_rng(0)):
         where the first 3 components are related to rotation and the last 3
         components are related to translation.
     """
+    rng = np.random.default_rng(rng)
     omega = norm_vector(rng.standard_normal(size=3))
     v = rng.standard_normal(size=3)
     return np.hstack((omega, v))
 
 
-def random_exponential_coordinates(rng=np.random.default_rng(0), cov=None):
+def random_exponential_coordinates(rng=None, cov=None):
     r"""Generate random exponential coordinates.
 
     Each component of Stheta will be sampled from a standard normal
@@ -80,8 +84,9 @@ def random_exponential_coordinates(rng=np.random.default_rng(0), cov=None):
 
     Parameters
     ----------
-    rng : np.random.Generator, optional (default: random seed 0)
-        Random number generator
+    rng : int, np.random.Generator or None, optional (default: None)
+        Random number generator or seed. None creates a new generator with
+        fresh, unpredictable entropy from the operating system.
 
     cov : array-like, shape (6, 6), optional (default: I)
         Covariance of normal distribution.
@@ -97,6 +102,7 @@ def random_exponential_coordinates(rng=np.random.default_rng(0), cov=None):
         will be represented by a negative screw axis instead. This is relevant
         if you want to recover theta from exponential coordinates.
     """
+    rng = np.random.default_rng(rng)
     if cov is None:
         cov = np.eye(6)
     return rng.multivariate_normal(mean=np.zeros(6), cov=cov)

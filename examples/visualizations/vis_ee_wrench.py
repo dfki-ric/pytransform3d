@@ -28,8 +28,8 @@ from pytransform3d.urdf import UrdfTransformManager
 
 def plot_screw(
     figure,
-    q=np.zeros(3),
-    s_axis=np.array([1.0, 0.0, 0.0]),
+    q=None,
+    s_axis=None,
     h=1.0,
     theta=1.0,
     A2B=None,
@@ -61,6 +61,10 @@ def plot_screw(
     s : float, optional (default: 1)
         Scaling of the axis and angle that will be drawn
     """
+    if q is None:
+        q = np.zeros(3)
+    if s_axis is None:
+        s_axis = np.array([1.0, 0.0, 0.0])
     from pytransform3d.rotations import (
         vector_projection,
         angle_between_vectors,

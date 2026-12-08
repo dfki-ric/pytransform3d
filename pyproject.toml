@@ -43,7 +43,6 @@ select = [
 ]
 # all rules can be found here: https://beta.ruff.rs/docs/rules/
 ignore=[
-    "B008",  # Do not perform function calls in argument defaults
     "I001",  # isort found an import in the wrong position
     "SIM108",  # Use ternary operator
     # old Python style, should be deprecated soon
@@ -53,6 +52,10 @@ ignore=[
     "UP031",  # Use format specifiers instead of percent format
     "SIM118",  # Use `key in dict` instead of `key in dict.keys()`
 ]
+
+[tool.ruff.lint.flake8-bugbear]
+# np.finfo(float).eps and similar defaults are immutable floats
+extend-immutable-calls = ["numpy.finfo"]
 
 [tool.ruff.format]
 quote-style = "double"
