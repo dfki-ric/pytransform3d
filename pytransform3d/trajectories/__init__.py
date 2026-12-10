@@ -25,6 +25,10 @@ from ._pqs import (
 from ._random import (
     random_trajectories,
 )
+from ._savitzky_golay import (
+    savitzky_golay_quaternions,
+    savitzky_golay_pqs,
+)
 from ._screws import (
     mirror_screw_axis_direction,
     transforms_from_exponential_coordinates,
@@ -66,4 +70,6 @@ __all__ = [
     "mirror_screw_axis_direction",
     "random_trajectories",
     "plot_trajectory",
+    "savitzky_golay_quaternions",
+    "savitzky_golay_pqs",
 ]

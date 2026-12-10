@@ -600,6 +600,16 @@ Dual Quaternions
    ~dual_quaternions_sclerp
    ~dual_quaternions_from_screw_parameters
 
+Smoothing
+---------
+
+.. autosummary::
+   :toctree: _apidoc/
+   :template: function.rst
+
+   ~savitzky_golay_quaternions
+   ~savitzky_golay_pqs
+
 
 :mod:`pytransform3d.uncertainty`
 ================================
