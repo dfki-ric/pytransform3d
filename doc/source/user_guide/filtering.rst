@@ -219,8 +219,11 @@ The first sample passes through all online filters unchanged. The online
 Savitzky-Golay filters use all available samples while their buffer is not
 full yet and reduce the polynomial order accordingly, so the first velocity
 is zero and the first acceleration is only estimated from the third sample
-on. The batch functions estimate samples at the boundaries from the closest
-complete window. When tracking is lost and recovered, call ``reset()`` on
+on. In mode ``'causal'``, the batch functions handle the first samples in
+the same way, so they compute exactly what the online filters would compute
+and never use future samples. In mode ``'centered'``, the batch functions
+estimate the first and last half window from the closest complete window.
+When tracking is lost and recovered, call ``reset()`` on
 online filters. Otherwise, the filter would interpolate between the last
 pose before and the first pose after the gap.
 

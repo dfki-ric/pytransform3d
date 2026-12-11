@@ -49,7 +49,6 @@ def test_online_matches_batch_causal():
     A2Bs = _noisy_transforms(rng, n_steps, dt, 0.05)
     times = np.arange(n_steps) * dt
     for window_length, polyorder in [(1, 0), (2, 1), (5, 2), (8, 3), (9, 4)]:
-        start = window_length - 1
         err_msg = f"window_length={window_length}, polyorder={polyorder}"
 
         online = _run(
@@ -61,7 +60,7 @@ def test_online_matches_batch_causal():
             X, window_length, polyorder, dt, mode="causal"
         )
         for o, b in zip(online, batch, strict=True):
-            assert_allclose(o[start:], b[start:], atol=1e-6, err_msg=err_msg)
+            assert_allclose(o, b, atol=1e-6, err_msg=err_msg)
 
         online = _run(
             ptr.SavitzkyGolayQuaternionFilter(window_length, polyorder),
@@ -72,7 +71,7 @@ def test_online_matches_batch_causal():
             Q, window_length, polyorder, dt, mode="causal"
         )
         for o, b in zip(online, batch, strict=True):
-            assert_allclose(o[start:], b[start:], atol=1e-6, err_msg=err_msg)
+            assert_allclose(o, b, atol=1e-6, err_msg=err_msg)
 
         for twist_frame in ["spatial", "body"]:
             online = _run(
@@ -91,9 +90,7 @@ def test_online_matches_batch_causal():
                 twist_frame=twist_frame,
             )
             for o, b in zip(online, batch, strict=True):
-                assert_allclose(
-                    o[start:], b[start:], atol=1e-5, err_msg=err_msg
-                )
+                assert_allclose(o, b, atol=1e-5, err_msg=err_msg)
 
 
 def test_dt_instead_of_timestamps():

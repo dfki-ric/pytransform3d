@@ -86,8 +86,9 @@ def savitzky_golay_positions(
         i.e., the polynomial is evaluated at the newest sample of the window.
         This only uses past samples (no group delay, but noisier estimates
         than 'centered'). The first window_length - 1 samples are estimated
-        from the first complete window evaluated at their offsets, i.e.,
-        these few estimates use future samples.
+        like in the online filters from all previous samples with reduced
+        polynomial order min(polyorder, i) for sample i, so that mode
+        'causal' never uses future samples.
 
     Returns
     -------
@@ -148,7 +149,7 @@ def savitzky_golay_positions(
     plan = _SavitzkyGolayPlan(len(X), window_length, polyorder, dt, mode)
     X_ref = X[plan.anchors]
     diffs = X[plan.window_indices] - X_ref[:, np.newaxis]
-    coefs = np.einsum("kw,cwd->ckd", plan.coefficient_map, diffs)
+    coefs = np.einsum("ckw,cwd->ckd", plan.coefficient_maps, diffs)
     x, x_dot, x_ddot = _evaluate_polynomials(
         coefs[plan.sample_windows], plan.offsets
     )
@@ -197,9 +198,8 @@ def savitzky_golay_quaternions(
     where :math:`\boldsymbol{J}` is the left Jacobian of SO(3) (the
     right-trivialized tangent of the exponential map) and
     :math:`D\boldsymbol{J}(\boldsymbol{\rho}_0) \cdot \boldsymbol{\rho}_1` its
-    directional derivative. Samples that are not reference samples of a
-    complete window (at the boundaries) are estimated from the polynomial of
-    the closest complete window evaluated at their time offset.
+    directional derivative. See the parameter mode for the handling of the
+    samples at the boundaries.
 
     Parameters
     ----------
@@ -229,8 +229,9 @@ def savitzky_golay_quaternions(
         i.e., the polynomial is evaluated at the newest sample of the window.
         This only uses past samples (no group delay, but noisier estimates
         than 'centered'). The first window_length - 1 samples are estimated
-        from the first complete window evaluated at their offsets, i.e.,
-        these few estimates use future samples.
+        like in the online filters from all previous samples with reduced
+        polynomial order min(polyorder, i) for sample i, so that mode
+        'causal' never uses future samples.
 
     Returns
     -------
@@ -320,7 +321,7 @@ def savitzky_golay_quaternions(
     rhos = _compact_axis_angles_from_quaternions(Q_rel)
 
     # polynomial coefficients for all windows: (n_windows, polyorder + 1, 3)
-    coefs = np.einsum("kw,cwd->ckd", plan.coefficient_map, rhos)
+    coefs = np.einsum("ckw,cwd->ckd", plan.coefficient_maps, rhos)
     rho, rho_dot, rho_ddot = _evaluate_polynomials(
         coefs[plan.sample_windows], plan.offsets
     )
@@ -374,8 +375,9 @@ def savitzky_golay_pqs(
         i.e., the polynomial is evaluated at the newest sample of the window.
         This only uses past samples (no group delay, but noisier estimates
         than 'centered'). The first window_length - 1 samples are estimated
-        from the first complete window evaluated at their offsets, i.e.,
-        these few estimates use future samples.
+        like in the online filters from all previous samples with reduced
+        polynomial order min(polyorder, i) for sample i, so that mode
+        'causal' never uses future samples.
 
     Returns
     -------
@@ -519,8 +521,9 @@ def savitzky_golay_transforms(
         i.e., the polynomial is evaluated at the newest sample of the window.
         This only uses past samples (no group delay, but noisier estimates
         than 'centered'). The first window_length - 1 samples are estimated
-        from the first complete window evaluated at their offsets, i.e.,
-        these few estimates use future samples.
+        like in the online filters from all previous samples with reduced
+        polynomial order min(polyorder, i) for sample i, so that mode
+        'causal' never uses future samples.
 
     twist_frame : str, optional (default: 'spatial')
         Frame in which twists and their derivatives are expressed: 'spatial'
@@ -608,7 +611,7 @@ def savitzky_golay_transforms(
     rhos = exponential_coordinates_from_transforms(
         A2Bs[plan.window_indices] @ T_ref_inv[:, np.newaxis]
     )
-    coefs = np.einsum("kw,cwd->ckd", plan.coefficient_map, rhos)
+    coefs = np.einsum("ckw,cwd->ckd", plan.coefficient_maps, rhos)
     rho, rho_dot, rho_ddot = _evaluate_polynomials(
         coefs[plan.sample_windows], plan.offsets
     )
@@ -643,14 +646,18 @@ class _SavitzkyGolayPlan:
 
     Attributes
     ----------
-    coefficient_map : array, shape (polyorder + 1, window_length)
-        Linear map from values of a window (relative to its reference sample)
+    coefficient_maps : array, shape (n_windows, polyorder + 1, window_length)
+        Linear maps from values of a window (relative to its reference sample)
         to the coefficients rho_0, ..., rho_p of the least-squares polynomial
         sum_k rho_k tau^k / k!, i.e., the k-th coefficient is the k-th
         derivative at the reference sample.
 
     window_indices : array, shape (n_windows, window_length)
-        Indices of the samples of all complete windows.
+        Indices of the samples of all windows. In mode 'causal', the first
+        window_length - 1 windows are startup windows: they contain the first
+        window_length samples, but their coefficient maps only use the
+        samples up to the reference sample i with polynomial order
+        min(polyorder, i), like the online filters.
 
     anchors : array, shape (n_windows,)
         Index of the reference sample of each window.
@@ -692,24 +699,45 @@ class _SavitzkyGolayPlan:
         if not dt > 0.0:
             raise ValueError(f"dt must be positive, got {dt}")
 
-        if mode == "centered":
-            anchor_offset = window_length // 2
-        else:
-            anchor_offset = window_length - 1
-        taus = (np.arange(window_length) - anchor_offset) * dt
-        self.coefficient_map = _polynomial_fit_map(taus, polyorder)
-
         n_windows = n_steps - window_length + 1
         starts = np.arange(n_windows)
-        self.window_indices = (
-            starts[:, np.newaxis] + np.arange(window_length)[np.newaxis]
-        )
-        self.anchors = starts + anchor_offset
         sample_indices = np.arange(n_steps)
-        self.sample_windows = np.clip(
-            sample_indices - anchor_offset, 0, n_windows - 1
-        )
-        self.offsets = (sample_indices - self.anchors[self.sample_windows]) * dt
+        window_offsets = np.arange(window_length)
+        if mode == "centered":
+            anchor_offset = window_length // 2
+            taus = (window_offsets - anchor_offset) * dt
+            self.coefficient_maps = np.broadcast_to(
+                _polynomial_fit_map(taus, polyorder),
+                (n_windows, polyorder + 1, window_length),
+            )
+            self.window_indices = starts[:, np.newaxis] + window_offsets
+            self.anchors = starts + anchor_offset
+            self.sample_windows = np.clip(
+                sample_indices - anchor_offset, 0, n_windows - 1
+            )
+            self.offsets = (
+                sample_indices - self.anchors[self.sample_windows]
+            ) * dt
+        else:
+            # startup windows for samples 0, ..., window_length - 2 that only
+            # use past samples, followed by all complete windows
+            n_startup = window_length - 1
+            maps = np.zeros(
+                (n_startup + n_windows, polyorder + 1, window_length)
+            )
+            for i in range(n_startup):
+                order = min(polyorder, i)
+                taus = (np.arange(i + 1) - i) * dt
+                maps[i, : order + 1, : i + 1] = _polynomial_fit_map(taus, order)
+            maps[n_startup:] = _polynomial_fit_map(
+                (window_offsets - n_startup) * dt, polyorder
+            )
+            self.coefficient_maps = maps
+            window_starts = np.hstack((np.zeros(n_startup, dtype=int), starts))
+            self.window_indices = window_starts[:, np.newaxis] + window_offsets
+            self.anchors = sample_indices
+            self.sample_windows = sample_indices
+            self.offsets = np.zeros(n_steps)
 
 
 def _check_window(window_length: int, polyorder: int):

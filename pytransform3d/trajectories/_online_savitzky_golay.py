@@ -143,8 +143,7 @@ class SavitzkyGolayPositionFilter(_OnlineSavitzkyGolayBase):
     uses a finite difference for the velocity, and accelerations are zero
     until at least three samples are buffered.
 
-    For a constant sampling interval and after the first window_length - 1
-    samples, the results are the same as those of
+    For a constant sampling interval, the results are the same as those of
     :func:`savitzky_golay_positions` with mode 'causal'.
 
     Parameters
@@ -272,8 +271,7 @@ class SavitzkyGolayQuaternionFilter(_OnlineSavitzkyGolayBase):
     uses a finite difference for the velocity, and accelerations are zero
     until at least three samples are buffered.
 
-    For a constant sampling interval and after the first window_length - 1
-    samples, the results are the same as those of
+    For a constant sampling interval, the results are the same as those of
     :func:`savitzky_golay_quaternions` with mode 'causal'.
 
     Parameters
@@ -408,8 +406,7 @@ class SavitzkyGolayTransformFilter(_OnlineSavitzkyGolayBase):
     uses a finite difference for the velocity, and accelerations are zero
     until at least three samples are buffered.
 
-    For a constant sampling interval and after the first window_length - 1
-    samples, the results are the same as those of
+    For a constant sampling interval, the results are the same as those of
     :func:`savitzky_golay_transforms` with mode 'causal'.
 
     Parameters
