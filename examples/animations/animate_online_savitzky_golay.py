@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 
 import pytransform3d.rotations as pr
@@ -158,7 +159,7 @@ if __name__ == "__main__":
         ax = fig.add_subplot(1, 2, k + 1, projection="3d")
         ax.set_title(title, color=color)
         ax.plot(*P_true.T, c="k", ls="--", lw=0.8, alpha=0.5)
-        frame = Frame(A2Bs[0], s=0.1, lw=2)
+        frame = Frame(A2Bs[0], s=0.05, lw=2)
         frame.add_frame(ax)
         trail = Line3DCollection([], lw=3)
         ax.add_collection(trail)
@@ -181,9 +182,12 @@ if __name__ == "__main__":
         ax.set_ylim((center[1] - radius, center[1] + radius))
         ax.set_zlim((center[2] - radius, center[2] + radius))
         ax.set_box_aspect((1, 1, 1))
-        ax.set_xticklabels([])
-        ax.set_yticklabels([])
-        ax.set_zticklabels([])
+        for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+            axis.set_major_locator(MaxNLocator(3))
+        ax.tick_params(labelsize=7, pad=0)
+        ax.set_xlabel("x [m]", fontsize=8, labelpad=-4)
+        ax.set_ylabel("y [m]", fontsize=8, labelpad=-4)
+        ax.set_zlabel("z [m]", fontsize=8, labelpad=-4)
         ax.view_init(elev=25, azim=-50)
         ax.legend(
             handles=[

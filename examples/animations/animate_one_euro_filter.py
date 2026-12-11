@@ -17,6 +17,7 @@ import matplotlib.animation as animation
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import to_rgba
+from matplotlib.ticker import MaxNLocator
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 
 import pytransform3d.rotations as pr
@@ -120,7 +121,7 @@ if __name__ == "__main__":
         ax = fig.add_subplot(1, 3, k + 1, projection="3d")
         ax.set_title(title, color=color if k > 0 else "k")
         ax.plot(*P_true.T, c="k", ls="--", lw=0.8, alpha=0.5)
-        frame = Frame(A2Bs[0], s=0.06, lw=2)
+        frame = Frame(A2Bs[0], s=0.03, lw=2)
         frame.add_frame(ax)
         trail = Line3DCollection([], lw=3)
         ax.add_collection(trail)
@@ -130,11 +131,15 @@ if __name__ == "__main__":
         ax.set_ylim((lo[1], hi[1]))
         ax.set_zlim((lo[2], hi[2]))
         ax.set_box_aspect(hi - lo, zoom=1.1)
-        ax.set_xticklabels([])
-        ax.set_yticklabels([])
-        ax.set_zticklabels([])
+        for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+            axis.set_major_locator(MaxNLocator(3))
+        ax.tick_params(labelsize=7, pad=0)
+        ax.set_xlabel("x [m]", fontsize=8, labelpad=-4)
+        ax.set_ylabel("y [m]", fontsize=8, labelpad=-4)
         ax.view_init(elev=30, azim=-60)
-    fig.subplots_adjust(left=0.0, right=1.0, bottom=0.0, top=0.92, wspace=0.0)
+    fig.subplots_adjust(
+        left=0.0, right=0.97, bottom=0.04, top=0.92, wspace=0.08
+    )
 
     samples_per_step = 4
     n_frames = len(times) // samples_per_step - 1

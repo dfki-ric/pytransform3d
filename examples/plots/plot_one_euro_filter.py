@@ -149,14 +149,23 @@ def plot_stream(ax, X_raw, X_true, X_filtered):
         ax.scatter(*X_true[i], c="k", s=20, depthshade=False)
 
 
-def plot_rest(ax, X_raw, X_true, X_filtered):
+def plot_rest(ax, X_raw, X_true, X_filtered, unit):
+    """Zoom into the rest phase: a cube centered at the true value."""
+    center = X_true[0]
     ax.scatter(*X_raw[rest].T, s=6, c="0.5", alpha=0.5)
     for X, color in X_filtered:
         ax.plot(*X[rest].T, c=color, lw=1.5)
-    ax.scatter(*X_true[0], c="k", s=40, marker="x", depthshade=False)
-    set_limits(ax, X_raw[rest], margin=0.0)
+    ax.scatter(*center, c="k", s=40, marker="x", depthshade=False)
+    radius = np.abs(X_raw[rest] - center).max()
+    ax.set_xlim((center[0] - radius, center[0] + radius))
+    ax.set_ylim((center[1] - radius, center[1] + radius))
+    ax.set_zlim((center[2] - radius, center[2] + radius))
+    ax.set_box_aspect((1, 1, 1))
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
         axis.set_major_locator(MaxNLocator(4))
+    ax.set_xlabel(f"x{unit}")
+    ax.set_ylabel(f"y{unit}")
+    ax.set_zlabel(f"z{unit}")
 
 
 # %%
@@ -178,8 +187,10 @@ ax.set_ylabel("y [cm]")
 ax.set_zlabel("z [cm]")
 ax.view_init(elev=30, azim=-60)
 ax = fig.add_subplot(122, projection="3d")
-ax.set_title("Position: jitter at rest (zoom, cm)")
-plot_rest(ax, 100.0 * positions, 100.0 * positions_true, P_filtered)
+ax.set_title("Position: jitter at rest (zoom)")
+plot_rest(
+    ax, 100.0 * positions, 100.0 * positions_true, P_filtered, unit=" [cm]"
+)
 ax.view_init(elev=25, azim=-70)
 fig.legend(handles=legend_handles, loc="lower center", ncol=5)
 fig.subplots_adjust(left=0.0, right=0.97, bottom=0.1, top=0.93, wspace=0.1)
@@ -211,7 +222,7 @@ ax.set_box_aspect((1, 1, 1))
 ax.view_init(elev=20, azim=75)
 ax = fig.add_subplot(122, projection="3d")
 ax.set_title("Orientation: jitter at rest (zoom)")
-plot_rest(ax, x_raw, x_true, x_filtered)
+plot_rest(ax, x_raw, x_true, x_filtered, unit="")
 ax.view_init(elev=15, azim=20)
 fig.legend(handles=legend_handles, loc="lower center", ncol=5)
 fig.subplots_adjust(left=0.0, right=0.97, bottom=0.1, top=0.93, wspace=0.1)
