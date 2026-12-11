@@ -600,15 +600,30 @@ Dual Quaternions
    ~dual_quaternions_sclerp
    ~dual_quaternions_from_screw_parameters
 
-Smoothing
----------
+Smoothing and Filtering
+-----------------------
+
+See :ref:`filtering` for an overview.
 
 .. autosummary::
    :toctree: _apidoc/
    :template: function.rst
 
+   ~savitzky_golay_positions
    ~savitzky_golay_quaternions
    ~savitzky_golay_pqs
+   ~savitzky_golay_transforms
+
+.. autosummary::
+   :toctree: _apidoc/
+   :template: class_with_call.rst
+
+   ~SavitzkyGolayPositionFilter
+   ~SavitzkyGolayQuaternionFilter
+   ~SavitzkyGolayTransformFilter
+   ~OneEuroPositionFilter
+   ~OneEuroQuaternionFilter
+   ~OneEuroTransformFilter
 
 
 :mod:`pytransform3d.uncertainty`
