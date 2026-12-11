@@ -14,5 +14,6 @@ User Guide
    transformation_modeling
    transform_manager
    transformation_over_time
+   filtering
    uncertainty
    camera
