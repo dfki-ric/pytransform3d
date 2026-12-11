@@ -167,8 +167,9 @@ class OneEuroPositionFilter(_OneEuroBase):
     Use this filter for human-in-the-loop interactive input (e.g., hand or
     head tracking in teleoperation or virtual reality). It is not a
     predictor, it does not compensate latency, and the internal velocity
-    estimate is too heavily filtered and delayed to be used as a derivative,
-    e.g., for control. See :class:`SavitzkyGolayPositionFilter` for that.
+    estimate only adapts the cutoff frequency and is not meant to be used as
+    a derivative, e.g., for control. See
+    :class:`SavitzkyGolayPositionFilter` for that.
 
     Parameters
     ----------
@@ -323,7 +324,8 @@ class OneEuroQuaternionFilter(_OneEuroBase):
     Use this filter for human-in-the-loop interactive input (e.g., hand or
     head tracking in teleoperation or virtual reality). It is not a
     predictor, it does not compensate latency, and the internal velocity
-    estimate is too heavily filtered and delayed to be used as a derivative.
+    estimate only adapts the cutoff frequency and is not meant to be used as
+    a derivative.
     See :class:`SavitzkyGolayQuaternionFilter` for that.
 
     Parameters
@@ -483,7 +485,8 @@ class OneEuroTransformFilter(_OneEuroBase):
     Use this filter for human-in-the-loop interactive input (e.g., hand or
     head tracking in teleoperation or virtual reality). It is not a
     predictor, it does not compensate latency, and the internal twist
-    estimate is too heavily filtered and delayed to be used as a derivative.
+    estimate only adapts the cutoff frequency and is not meant to be used as
+    a derivative.
     See :class:`SavitzkyGolayTransformFilter` for that.
 
     Parameters

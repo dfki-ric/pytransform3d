@@ -65,8 +65,9 @@ delay, but needs half a window of future samples. Used online, its output
 would be delayed by half a window. Use it for offline processing only.
 
 **Causal Savitzky-Golay filter.** Each sample is estimated from the window
-that ends at it: the polynomial is evaluated at the newest sample, so there is
-no group delay for signals that the polynomial can represent [3]_. The
+that ends at it: the least-squares polynomial [3]_ is evaluated at the newest
+sample, so there is no group delay for signals that the polynomial can
+represent. The
 estimates at the end of a window are noisier than at its center, and they
 overshoot when the signal changes faster than the polynomial can follow. Use
 it in control loops that need velocities and accelerations.
@@ -75,9 +76,9 @@ it in control loops that need velocities and accelerations.
 frequency grows with the speed of the signal: at rest, a low cutoff frequency
 removes jitter; during fast motions, a high cutoff frequency reduces lag. It
 is easy to tune and very cheap. It does not predict, does not compensate
-latency, and its internal velocity estimate is too heavily filtered to be used
-as a derivative. Use it for interactive input that a human watches or
-controls, not for derivative estimation.
+latency, and its internal velocity estimate only adapts the cutoff
+frequency; it is not meant to be used as a derivative. Use it for interactive
+input that a human watches or controls, not for derivative estimation.
 
 Examples:
 
@@ -135,9 +136,9 @@ part is :math:`\boldsymbol{R}^T \dot{\boldsymbol{p}}`. Since
 :math:`ad_{\mathcal{V}} \mathcal{V} = \boldsymbol{0}`, the time derivatives
 of twists are related by the same adjoint. The SE(3) filters couple rotation
 and translation, in contrast to filtering on R^3 x SO(3) with
-:func:`~pytransform3d.trajectories.savitzky_golay_pqs`. Since the fit weights
-rotational and translational components equally, the result depends on the
-unit of length.
+:func:`~pytransform3d.trajectories.savitzky_golay_pqs`. The result does not
+depend on the unit of length: scaling all positions scales the smoothed
+positions and the linear parts of the twists accordingly.
 
 **1€ filters** compute the velocity from the difference between the new
 sample and the previous filtered sample in the body frame, e.g.,

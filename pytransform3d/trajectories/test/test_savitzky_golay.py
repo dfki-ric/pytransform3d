@@ -976,3 +976,40 @@ def test_savitzky_golay_transforms_pure_rotation_and_translation():
         assert_allclose(twists[:, 3:], V, atol=1e-8)
         assert_allclose(twist_dots[:, 3:], A, atol=1e-5)
         assert_allclose(twists[:, :3], 0.0)
+
+
+def test_savitzky_golay_transforms_unit_of_length():
+    rng = np.random.default_rng(42)
+    A2Bs = ptr.random_trajectories(rng, n_trajectories=1, n_steps=60)[0]
+    A2Bs[:, :3, 3] += rng.normal(scale=0.05, size=(60, 3))
+    scale = 1000.0
+    A2Bs_scaled = A2Bs.copy()
+    A2Bs_scaled[:, :3, 3] *= scale
+    for mode in ["centered", "causal"]:
+        for twist_frame in ["spatial", "body"]:
+            A2Bs_smooth, twists, twist_derivatives = (
+                ptr.savitzky_golay_transforms(
+                    A2Bs, 11, 3, 0.1, mode=mode, twist_frame=twist_frame
+                )
+            )
+            A2Bs_smooth2, twists2, twist_derivatives2 = (
+                ptr.savitzky_golay_transforms(
+                    A2Bs_scaled,
+                    11,
+                    3,
+                    0.1,
+                    mode=mode,
+                    twist_frame=twist_frame,
+                )
+            )
+            assert_array_almost_equal(
+                A2Bs_smooth[:, :3, :3], A2Bs_smooth2[:, :3, :3]
+            )
+            assert_array_almost_equal(
+                A2Bs_smooth[:, :3, 3], A2Bs_smooth2[:, :3, 3] / scale
+            )
+            assert_array_almost_equal(twists[:, :3], twists2[:, :3])
+            assert_array_almost_equal(twists[:, 3:], twists2[:, 3:] / scale)
+            assert_array_almost_equal(
+                twist_derivatives[:, 3:], twist_derivatives2[:, 3:] / scale
+            )
