@@ -91,9 +91,13 @@ Examples:
     :width: 80%
     :align: center
 
-    Simulated hand tracking with jitter at rest and fast motions. A low-pass
-    filter with a low fixed cutoff frequency (beta=0) lags, one with a high
-    cutoff frequency jitters, the 1€ filter does neither.
+    Simulated 3D hand path with rest phases and fast reaching motions. Left:
+    colored dots mark the output of each filter at the same time instants as
+    the true position (black). A low-pass filter with a low fixed cutoff
+    frequency (beta=0, orange) lags and cuts the corner of the arc. Right:
+    zoom into a rest phase. A low-pass filter with a high cutoff frequency
+    (green) jitters almost as much as the raw samples (gray). The 1€ filter
+    (blue) does neither.
 
 ---------------------
 Geometric Formulation
