@@ -7,10 +7,15 @@ from scipy.signal import savgol_filter
 
 import pytransform3d.rotations as pr
 import pytransform3d.trajectories as ptr
+import pytransform3d.transformations as pt
 from pytransform3d.trajectories._savitzky_golay import (
+    _SE3_SERIES_CUTOFF,
     _SERIES_CUTOFF,
+    _left_jacobians_SE3,
+    _left_jacobians_SE3_directional_derivatives,
     _left_jacobians_SO3,
     _left_jacobians_SO3_directional_derivatives,
+    _polynomial_fit_map,
 )
 
 
@@ -306,6 +311,7 @@ def test_savitzky_golay_quaternions_invalid_arguments():
         (11, 2, 1.0),  # window longer than data
         (5, 2, 0.0),  # zero dt
         (5, 2, -0.1),  # negative dt
+        (0, 0, 1.0),  # empty window
     ]:
         with pytest.raises(ValueError):
             ptr.savitzky_golay_quaternions(Q, window_length, polyorder, dt)
@@ -313,6 +319,20 @@ def test_savitzky_golay_quaternions_invalid_arguments():
         ptr.savitzky_golay_quaternions(np.zeros((10, 3)), 5, 2)
     with pytest.raises(ValueError, match=r"\(n_steps, 7\)"):
         ptr.savitzky_golay_pqs(np.zeros((10, 6)), 5, 2)
+    with pytest.raises(ValueError, match="mode"):
+        ptr.savitzky_golay_quaternions(Q, 5, 2, mode="interp")
+    with pytest.raises(ValueError, match="odd"):
+        ptr.savitzky_golay_quaternions(Q, 4, 2, mode="centered")
+    # even windows are allowed in causal mode
+    ptr.savitzky_golay_quaternions(Q, 4, 2, mode="causal")
+    with pytest.raises(ValueError, match=r"\(n_steps, n_dims\)"):
+        ptr.savitzky_golay_positions(np.zeros(10), 5, 2)
+    with pytest.raises(ValueError, match=r"\(n_steps, 4, 4\)"):
+        ptr.savitzky_golay_transforms(np.zeros((10, 3, 3)), 5, 2)
+    with pytest.raises(ValueError, match="twist_frame"):
+        ptr.savitzky_golay_transforms(
+            np.tile(np.eye(4), (10, 1, 1)), 5, 2, twist_frame="world"
+        )
 
 
 def test_savitzky_golay_pqs_matches_scipy():
@@ -365,3 +385,534 @@ def test_savitzky_golay_pqs_matches_scipy():
         assert_array_almost_equal(P_smooth[:, 3:], Q_smooth)
         assert_array_almost_equal(velocities[:, 3:], omegas)
         assert_array_almost_equal(accelerations[:, 3:], omega_dots)
+
+
+def _causal_reference(values, window_length, polyorder, dt):
+    """Direct implementation of causal Savitzky-Golay for vectors."""
+    n_steps = len(values)
+    taus = np.arange(-(window_length - 1), 1) * dt
+    A = np.column_stack(
+        [taus**k / math.factorial(k) for k in range(polyorder + 1)]
+    )
+    results = np.zeros((3,) + values.shape)
+    for i in range(n_steps):
+        end = max(i, window_length - 1)
+        window = values[end - window_length + 1 : end + 1]
+        coefs = np.linalg.lstsq(A, window, rcond=None)[0]
+        tau = (i - end) * dt
+        for deriv in range(3):
+            for k in range(deriv, polyorder + 1):
+                results[deriv, i] += (
+                    coefs[k] * tau ** (k - deriv) / math.factorial(k - deriv)
+                )
+    return results
+
+
+def test_polynomial_fit_map():
+    rng = np.random.default_rng(10)
+    taus = np.sort(rng.uniform(-1e-3, 0.0, size=8))
+    taus[-1] = 0.0
+    coefs = rng.normal(size=4)
+    values = sum(
+        coefs[k] * taus**k / math.factorial(k) for k in range(len(coefs))
+    )
+    # well-conditioned even for small time offsets
+    assert_allclose(_polynomial_fit_map(taus, 3).dot(values), coefs, rtol=1e-4)
+    assert_allclose(_polynomial_fit_map(np.zeros(1), 0), [[1.0]])
+
+
+def test_savitzky_golay_positions_matches_scipy():
+    rng = np.random.default_rng(11)
+    X = np.cumsum(rng.normal(size=(50, 2)), axis=0)
+    for window_length, polyorder, dt in [
+        (1, 0, 1.0),
+        (5, 2, 0.1),
+        (11, 3, 0.01),
+        (9, 8, 1.0),
+        (21, 5, 0.001),
+    ]:
+        results = ptr.savitzky_golay_positions(X, window_length, polyorder, dt)
+        for deriv, actual in enumerate(results):
+            if deriv > polyorder:
+                expected = np.zeros_like(X)
+            else:
+                expected = savgol_filter(
+                    X,
+                    window_length,
+                    polyorder,
+                    deriv=deriv,
+                    delta=dt,
+                    axis=0,
+                    mode="interp",
+                )
+            scale = max(1.0, np.abs(expected).max())
+            assert_allclose(
+                actual,
+                expected,
+                atol=1e-9 * scale,
+                err_msg=f"{window_length}, {polyorder}, {dt}, {deriv}",
+            )
+
+
+def test_savitzky_golay_positions_causal():
+    rng = np.random.default_rng(12)
+    X = np.cumsum(rng.normal(size=(40, 3)), axis=0)
+    for window_length, polyorder, dt in [
+        (1, 0, 1.0),
+        (4, 1, 0.1),
+        (7, 2, 0.01),
+        (10, 4, 0.5),
+    ]:
+        results = ptr.savitzky_golay_positions(
+            X, window_length, polyorder, dt, mode="causal"
+        )
+        expected = _causal_reference(X, window_length, polyorder, dt)
+        for deriv in range(3):
+            scale = max(1.0, np.abs(expected[deriv]).max())
+            assert_allclose(
+                results[deriv],
+                expected[deriv],
+                atol=1e-9 * scale,
+                err_msg=f"{window_length}, {polyorder}, {dt}, {deriv}",
+            )
+    # polynomials are reproduced exactly, also at the boundaries
+    t = np.arange(30) * 0.1
+    X = np.column_stack((1.0 + 2.0 * t - t**2, 0.5 * t**2, np.ones_like(t)))
+    X_smooth, V, A = ptr.savitzky_golay_positions(X, 6, 2, 0.1, mode="causal")
+    assert_allclose(X_smooth, X, atol=1e-12)
+    assert_allclose(V, np.column_stack((2.0 - 2.0 * t, t, 0.0 * t)), atol=1e-10)
+    assert_allclose(A, np.tile([-2.0, 1.0, 0.0], (len(t), 1)), atol=1e-9)
+
+
+def test_savitzky_golay_quaternions_causal():
+    rng = np.random.default_rng(13)
+    dt = 0.01
+    t = np.arange(200) * dt
+    lambda0 = rng.normal(size=3)
+    lambda1 = rng.normal(size=3)
+    Q, omegas_expected = _sine_trajectory(t, lambda0, lambda1, 0.3, 1.0)
+
+    # constant angular velocity: exact
+    omega = np.array([0.3, -0.5, 0.8])
+    Q_const = _constant_velocity_quaternions(Q[0], omega, dt, 30)
+    Q_smooth, omegas, omega_dots = ptr.savitzky_golay_quaternions(
+        Q_const, 8, 2, dt, mode="causal"
+    )
+    assert_allclose(Q_smooth, Q_const, atol=1e-12)
+    assert_allclose(omegas, np.tile(omega, (30, 1)), atol=1e-9)
+    assert_allclose(omega_dots, 0.0, atol=1e-7)
+
+    # smooth trajectory: accurate without delay
+    Q_smooth, omegas, _ = ptr.savitzky_golay_quaternions(
+        Q, 9, 4, dt, mode="causal"
+    )
+    assert_allclose(Q_smooth, Q, atol=1e-7)
+    assert_allclose(omegas, omegas_expected, atol=1e-3)
+
+    # reference implementation per window
+    noise = rng.normal(scale=0.05, size=(len(Q), 3))
+    Q_noisy = np.array(
+        [
+            pr.concatenate_quaternions(
+                pr.quaternion_from_compact_axis_angle(e), q
+            )
+            for e, q in zip(noise, Q, strict=True)
+        ]
+    )
+    window_length, polyorder = 6, 2
+    Q_smooth, omegas, omega_dots = ptr.savitzky_golay_quaternions(
+        Q_noisy, window_length, polyorder, dt, mode="causal"
+    )
+    for i in [0, 3, window_length - 1, 50, len(Q) - 1]:
+        end = max(i, window_length - 1)
+        rhos = np.array(
+            [
+                pr.compact_axis_angle_from_quaternion(
+                    pr.concatenate_quaternions(
+                        Q_noisy[j], pr.q_conj(Q_noisy[end])
+                    )
+                )
+                for j in range(end - window_length + 1, end + 1)
+            ]
+        )
+        rho, rho_dot, rho_ddot = _causal_reference(
+            rhos, window_length, polyorder, dt
+        )[:, i - end + window_length - 1]
+        q_expected = pr.concatenate_quaternions(
+            pr.quaternion_from_compact_axis_angle(rho), Q_noisy[end]
+        )
+        assert_allclose(
+            pr.matrix_from_quaternion(Q_smooth[i]),
+            pr.matrix_from_quaternion(q_expected),
+            atol=1e-12,
+        )
+        J = pr.left_jacobian_SO3(rho)
+        assert_allclose(omegas[i], J.dot(rho_dot), atol=1e-9)
+        h = 1e-6
+        dJ = (
+            pr.left_jacobian_SO3(rho + h * rho_dot)
+            - pr.left_jacobian_SO3(rho - h * rho_dot)
+        ) / (2.0 * h)
+        assert_allclose(
+            omega_dots[i],
+            dJ.dot(rho_dot) + J.dot(rho_ddot),
+            rtol=1e-6,
+            atol=1e-6,
+        )
+
+
+def test_savitzky_golay_pqs_causal():
+    rng = np.random.default_rng(14)
+    P = np.hstack(
+        (
+            np.cumsum(rng.normal(size=(30, 3)), axis=0),
+            _constant_velocity_quaternions(
+                pr.random_quaternion(rng), np.array([0.1, 0.2, -0.3]), 0.1, 30
+            ),
+        )
+    )
+    P_smooth, velocities, accelerations = ptr.savitzky_golay_pqs(
+        P, 6, 2, 0.1, mode="causal"
+    )
+    X_smooth, x_dots, x_ddots = ptr.savitzky_golay_positions(
+        P[:, :3], 6, 2, 0.1, mode="causal"
+    )
+    Q_smooth, omegas, omega_dots = ptr.savitzky_golay_quaternions(
+        P[:, 3:], 6, 2, 0.1, mode="causal"
+    )
+    assert_allclose(P_smooth, np.hstack((X_smooth, Q_smooth)))
+    assert_allclose(velocities, np.hstack((x_dots, omegas)))
+    assert_allclose(accelerations, np.hstack((x_ddots, omega_dots)))
+
+
+def _random_exponential_coordinates(rng, angle, n):
+    Sthetas = rng.normal(size=(n, 6))
+    norms = np.linalg.norm(Sthetas[:, :3], axis=1)[:, np.newaxis]
+    Sthetas[:, :3] *= angle / norms
+    return Sthetas
+
+
+SE3_TEST_ANGLES = [
+    0.0,
+    1e-9,
+    1e-4,
+    0.5 * _SERIES_CUTOFF,
+    0.999 * _SE3_SERIES_CUTOFF,
+    1.001 * _SE3_SERIES_CUTOFF,
+    1.0,
+    2.0,
+    3.1,
+]
+
+
+def test_left_jacobians_SE3():
+    rng = np.random.default_rng(15)
+    for angle in SE3_TEST_ANGLES:
+        Sthetas = _random_exponential_coordinates(rng, angle, 5)
+        J_expected = np.array([pt.left_jacobian_SE3(s) for s in Sthetas])
+        assert_allclose(
+            _left_jacobians_SE3(Sthetas),
+            J_expected,
+            atol=1e-13,
+            err_msg=f"angle={angle}",
+        )
+
+
+def test_left_jacobians_SE3_directional_derivatives():
+    rng = np.random.default_rng(16)
+    h = 1e-6
+    for angle in SE3_TEST_ANGLES:
+        Sthetas = _random_exponential_coordinates(rng, angle, 5)
+        Z = rng.normal(size=(5, 6))
+        dJ = _left_jacobians_SE3_directional_derivatives(Sthetas, Z)
+        dJ_expected = np.array(
+            [
+                (
+                    pt.left_jacobian_SE3(s + h * z)
+                    - pt.left_jacobian_SE3(s - h * z)
+                )
+                / (2.0 * h)
+                for s, z in zip(Sthetas, Z, strict=True)
+            ]
+        )
+        assert_allclose(dJ, dJ_expected, atol=1e-8, err_msg=f"angle={angle}")
+        # block structure: [[dJ_SO3, 0], [dQ, dJ_SO3]]
+        dJ_SO3 = _left_jacobians_SO3_directional_derivatives(
+            Sthetas[:, :3], Z[:, :3]
+        )
+        assert_allclose(dJ[:, :3, :3], dJ_SO3, atol=1e-14)
+        assert_allclose(dJ[:, 3:, 3:], dJ_SO3, atol=1e-14)
+        assert_allclose(dJ[:, :3, 3:], 0.0, atol=1e-14)
+    # derivative in its own direction: d/dt J(t a) a = 0
+    a = np.array([[0.3, -1.2, 0.7, 0.5, 2.0, -1.0]])
+    assert_allclose(
+        _left_jacobians_SE3_directional_derivatives(a, a)[0].dot(a[0]),
+        np.zeros(6),
+        atol=1e-14,
+    )
+
+
+def _sine_trajectory_SE3(t, lambda0, lambda1, amplitude, frequency):
+    """Pose trajectory T(t) = exp(phi(t)) with spatial twists."""
+    w = 2.0 * np.pi * frequency
+    phis = lambda0 + lambda1 * amplitude * np.sin(w * t)[:, np.newaxis]
+    phi_dots = lambda1 * amplitude * w * np.cos(w * t)[:, np.newaxis]
+    A2Bs = ptr.transforms_from_exponential_coordinates(phis)
+    twists = np.array(
+        [
+            pt.left_jacobian_SE3(p).dot(pd)
+            for p, pd in zip(phis, phi_dots, strict=True)
+        ]
+    )
+    return A2Bs, twists
+
+
+def _body_twists(A2Bs, twists):
+    return np.array(
+        [
+            pt.adjoint_from_transform(pt.invert_transform(A2B)).dot(V)
+            for A2B, V in zip(A2Bs, twists, strict=True)
+        ]
+    )
+
+
+def test_savitzky_golay_transforms_constant_twist():
+    rng = np.random.default_rng(17)
+    A2B0 = pt.random_transform(rng)
+    twist = np.array([0.3, -0.5, 0.8, 1.0, -2.0, 0.5])
+    dt = 0.02
+    A2Bs = (
+        ptr.transforms_from_exponential_coordinates(
+            np.arange(40)[:, np.newaxis] * dt * twist
+        )
+        @ A2B0
+    )
+    for mode in ["centered", "causal"]:
+        for window_length, polyorder in [(1, 0), (3, 1), (7, 2), (11, 4)]:
+            err_msg = f"{mode}, {window_length}, {polyorder}"
+            A2Bs_smooth, twists, twist_dots = ptr.savitzky_golay_transforms(
+                A2Bs, window_length, polyorder, dt, mode=mode
+            )
+            assert_allclose(A2Bs_smooth, A2Bs, atol=1e-12, err_msg=err_msg)
+            expected = twist if polyorder > 0 else np.zeros(6)
+            assert_allclose(
+                twists,
+                np.tile(expected, (len(A2Bs), 1)),
+                atol=1e-9,
+                err_msg=err_msg,
+            )
+            assert_allclose(twist_dots, 0.0, atol=1e-6, err_msg=err_msg)
+
+            # body twists: V_b = Ad_{T^-1} V_s, V_b' = Ad_{T^-1} V_s'
+            _, body_twists, body_twist_dots = ptr.savitzky_golay_transforms(
+                A2Bs, window_length, polyorder, dt, mode, twist_frame="body"
+            )
+            assert_allclose(
+                body_twists,
+                _body_twists(A2Bs, twists),
+                atol=1e-9,
+                err_msg=err_msg,
+            )
+            assert_allclose(body_twist_dots, 0.0, atol=1e-6, err_msg=err_msg)
+
+
+def test_savitzky_golay_transforms_velocity_ground_truth():
+    rng = np.random.default_rng(18)
+    dt = 0.005
+    t = np.arange(401) * dt
+    lambda0 = rng.normal(size=6)
+    lambda1 = rng.normal(size=6)
+    args = (lambda0, lambda1, 0.3, 1.0)
+    A2Bs, twists_expected = _sine_trajectory_SE3(t, *args)
+    _, twists_plus = _sine_trajectory_SE3(t + 1e-5, *args)
+    _, twists_minus = _sine_trajectory_SE3(t - 1e-5, *args)
+    twist_dots_expected = (twists_plus - twists_minus) / 2e-5
+
+    for mode in ["centered", "causal"]:
+        A2Bs_smooth, twists, twist_dots = ptr.savitzky_golay_transforms(
+            A2Bs, 9, 4, dt, mode=mode
+        )
+        assert_allclose(A2Bs_smooth, A2Bs, atol=1e-7, err_msg=mode)
+        assert_allclose(twists, twists_expected, atol=1e-3, err_msg=mode)
+        assert_allclose(
+            twist_dots, twist_dots_expected, atol=5e-2, err_msg=mode
+        )
+        # linear part of the spatial twist is p_dot - omega x p
+        p = A2Bs[:, :3, 3]
+        p_dots = np.gradient(p, dt, axis=0)
+        assert_allclose(
+            twists[1:-1, 3:],
+            p_dots[1:-1] - np.cross(twists[1:-1, :3], p[1:-1]),
+            atol=5e-3,
+        )
+        _, body_twists, body_twist_dots = ptr.savitzky_golay_transforms(
+            A2Bs, 9, 4, dt, mode=mode, twist_frame="body"
+        )
+        assert_allclose(
+            body_twists, _body_twists(A2Bs_smooth, twists), atol=1e-12
+        )
+        assert_allclose(
+            body_twist_dots,
+            _body_twists(A2Bs_smooth, twist_dots),
+            atol=1e-10,
+        )
+
+
+def test_savitzky_golay_transforms_reference_implementation():
+    rng = np.random.default_rng(19)
+    dt = 0.02
+    t = np.arange(30) * dt
+    A2Bs, _ = _sine_trajectory_SE3(
+        t, rng.normal(size=6), rng.normal(size=6), 0.5, 1.0
+    )
+    noise = rng.normal(scale=0.05, size=(len(A2Bs), 6))
+    A2Bs = ptr.transforms_from_exponential_coordinates(noise) @ A2Bs
+    for mode, window_length, polyorder in [
+        ("centered", 7, 2),
+        ("centered", 11, 3),
+        ("causal", 6, 3),
+    ]:
+        A2Bs_smooth, twists, twist_dots = ptr.savitzky_golay_transforms(
+            A2Bs, window_length, polyorder, dt, mode=mode
+        )
+        if mode == "centered":
+            anchor_offset = window_length // 2
+        else:
+            anchor_offset = window_length - 1
+        for c in range(anchor_offset, len(A2Bs) - window_length + 1):
+            T_c_inv = pt.invert_transform(A2Bs[c])
+            A = []
+            b = []
+            for i in range(
+                c - anchor_offset, c - anchor_offset + window_length
+            ):
+                tau = (i - c) * dt
+                A.append(
+                    np.hstack(
+                        [
+                            tau**k / math.factorial(k) * np.eye(6)
+                            for k in range(polyorder + 1)
+                        ]
+                    )
+                )
+                b.append(
+                    pt.exponential_coordinates_from_transform(
+                        A2Bs[i].dot(T_c_inv)
+                    )
+                )
+            rho = np.linalg.lstsq(np.vstack(A), np.hstack(b), rcond=None)[0]
+            rho = np.hstack((rho, np.zeros(18))).reshape(-1, 6)
+            J = pt.left_jacobian_SE3(rho[0])
+            h = 1e-6
+            dJ = (
+                pt.left_jacobian_SE3(rho[0] + h * rho[1])
+                - pt.left_jacobian_SE3(rho[0] - h * rho[1])
+            ) / (2.0 * h)
+            assert_allclose(
+                A2Bs_smooth[c],
+                pt.transform_from_exponential_coordinates(rho[0]).dot(A2Bs[c]),
+                atol=1e-12,
+            )
+            assert_allclose(twists[c], J.dot(rho[1]), atol=1e-9)
+            assert_allclose(
+                twist_dots[c],
+                dJ.dot(rho[1]) + J.dot(rho[2]),
+                rtol=1e-6,
+                atol=1e-5,
+            )
+
+
+def test_savitzky_golay_transforms_noise_and_invariance():
+    rng = np.random.default_rng(20)
+    dt = 0.01
+    t = np.arange(200) * dt
+    A2Bs, twists_expected = _sine_trajectory_SE3(
+        t, rng.normal(size=6), rng.normal(size=6), 0.5, 0.5
+    )
+    noise = rng.normal(scale=0.02, size=(len(A2Bs), 6))
+    A2Bs_noisy = ptr.transforms_from_exponential_coordinates(noise) @ A2Bs
+    A2Bs_smooth, twists, _ = ptr.savitzky_golay_transforms(
+        A2Bs_noisy, 31, 3, dt
+    )
+
+    def errors(A2Bs1, A2Bs2):
+        return np.linalg.norm(
+            ptr.exponential_coordinates_from_transforms(
+                A2Bs1 @ ptr.invert_transforms(A2Bs2)
+            ),
+            axis=1,
+        )
+
+    assert np.mean(errors(A2Bs_smooth, A2Bs)) < 0.5 * np.mean(
+        errors(A2Bs_noisy, A2Bs)
+    )
+    # much better than central finite differences
+    twists_fd = ptr.exponential_coordinates_from_transforms(
+        A2Bs_noisy[2:] @ ptr.invert_transforms(A2Bs_noisy[:-2])
+    ) / (2.0 * dt)
+    sg_errors = np.linalg.norm(twists - twists_expected, axis=1)[1:-1]
+    fd_errors = np.linalg.norm(twists_fd - twists_expected[1:-1], axis=1)
+    assert np.median(sg_errors) < 0.1 * np.median(fd_errors)
+
+    # change of the global frame: poses transform from the left, spatial
+    # twists with the adjoint
+    C2B = pt.random_transform(rng)
+    A2Bs_smooth2, twists2, twist_dots2 = ptr.savitzky_golay_transforms(
+        C2B @ A2Bs_noisy, 31, 3, dt
+    )
+    _, _, twist_dots = ptr.savitzky_golay_transforms(A2Bs_noisy, 31, 3, dt)
+    assert_allclose(A2Bs_smooth2, C2B @ A2Bs_smooth, atol=1e-10)
+    Ad = pt.adjoint_from_transform(C2B)
+    assert_allclose(twists2, twists @ Ad.T, atol=1e-8)
+    assert_allclose(twist_dots2, twist_dots @ Ad.T, atol=1e-6)
+
+
+def test_savitzky_golay_transforms_pure_rotation_and_translation():
+    rng = np.random.default_rng(21)
+    dt = 0.01
+    t = np.arange(60) * dt
+    Q, _ = _sine_trajectory(t, rng.normal(size=3), rng.normal(size=3), 0.5, 1.0)
+    noise = rng.normal(scale=0.05, size=(len(Q), 3))
+    Q = np.array(
+        [
+            pr.concatenate_quaternions(
+                pr.quaternion_from_compact_axis_angle(e), q
+            )
+            for e, q in zip(noise, Q, strict=True)
+        ]
+    )
+    # pure rotations: same as on SO(3)
+    A2Bs = np.tile(np.eye(4), (len(Q), 1, 1))
+    A2Bs[:, :3, :3] = [pr.matrix_from_quaternion(q) for q in Q]
+    for mode, window_length in [("centered", 9), ("causal", 8)]:
+        A2Bs_smooth, twists, twist_dots = ptr.savitzky_golay_transforms(
+            A2Bs, window_length, 3, dt, mode=mode
+        )
+        Q_smooth, omegas, omega_dots = ptr.savitzky_golay_quaternions(
+            Q, window_length, 3, dt, mode=mode
+        )
+        assert_allclose(
+            A2Bs_smooth[:, :3, :3],
+            [pr.matrix_from_quaternion(q) for q in Q_smooth],
+            atol=1e-12,
+        )
+        assert_allclose(A2Bs_smooth[:, :3, 3], 0.0, atol=1e-12)
+        assert_allclose(twists[:, :3], omegas, atol=1e-9)
+        assert_allclose(twists[:, 3:], 0.0, atol=1e-9)
+        assert_allclose(twist_dots[:, :3], omega_dots, atol=1e-6)
+
+    # pure translations: same as on R^3
+    X = np.cumsum(rng.normal(size=(60, 3)), axis=0)
+    A2Bs = np.tile(np.eye(4), (len(X), 1, 1))
+    A2Bs[:, :3, 3] = X
+    for mode, window_length in [("centered", 9), ("causal", 8)]:
+        A2Bs_smooth, twists, twist_dots = ptr.savitzky_golay_transforms(
+            A2Bs, window_length, 3, dt, mode=mode
+        )
+        X_smooth, V, A = ptr.savitzky_golay_positions(
+            X, window_length, 3, dt, mode=mode
+        )
+        assert_allclose(A2Bs_smooth[:, :3, 3], X_smooth, atol=1e-10)
+        assert_allclose(twists[:, 3:], V, atol=1e-8)
+        assert_allclose(twist_dots[:, 3:], A, atol=1e-5)
+        assert_allclose(twists[:, :3], 0.0)
